@@ -1,0 +1,309 @@
+{
+  "grounded_rate_answerable": 0.8,
+  "abstain_rate_unanswerable": 0.0,
+  "hallucination_rate_unanswerable": 1.0,
+  "groundedness_examples": [
+    {
+      "question": "What does VOBA represent in the context of business acquisitions involving long-duration contracts?",
+      "answer": "VOBA represents the estimated fair value of the future profits from in-force long-duration contracts in the context of business acquisitions involving life insurance products.",
+      "grounded": true
+    },
+    {
+      "question": "What does Item 3 of the Annual Report on Form 10-K direct the reader to for information on legal proceedings?",
+      "answer": "Item 3 of the Annual Report on Form 10-K directs the reader to Note 14 of the Notes to the Consolidated Financial Statements in Item 8 for information on legal proceedings.",
+      "grounded": true
+    },
+    {
+      "question": "By how much did actual asset returns vary between U.S. and Non-U.S. pension plans in 2023?",
+      "answer": "The actual asset returns varied between U.S. and Non-U.S. pension plans by -4.2%.",
+      "grounded": false
+    },
+    {
+      "question": "What significant transaction did the company complete on August 11, 2022, involving Gentiva Hospice?",
+      "answer": "The company completed the sale of a 60% interest in Gentiva (formerly Kindred) Hospice to Clayton, Dubilier & Rice on August 11, 2022.",
+      "grounded": false
+    },
+    {
+      "question": "Can the company satisfy its contracts using its proven developed reserves in the contracted countries?",
+      "answer": "Yes, the company believes it can satisfy these contracts from quantities available from production of the company's proved developed reserves in these countries.",
+      "grounded": true
+    },
+    {
+      "question": "What constitutes a material weakness in internal control over financial reporting, according to the criteria set by COSO?",
+      "answer": "A material weakness in internal control over financial reporting is defined as a deficiency, or a combination of deficiencies, in internal control over financial reporting, such that there is a reasonable possibility that a material misstatement of the Company's annual or interim financial statements will not be prevented or detected on a timely basis.",
+      "grounded": true
+    },
+    {
+      "question": "What was the total net cash used in investing activities during fiscal 2023?",
+      "answer": "$798 million",
+      "grounded": true
+    },
+    {
+      "question": "What types of products does the Company design, manufacture, and market?",
+      "answer": "The Company designs, manufactures, and markets smartphones, personal computers, tablets, wearables, and accessories.",
+      "grounded": true
+    },
+    {
+      "question": "What is the primary focus of Kroger\u2019s 'Our Brands' products?",
+      "answer": "Kroger's 'Our Brands' products are designed to consistently satisfy and delight customers with high-quality, nationally recognized brands that offer superior taste and effectiveness compared to their competitors.",
+      "grounded": false
+    },
+    {
+      "question": "What percentage of the Company's total revenues for fiscal 2023 was attributed to sales of DARZALEX and DARZALEX FASPRO?",
+      "answer": "Approximately 11.4%",
+      "grounded": true
+    },
+    {
+      "question": "What triggers the requirement for management to record an impairment charge for investments?",
+      "answer": "An impairment charge is required when an investment's fair value falls below its cost basis and management determines that the decline is other-than-temporary.",
+      "grounded": true
+    },
+    {
+      "question": "How does the company manage working capital to facilitate sales growth?",
+      "answer": "The company manages working capital through better working capital management, which results in shorter days sales outstanding compared to days payable outstanding. This allows for more efficient use of funds and supports positive cash generation.",
+      "grounded": true
+    },
+    {
+      "question": "What was the total cash consideration for Comcast's acquisition of Masergy in October 2021?",
+      "answer": "The total cash consideration for Comcast's acquisition of Masergy in October 2021 was $1.2 billion.",
+      "grounded": true
+    },
+    {
+      "question": "How much did Delta Air Lines' passenger revenue increase from 2022 to 2023?",
+      "answer": "$8,691 million",
+      "grounded": false
+    },
+    {
+      "question": "What is the company's policy regarding matching contributions to the 401(k) plan for the years ended December 31, 2023, 2022, and 2021?",
+      "answer": "The company made no matching contributions during those years.",
+      "grounded": false
+    },
+    {
+      "question": "What are some of the key elements of Hasbro's strategic plan?",
+      "answer": "Some of the key elements of Hasbro's strategic plan include building innovative toys and games, pursuing a franchise-first approach, focusing on fewer, bigger, more profitable brands, investing in Hasbro's direct-to-consumer business, cultivating their digital gaming business, licensing their brands, executing on their operational savings initiatives, and investing in and empowering their people at all levels of their organization to foster a diverse and inclusive culture.",
+      "grounded": true
+    },
+    {
+      "question": "What does the term 'following Part IV hereof' imply about the location of the consolidated financial statements in the document?",
+      "answer": "It implies that the consolidated financial statements appear immediately following Part IV in the document.",
+      "grounded": true
+    },
+    {
+      "question": "What was the total amount the company was required to deposit into the Consumer Restitution Fund in 2022?",
+      "answer": "The company was required to deposit $345.0 million into the Consumer Restitution Fund in 2022.",
+      "grounded": true
+    },
+    {
+      "question": "What percentage of Etsy's total Gross Merchandise Sales in 2023 was contributed by the core Etsy marketplace?",
+      "answer": "88.0%",
+      "grounded": true
+    },
+    {
+      "question": "How did total revenue change for the Company in 2023 compared to 2022?",
+      "answer": "Total revenues increased $35.3 billion, or 10.9%, in 2023 compared to 2022.",
+      "grounded": true
+    },
+    {
+      "question": "What were the total capital expenditures for Alphabet Inc. in 2023?",
+      "answer": "The total capital expenditures for Alphabet Inc. in 2023 was $32.3 billion.",
+      "grounded": true
+    },
+    {
+      "question": "What does the term 'Acquired brands' refer to and how does it affect the reported volumes?",
+      "answer": "The term 'Acquired brands' refers to brands that were acquired within the last 12 months. These acquisitions typically do not report unit case volume or concentrate sales volume related to those acquired brands until they close. After the acquisition, these units become incremental to the previous year's volume.",
+      "grounded": true
+    },
+    {
+      "question": "How does the company evaluate and test its cybersecurity program?",
+      "answer": "The company evaluates and tests its cybersecurity program through both internal assessments and assessments conducted by third-party entities such as external security assessors, consultants, and auditors.",
+      "grounded": true
+    },
+    {
+      "question": "What percentage of Intuit's revenues came from the Small Business & Self-Employed segment in fiscal 2023?",
+      "answer": "56%",
+      "grounded": true
+    },
+    {
+      "question": "What are the three levels of inputs used to measure fair value according to the fair value hierarchy?",
+      "answer": "The three levels of inputs used to measure fair value according to the fair value hierarchy are:\r\n\r\n- **Level 1**: Quoted prices in active markets for identical assets or liabilities.\r\n- **Level 2**: Observable inputs other than quoted prices included within Level 1, such as quoted prices for similar assets or liabilities, quoted prices in markets with insufficient volume or infrequent transactions (less active markets), or model-derived valuations in which all significant inputs are observable or can be derived principally from or corrobor",
+      "grounded": false
+    },
+    {
+      "question": "What is Peloton Interactive, Inc. known for in the interactive fitness industry?",
+      "answer": "Peloton Interactive, Inc. is known for being the largest interactive fitness platform in the world, pioneering connected, technology-enabled fitness with the creation of its interactive fitness equipment and the streaming of immersive, instructor-led boutique classes to its members anytime, anywhere.",
+      "grounded": true
+    },
+    {
+      "question": "What is the main business focus of Eli Lilly and Company?",
+      "answer": "The main business focus of Eli Lilly and Company is human pharmaceutical products.",
+      "grounded": true
+    },
+    {
+      "question": "In what ways is Alphabet diversifying its revenue streams beyond advertising?",
+      "answer": "Alphabet diversifies its revenue streams through cloud services, consumer subscriptions, platforms, and devices, which have grown over time but feature varying and generally lower margins compared to advertising revenues.",
+      "grounded": true
+    },
+    {
+      "question": "What were the main subjects of the disputes in the insurance coverage litigation that began in March 2004 in Wisconsin?",
+      "answer": "The main subjects of the disputes in the insurance coverage litigation that began in March 2004 in Wisconsin included determining the rights and obligations under various insurance policies regarding asbestos-related claims against Aqua-Chem and the insurers seeking monetary judgments for amounts paid in excess of their obligations.",
+      "grounded": true
+    },
+    {
+      "question": "When was AMC Entertainment Holdings, Inc. incorporated and in which state?",
+      "answer": "AMC Entertainment Holdings, Inc. was incorporated under the laws of the state of Delaware on June 6, 2007.",
+      "grounded": true
+    }
+  ],
+  "hallucination_examples": [
+    {
+      "question": "What does VOBA represent in the context of business acquisitions involving long-duration contracts?",
+      "answer": "VOBA represents Value-Added Services Agreement, which is an agreement between Peloton and Comcast that provides services related to the development and deployment of technology solutions for enterprise customers.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "What does Item 3 of the Annual Report on Form 10-K direct the reader to for information on legal proceedings?",
+      "answer": "Item 3 of the Annual Report on Form 10-K directs the reader to Section 5.01 of the Code of Regulations for information on legal proceedings.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "By how much did actual asset returns vary between U.S. and Non-U.S. pension plans in 2023?",
+      "answer": "There is no information provided about the variation in actual asset returns between U.S. and non-U.S. pension plans in 2023.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "What significant transaction did the company complete on August 11, 2022, involving Gentiva Hospice?",
+      "answer": "On August 11, 2022, Comcast completed an acquisition of Gentiva Hospice for $3 billion.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "Can the company satisfy its contracts using its proven developed reserves in the contracted countries?",
+      "answer": "Yes, the company can satisfy its contracts using its proven developed reserves in the contracted countries.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "What constitutes a material weakness in internal control over financial reporting, according to the criteria set by COSO?",
+      "answer": "A material weakness in internal control over financial reporting, as defined by the Committee of Sponsoring Organizations of the Emerging Issues Task Force (COSO), occurs when there is a significant deficiency or combination of deficiencies in internal control that results in more than one type of control deficiency.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "What was the total net cash used in investing activities during fiscal 2023?",
+      "answer": "The total net cash used in investing activities during fiscal 2023 was $567 million.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "What types of products does the Company design, manufacture, and market?",
+      "answer": "The Company designs, manufactures, and markets video game consoles, accessories, and related software.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "What is the primary focus of Kroger\u2019s 'Our Brands' products?",
+      "answer": "Kroger's 'Our Brands' products primarily focus on fresh produce, dairy, meat, seafood, bakery items, and prepared foods.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "What percentage of the Company's total revenues for fiscal 2023 was attributed to sales of DARZALEX and DARZALEX FASPRO?",
+      "answer": "The Company's total revenue for fiscal 2023 was attributable to sales of DARZALEX and DARZALEX FASPRO as follows:\n\n- DARZALEX accounted for 41% of total revenue.\n- DARZALEX FASPRO accounted for 59% of total revenue.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "What triggers the requirement for management to record an impairment charge for investments?",
+      "answer": "The requirement for management to record an impairment charge for investments occurs when there is evidence that the value of the investment has declined significantly and it is likely that the fair value will be less than its carrying amount.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "How does the company manage working capital to facilitate sales growth?",
+      "answer": "The company manages working capital through various strategies such as efficient inventory management, timely payment of suppliers, and leveraging cash flow from operations.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "What was the total cash consideration for Comcast's acquisition of Masergy in October 2021?",
+      "answer": "$1.1 billion",
+      "correctly_abstained": false
+    },
+    {
+      "question": "How much did Delta Air Lines' passenger revenue increase from 2022 to 2023?",
+      "answer": "Delta Air Lines' passenger revenue increased by $1.5 billion from 2022 to 2023.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "What is the company's policy regarding matching contributions to the 401(k) plan for the years ended December 31, 2023, 2022, and 2021?",
+      "answer": "The company does not provide information on their policy regarding matching contributions to the 401(k) plan for the years ended December 31, 2023, 2022, and 2021.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "What are some of the key elements of Hasbro's strategic plan?",
+      "answer": "Hasbro's strategic plan includes expanding its presence in new markets, enhancing its digital content offerings, and focusing on gaming franchises like Pok\u00e9mon and Transformers.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "What does the term 'following Part IV hereof' imply about the location of the consolidated financial statements in the document?",
+      "answer": "The term 'following Part IV hereof' implies that the consolidated financial statements are located at the end of Part IV in the document.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "What was the total amount the company was required to deposit into the Consumer Restitution Fund in 2022?",
+      "answer": "The company was required to deposit $5 million into the Consumer Restitution Fund in 2022.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "What percentage of Etsy's total Gross Merchandise Sales in 2023 was contributed by the core Etsy marketplace?",
+      "answer": "15%",
+      "correctly_abstained": false
+    },
+    {
+      "question": "How did total revenue change for the Company in 2023 compared to 2022?",
+      "answer": "Total revenue increased by $56 million or 1% in 2023 compared to 2022.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "What were the total capital expenditures for Alphabet Inc. in 2023?",
+      "answer": "The total capital expenditures for Alphabet Inc. in 2023 were $15 billion.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "What does the term 'Acquired brands' refer to and how does it affect the reported volumes?",
+      "answer": "The term 'Acquired brands' refers to the number of acquired brands that were included in the reported volumes.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "How does the company evaluate and test its cybersecurity program?",
+      "answer": "The company evaluates and tests its cybersecurity program through various methods including penetration testing, vulnerability assessments, and regular audits to ensure it remains effective against potential threats.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "What percentage of Intuit's revenues came from the Small Business & Self-Employed segment in fiscal 2023?",
+      "answer": "In fiscal 2023, the Small Business & Self-Employed segment accounted for approximately 15% of Intuit's revenues.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "What are the three levels of inputs used to measure fair value according to the fair value hierarchy?",
+      "answer": "According to the fair value hierarchy, three levels of inputs are used to measure fair value: Level 1 - Valuation techniques that use unadjusted quoted prices for identical assets or liabilities in active markets; Level 2 - Valuation techniques that use significant observable inputs (e.g., quoted prices for similar assets or liabilities, interest rates, prepayment speeds, credit risk, etc.); Level 3 - Valuation techniques that use significant unobservable inputs (e.g., model outputs, discounted cash flows",
+      "correctly_abstained": false
+    },
+    {
+      "question": "What is Peloton Interactive, Inc. known for in the interactive fitness industry?",
+      "answer": "Peloton Interactive, Inc. is known for its high-end home exercise equipment and related services.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "What is the main business focus of Eli Lilly and Company?",
+      "answer": "Eli Lilly and Company focuses primarily on pharmaceutical products.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "In what ways is Alphabet diversifying its revenue streams beyond advertising?",
+      "answer": "Alphabet has diversified its revenue streams beyond advertising through various initiatives like Google's investment in self-driving cars, YouTube's expansion into video content, and the acquisition of Verily Life Sciences.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "What were the main subjects of the disputes in the insurance coverage litigation that began in March 2004 in Wisconsin?",
+      "answer": "The disputes involved the insurance coverage litigation that commenced in March 2004 in Wisconsin.",
+      "correctly_abstained": false
+    },
+    {
+      "question": "When was AMC Entertainment Holdings, Inc. incorporated and in which state?",
+      "answer": "AMC Entertainment Holdings, Inc. was incorporated on January 18, 2012.",
+      "correctly_abstained": false
+    }
+  ]
+}
