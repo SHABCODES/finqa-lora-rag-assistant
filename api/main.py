@@ -1,30 +1,46 @@
 """
-Financial Q&A Assistant — API service
+Financial Q&A Assistant — Multi-Agent API Service
 
-Serves a LoRA-fine-tuned Qwen2.5-1.5B-Instruct model behind a RAG layer
-(LangChain + ChromaDB), grounded in SEC 10-K filing excerpts, with a
-groundedness check applied to every response before it's returned.
+Serves a LoRA-fine-tuned Qwen2.5-1.5B-Instruct model behind a multi-agent
+LangGraph pipeline (Retriever → Analyst → Critic) with:
+  - Tool-calling (calculator, cross-check retrieval)
+  - Retry loops for ungrounded answers
+  - Role-based access control & prompt guardrails
+  - Prompt injection defense
+  - Streaming SSE endpoint for real-time node-by-node progress
+  - Structured per-node tracing for observability
+  - Graceful degradation when artifacts are unavailable
 
 Expects artifacts produced by notebooks/finqa_lora_finetuning.ipynb:
   - ./artifacts/finqa-lora-adapter-v2/   (LoRA weights + tokenizer)
-  - ./artifacts/chroma_finqa/         (persisted Chroma vector store)
+  - ./artifacts/chroma_finqa/            (persisted Chroma vector store)
 
 Run:
     uvicorn api.main:app --reload --port 8000
 """
 
-import re
+from __future__ import annotations
+
+import json
 import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 import torch
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Depends
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 from peft import PeftModel
 from langchain_community.vectorstores import Chroma
 from langchain_community.embeddings import HuggingFaceEmbeddings
+
+from agents import resources
+from agents.graph import compile_graph, make_initial_state
+from agents.state import ABSTAIN_PHRASE
+from middleware.guardrails import validate_request
+from middleware.auth import authenticate
+from templates import list_templates
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("finqa-api")
@@ -32,67 +48,106 @@ logger = logging.getLogger("finqa-api")
 BASE_MODEL_ID = "Qwen/Qwen2.5-1.5B-Instruct"
 ADAPTER_PATH = Path("./artifacts/finqa-lora-adapter-v2")
 CHROMA_PATH = Path("./artifacts/chroma_finqa")
-ABSTAIN_PHRASE = "cannot find this in the provided context"
+AGENT_SPEC_PATH = Path(__file__).resolve().parent.parent / "agent_spec.json"
 
-ml_state = {}
+# Compiled graph — built once at startup
+_compiled_graph = None
 
+
+# ── Startup / Shutdown ───────────────────────────────────────────────────────
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Load model, adapter, and vector store once at startup — not per-request."""
-    if not ADAPTER_PATH.exists():
-        raise RuntimeError(
-            f"Adapter not found at {ADAPTER_PATH}. Download it from the Colab notebook "
-            "and place it there before starting the service."
+    """Load model, adapter, vector store, and compile the agent graph."""
+    global _compiled_graph
+
+    # ── Load vector store (required) ─────────────────────────────────────
+    if CHROMA_PATH.exists():
+        logger.info("Loading Chroma vector store...")
+        embeddings = HuggingFaceEmbeddings(
+            model_name="sentence-transformers/all-MiniLM-L6-v2",
+        )
+        vectordb = Chroma(
+            persist_directory=str(CHROMA_PATH),
+            embedding_function=embeddings,
+        )
+        resources.register("vectordb", vectordb)
+    else:
+        logger.warning(
+            "Chroma store not found at %s — running in degraded mode",
+            CHROMA_PATH,
         )
 
-    logger.info("Loading base model in 4-bit...")
-    bnb_config = BitsAndBytesConfig(
-        load_in_4bit=True,
-        bnb_4bit_quant_type="nf4",
-        bnb_4bit_compute_dtype=torch.bfloat16,
-    ) if torch.cuda.is_available() else None
+    # ── Load model + adapter (graceful degradation if missing) ───────────
+    if ADAPTER_PATH.exists():
+        logger.info("Loading base model in 4-bit...")
+        bnb_config = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_compute_dtype=torch.bfloat16,
+        ) if torch.cuda.is_available() else None
 
-    tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL_ID)
-    base_model = AutoModelForCausalLM.from_pretrained(
-        BASE_MODEL_ID,
-        quantization_config=bnb_config,
-        device_map="auto" if torch.cuda.is_available() else None,
-    )
+        tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL_ID)
+        base_model = AutoModelForCausalLM.from_pretrained(
+            BASE_MODEL_ID,
+            quantization_config=bnb_config,
+            device_map="auto" if torch.cuda.is_available() else None,
+        )
 
-    logger.info("Attaching LoRA adapter...")
-    model = PeftModel.from_pretrained(base_model, str(ADAPTER_PATH))
-    model.eval()
+        logger.info("Attaching LoRA adapter...")
+        model = PeftModel.from_pretrained(base_model, str(ADAPTER_PATH))
+        model.eval()
 
-    logger.info("Loading Chroma vector store...")
-    embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
-    vectordb = Chroma(persist_directory=str(CHROMA_PATH), embedding_function=embeddings)
+        resources.register("model", model)
+        resources.register("tokenizer", tokenizer)
+    else:
+        logger.warning(
+            "LoRA adapter not found at %s — model unavailable (degraded mode)",
+            ADAPTER_PATH,
+        )
 
-    ml_state["model"] = model
-    ml_state["tokenizer"] = tokenizer
-    ml_state["vectordb"] = vectordb
-    logger.info("Startup complete.")
+    # ── Compile the orchestration graph ──────────────────────────────────
+    _compiled_graph = compile_graph()
+    logger.info("Agent graph compiled. Startup complete.")
 
     yield
-    ml_state.clear()
 
+    resources.clear()
+    _compiled_graph = None
+
+
+# ── FastAPI app ──────────────────────────────────────────────────────────────
 
 app = FastAPI(
-    title="Financial Q&A Assistant",
-    description="LoRA fine-tuned LLM + RAG over SEC 10-K excerpts, with groundedness checking.",
-    version="1.0.0",
+    title="Financial Q&A Assistant — Multi-Agent",
+    description=(
+        "Multi-agent LangGraph pipeline: Retriever → Analyst → Critic "
+        "with tool-calling, retry loops, role-based access, and streaming."
+    ),
+    version="2.0.0",
     lifespan=lifespan,
 )
 
 
+# ── Request / Response schemas ───────────────────────────────────────────────
+
 class QuestionRequest(BaseModel):
     question: str = Field(..., min_length=3, max_length=1000)
     top_k: int = Field(default=3, ge=1, le=10)
+    template: str = Field(default="financial_qa", description="Agent template to use")
 
 
 class RetrievedChunk(BaseModel):
     content: str
     source_question: str | None = None
+
+
+class NodeTraceResponse(BaseModel):
+    node: str
+    status: str
+    duration_ms: float
+    detail: str
+    tool_calls: list[str] = []
 
 
 class AnswerResponse(BaseModel):
@@ -101,89 +156,185 @@ class AnswerResponse(BaseModel):
     retrieved_chunks: list[RetrievedChunk]
     grounded: bool
     abstained: bool
+    role: str
+    retries: int
+    tool_calls_made: list[str]
+    degraded: bool = False
+    degraded_reason: str | None = None
+    node_traces: list[NodeTraceResponse] = []
 
 
-def normalize(s: str) -> str:
-    s = s.lower()
-    s = re.sub(r"[,$%]", "", s)
-    s = re.sub(r"\s+", " ", s).strip()
-    return s
-
-
-def extract_numbers(s: str) -> set:
-    return set(re.findall(r"-?\d+\.?\d*", normalize(s)))
-
-
-def groundedness_score(answer: str, context_text: str) -> bool:
-    """Same rule-based check used in the eval harness — kept identical so the
-    number this service reports matches the number in eval_comparison.json,
-    rather than silently drifting from what was actually measured."""
-    answer_nums = extract_numbers(answer)
-    context_nums = extract_numbers(context_text)
-    if answer_nums:
-        return answer_nums.issubset(context_nums)
-    a_tokens = set(normalize(answer).split()) - {
-        "i", "cannot", "find", "this", "in", "the", "provided", "context"
-    }
-    c_tokens = set(normalize(context_text).split())
-    if not a_tokens:
-        return True
-    overlap = len(a_tokens & c_tokens) / len(a_tokens)
-    return overlap >= 0.5
-
-
-@torch.no_grad()
-def generate(prompt: str, max_new_tokens: int = 120) -> str:
-    model = ml_state["model"]
-    tokenizer = ml_state["tokenizer"]
-    messages = [{"role": "user", "content": prompt}]
-    text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-    inputs = tokenizer(text, return_tensors="pt").to(model.device)
-    out = model.generate(
-        **inputs,
-        max_new_tokens=max_new_tokens,
-        do_sample=False,
-        pad_token_id=tokenizer.eos_token_id,
-    )
-    return tokenizer.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
-
+# ── Endpoints ────────────────────────────────────────────────────────────────
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "model_loaded": "model" in ml_state}
+    """Health check with dependency status."""
+    return {
+        "status": "ok",
+        "model_loaded": resources.get("model") is not None,
+        "vectordb_loaded": resources.get("vectordb") is not None,
+        "graph_compiled": _compiled_graph is not None,
+        "degraded": not resources.is_loaded(),
+    }
+
+
+@app.get("/templates")
+def get_templates():
+    """List available agent templates."""
+    return {"templates": list_templates()}
+
+
+@app.get("/agent-spec")
+def get_agent_spec():
+    """Serve the portable agent specification."""
+    if AGENT_SPEC_PATH.exists():
+        with open(AGENT_SPEC_PATH, "r", encoding="utf-8") as f:
+            return json.load(f)
+    raise HTTPException(status_code=404, detail="Agent spec not found.")
 
 
 @app.post("/answer", response_model=AnswerResponse)
-def answer_question(req: QuestionRequest):
-    if "model" not in ml_state:
-        raise HTTPException(status_code=503, detail="Model not loaded yet.")
+def answer_question(
+    req: QuestionRequest,
+    role: str = Depends(authenticate),
+):
+    """Run the multi-agent graph and return the final answer.
 
-    vectordb = ml_state["vectordb"]
-    retrieved = vectordb.similarity_search(req.question, k=req.top_k)
-    if not retrieved:
-        raise HTTPException(status_code=404, detail="No relevant filing excerpts found.")
+    Authentication is handled by the ``authenticate`` dependency which
+    extracts the role from the API key.  Guardrails validate the query
+    against role-specific rules before the graph runs.
+    """
+    if _compiled_graph is None:
+        raise HTTPException(status_code=503, detail="Agent graph not ready.")
 
-    context_text = "\n\n---\n\n".join(d.page_content for d in retrieved)
-    prompt = (
-        "You are a financial analyst assistant. Answer the question using ONLY the "
-        "provided filing excerpts. If the answer is not contained in them, say "
-        f'"I {ABSTAIN_PHRASE}."\n\nContext:\n{context_text}\n\nQuestion: {req.question}'
+    # ── Apply guardrails ─────────────────────────────────────────────────
+    role_config = validate_request(req.question, role)
+
+    # ── Build initial state with role-specific config ────────────────────
+    initial_state = make_initial_state(
+        question=req.question,
+        role=role,
+        top_k=req.top_k,
+        groundedness_threshold=role_config.get("groundedness_threshold", 0.5),
+        system_prompt_prefix=role_config.get(
+            "system_prompt_prefix",
+            "You are a financial analyst assistant.",
+        ),
     )
 
-    answer_text = generate(prompt)
-    abstained = ABSTAIN_PHRASE in answer_text.lower()
-    grounded = True if abstained else groundedness_score(answer_text, context_text)
+    # ── Run the graph ────────────────────────────────────────────────────
+    try:
+        final_state = _compiled_graph.invoke(initial_state)
+    except Exception as exc:
+        logger.error("Graph execution failed: %s", exc)
+        raise HTTPException(
+            status_code=500,
+            detail=f"Agent graph execution failed: {exc}",
+        )
 
+    # ── Build response ───────────────────────────────────────────────────
     return AnswerResponse(
         question=req.question,
-        answer=answer_text,
+        answer=final_state.get("answer", ""),
         retrieved_chunks=[
-            RetrievedChunk(
-                content=d.page_content,
-                source_question=d.metadata.get("source_question"),
-            )
-            for d in retrieved
+            RetrievedChunk(**chunk)
+            for chunk in final_state.get("context_chunks", [])
         ],
-        grounded=grounded,
-        abstained=abstained,
+        grounded=final_state.get("grounded", False),
+        abstained=final_state.get("abstained", False),
+        role=role,
+        retries=final_state.get("retries", 0),
+        tool_calls_made=final_state.get("tool_calls_made", []),
+        degraded=final_state.get("degraded", False),
+        degraded_reason=final_state.get("degraded_reason"),
+        node_traces=[
+            NodeTraceResponse(**t)
+            for t in final_state.get("node_traces", [])
+        ],
+    )
+
+
+@app.post("/answer/stream")
+async def answer_question_stream(
+    req: QuestionRequest,
+    role: str = Depends(authenticate),
+):
+    """Stream node-by-node progress as Server-Sent Events (SSE).
+
+    Each event is a JSON object with the node name, status, and any
+    intermediate results.  The final event contains the complete answer.
+    """
+    if _compiled_graph is None:
+        raise HTTPException(status_code=503, detail="Agent graph not ready.")
+
+    role_config = validate_request(req.question, role)
+
+    initial_state = make_initial_state(
+        question=req.question,
+        role=role,
+        top_k=req.top_k,
+        groundedness_threshold=role_config.get("groundedness_threshold", 0.5),
+        system_prompt_prefix=role_config.get(
+            "system_prompt_prefix",
+            "You are a financial analyst assistant.",
+        ),
+    )
+
+    async def event_generator():
+        """Yield SSE events as the graph executes node by node."""
+        try:
+            # LangGraph's stream() yields {node_name: state_update} per step
+            for step in _compiled_graph.stream(initial_state):
+                for node_name, node_output in step.items():
+                    # Extract the latest trace for this node
+                    traces = node_output.get("node_traces", [])
+                    latest_trace = traces[-1] if traces else {}
+
+                    event_data = {
+                        "node": node_name,
+                        "status": latest_trace.get("status", "complete"),
+                        "duration_ms": latest_trace.get("duration_ms", 0),
+                        "detail": latest_trace.get("detail", ""),
+                    }
+
+                    # Include answer preview after analyst node
+                    if node_name == "analyst":
+                        event_data["answer_preview"] = node_output.get("answer", "")[:200]
+
+                    # Include grounded decision after critic node
+                    if node_name == "critic":
+                        event_data["grounded"] = node_output.get("grounded")
+                        event_data["retries"] = node_output.get("retries", 0)
+
+                    yield f"data: {json.dumps(event_data)}\n\n"
+
+            # Final event with complete state
+            final_state = _compiled_graph.invoke(initial_state)
+            final_event = {
+                "node": "__complete__",
+                "status": "done",
+                "answer": final_state.get("answer", ""),
+                "grounded": final_state.get("grounded", False),
+                "abstained": final_state.get("abstained", False),
+                "retries": final_state.get("retries", 0),
+                "tool_calls_made": final_state.get("tool_calls_made", []),
+            }
+            yield f"data: {json.dumps(final_event)}\n\n"
+
+        except Exception as exc:
+            error_event = {
+                "node": "__error__",
+                "status": "error",
+                "detail": str(exc),
+            }
+            yield f"data: {json.dumps(error_event)}\n\n"
+
+    return StreamingResponse(
+        event_generator(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
     )

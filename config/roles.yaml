@@ -1,0 +1,43 @@
+# Role-Based Access Control Configuration
+#
+# Each role defines:
+#   - system_prompt_prefix: injected before every LLM call for this role
+#   - blocked_patterns: regex patterns that reject a query outright
+#   - groundedness_threshold: minimum token-overlap ratio for prose answers
+#   - allowed_templates: which agent templates this role can invoke
+
+roles:
+  analyst:
+    system_prompt_prefix: "You are a financial analyst assistant."
+    blocked_patterns: []
+    groundedness_threshold: 0.5
+    allowed_templates:
+      - financial_qa
+      - requirements_triage
+
+  auditor:
+    system_prompt_prefix: >-
+      You are an auditing assistant. You MUST cite exact source passages
+      for every factual claim. Do not paraphrase -- quote directly.
+    blocked_patterns: []
+    groundedness_threshold: 0.7
+    allowed_templates:
+      - financial_qa
+
+  public:
+    system_prompt_prefix: >-
+      You are a financial information assistant. Do not discuss specific
+      account details, internal figures not in the public filings, or
+      personally identifiable information.
+    blocked_patterns:
+      # SSN patterns
+      - '\b\d{3}-\d{2}-\d{4}\b'
+      # Long account-style numbers
+      - '\b\d{9,12}\b'
+      # Credential-related queries
+      - '(?i)\b(password|credential|secret|api.?key|token)\b'
+      # Internal system queries
+      - '(?i)\b(internal|confidential|proprietary)\s+(report|data|system)\b'
+    groundedness_threshold: 0.5
+    allowed_templates:
+      - financial_qa

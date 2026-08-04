@@ -1,0 +1,70 @@
+"""
+Shared state definition for the multi-agent graph.
+
+AgentState is the TypedDict that flows through every node — each node reads
+what it needs and writes its outputs back.  Separated from graph.py so that
+nodes and tests can import it without pulling in the full LangGraph dependency.
+"""
+
+from __future__ import annotations
+
+from typing import TypedDict
+
+
+# ── Constants ────────────────────────────────────────────────────────────────
+
+MAX_RETRIES: int = 2
+ABSTAIN_PHRASE: str = "cannot find this in the provided context"
+DEFAULT_TOP_K: int = 3
+DEFAULT_GROUNDEDNESS_THRESHOLD: float = 0.5
+
+
+# ── Trace record emitted by every node for observability ─────────────────────
+
+class NodeTrace(TypedDict, total=False):
+    """One trace entry written per node execution."""
+    node: str
+    status: str          # "success" | "error" | "skipped"
+    duration_ms: float
+    detail: str          # human-readable note (e.g. "retrying — not grounded")
+    tool_calls: list[str]
+
+
+# ── Graph state ──────────────────────────────────────────────────────────────
+
+class AgentState(TypedDict, total=False):
+    """Full state carried through the LangGraph orchestration.
+
+    Every field is optional (total=False) because different nodes write
+    different subsets — the graph builder sets sensible defaults at entry.
+    """
+
+    # ── Input (set once at graph entry) ──────────────────────────────────
+    question: str
+    role: str
+    top_k: int
+
+    # ── Retrieval (written by Retriever node) ────────────────────────────
+    context_chunks: list[dict]   # [{content: str, source_question: str|None}]
+    context_text: str            # chunks joined for prompt construction
+
+    # ── Generation (written by Analyst node) ─────────────────────────────
+    answer: str
+    tool_calls_made: list[str]   # names of tools the Analyst invoked
+
+    # ── Evaluation (written by Critic node) ──────────────────────────────
+    grounded: bool
+    abstained: bool
+    retries: int
+
+    # ── Role-injected config (written by guardrails before graph entry) ──
+    groundedness_threshold: float
+    system_prompt_prefix: str
+
+    # ── Error handling & degradation ─────────────────────────────────────
+    error: str | None
+    degraded: bool
+    degraded_reason: str | None
+
+    # ── Observability ────────────────────────────────────────────────────
+    node_traces: list[dict]      # list[NodeTrace]

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "financial-qa-multi-agent",
+  "version": "2.0.0",
+  "description": "Multi-agent financial Q&A system using LangGraph orchestration with tool-calling, groundedness evaluation, and retry loops.",
+  "spec_note": "This agent graph could be exported to a portable spec format such as Google Agent Spec (https://github.com/google/agent-spec) for interoperability with other agent frameworks and orchestration platforms.",
+
+  "graph": {
+    "entry_point": "retriever",
+    "nodes": {
+      "retriever": {
+        "type": "agent",
+        "description": "Retrieves relevant SEC 10-K filing excerpts from a ChromaDB vector store using similarity search.",
+        "inputs": ["question", "top_k"],
+        "outputs": ["context_chunks", "context_text"],
+        "tools": [],
+        "next": "analyst"
+      },
+      "analyst": {
+        "type": "agent",
+        "description": "Generates an answer using the LoRA fine-tuned LLM with role-specific system prompts. Can invoke tools for calculation and cross-checking.",
+        "inputs": ["question", "context_text", "system_prompt_prefix", "retries"],
+        "outputs": ["answer", "abstained", "tool_calls_made"],
+        "tools": ["calculator", "cross_check"],
+        "next": "critic"
+      },
+      "critic": {
+        "type": "agent",
+        "description": "Evaluates groundedness of the Analyst's answer against retrieved context using rule-based scoring. Makes orchestration decisions: accept, retry, or abstain.",
+        "inputs": ["answer", "context_text", "groundedness_threshold", "retries"],
+        "outputs": ["grounded", "retries"],
+        "tools": [],
+        "conditional_edges": {
+          "accept": "__end__",
+          "retry": "analyst",
+          "abstain": "fallback"
+        }
+      },
+      "fallback": {
+        "type": "utility",
+        "description": "Forces abstention after max retries, replacing the ungrounded answer with a clean 'I cannot find this' response.",
+        "inputs": ["retries"],
+        "outputs": ["answer", "abstained", "grounded"],
+        "next": "__end__"
+      }
+    }
+  },
+
+  "tools": {
+    "calculator": {
+      "description": "Safe arithmetic evaluation for financial calculations (deltas, percentages, ratios). Uses sympy for symbolic math — no exec/eval.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "expression": {
+            "type": "string",
+            "description": "Mathematical expression to evaluate, e.g. '2400.5 - 1900' or '(2400 - 1900) / 1900 * 100'"
+          }
+        },
+        "required": ["expression"]
+      },
+      "output_schema": {
+        "type": "string",
+        "description": "The computed numeric result or an error message."
+      }
+    },
+    "cross_check": {
+      "description": "Runs a second retrieval pass to verify a specific claim against the document store.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "claim": {
+            "type": "string",
+            "description": "A factual statement to cross-check against filing excerpts."
+          }
+        },
+        "required": ["claim"]
+      },
+      "output_schema": {
+        "type": "string",
+        "description": "Summary of supporting evidence found, or a note that none was found."
+      }
+    }
+  },
+
+  "roles": {
+    "analyst": {
+      "description": "Full access — financial analysis with standard groundedness threshold.",
+      "groundedness_threshold": 0.5,
+      "allowed_templates": ["financial_qa", "requirements_triage"]
+    },
+    "auditor": {
+      "description": "Read-only with strict citation requirements and higher groundedness threshold.",
+      "groundedness_threshold": 0.7,
+      "allowed_templates": ["financial_qa"]
+    },
+    "public": {
+      "description": "Restricted access — blocks PII patterns and credential queries.",
+      "groundedness_threshold": 0.5,
+      "allowed_templates": ["financial_qa"]
+    }
+  },
+
+  "templates": [
+    {
+      "id": "financial_qa",
+      "name": "Financial Q&A",
+      "domain": "finance",
+      "description": "SEC 10-K filing analysis with LoRA fine-tuned LLM, RAG retrieval, and groundedness evaluation."
+    },
+    {
+      "id": "requirements_triage",
+      "name": "Requirements Triage",
+      "domain": "engineering",
+      "description": "Requirements classification and feasibility analysis using the same Retriever → Analyst → Critic pattern."
+    }
+  ],
+
+  "api": {
+    "base_url": "http://localhost:8000",
+    "endpoints": {
+      "answer": {"method": "POST", "path": "/answer", "description": "Synchronous multi-agent answer"},
+      "stream": {"method": "POST", "path": "/answer/stream", "description": "SSE streaming with per-node progress"},
+      "health": {"method": "GET", "path": "/health", "description": "Service health + dependency status"},
+      "templates": {"method": "GET", "path": "/templates", "description": "List available agent templates"},
+      "agent_spec": {"method": "GET", "path": "/agent-spec", "description": "This specification document"}
+    },
+    "authentication": "Bearer token (API key) — see config/api_keys.yaml"
+  }
+}

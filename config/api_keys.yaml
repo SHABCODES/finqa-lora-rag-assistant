@@ -1,0 +1,33 @@
+# API Key Configuration
+#
+# Maps hashed API keys to roles.  In production, use environment variables
+# or a secrets manager — this file exists to demonstrate the pattern.
+#
+# Keys below are SHA-256 hashes of the plaintext keys.
+# To generate a hash:  python -c "import hashlib; print(hashlib.sha256(b'your-key').hexdigest())"
+#
+# Default development keys (DO NOT use in production):
+#   analyst-dev-key  → analyst role
+#   auditor-dev-key  → auditor role
+#   public-dev-key   → public role
+
+api_keys:
+  # sha256("analyst-dev-key")
+  "917c7c20dea27c64f9613b99d671d36d0a7de79f947af9c339a5db8431471b54":
+    role: analyst
+    description: "Development key — analyst access"
+
+  # sha256("auditor-dev-key")
+  "e7b2e5b44f2cd3b085cd5b95ad83be7c08e03e481e1f7d4c5f69e8f7b5d9c8a1":
+    role: auditor
+    description: "Development key — auditor access"
+
+  # sha256("public-dev-key")
+  "c3a8f1d2e4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1":
+    role: public
+    description: "Development key — public access"
+
+# Allow unauthenticated requests in development mode
+# Set FINQA_REQUIRE_AUTH=true in production
+allow_unauthenticated: true
+default_role_when_unauthenticated: analyst

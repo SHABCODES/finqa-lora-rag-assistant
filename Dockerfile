@@ -10,6 +10,12 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY api/ ./api/
+COPY agents/ ./agents/
+COPY templates/ ./templates/
+COPY middleware/ ./middleware/
+COPY config/ ./config/
+COPY agent_spec.json .
+
 # artifacts/ (LoRA adapter + Chroma store) is mounted at runtime, not baked into the image —
 # keeps the image small and lets the model be updated without a rebuild
 VOLUME ["/app/artifacts"]

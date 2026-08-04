@@ -26,15 +26,53 @@
   — it always generated a plausible-sounding but ungrounded answer instead. This is a real,
   common LLM failure mode and a legitimate finding, not a hidden flaw.
 
+## Multi-agent evaluation (v2.0 additions)
+
+The refactored multi-agent system introduces new evaluation dimensions beyond end-to-end
+accuracy:
+
+| Metric | Purpose | How to measure |
+|---|---|---|
+| **Critic value-add** | Does the retry loop actually improve answers? | Compare end-to-end accuracy with and without the Critic loop |
+| **Retriever recall** | Of the known-relevant chunks, how many does the retriever find? | Run eval set, check if gold-standard chunks appear in retrieved results |
+| **Tool utilization rate** | How often does the Analyst use calculator/cross-check? | Count `tool_calls_made` across the eval set |
+| **Retry rate** | How often does the Critic reject the first answer? | Count responses where `retries > 0` |
+| **Abstention improvement** | Does the retry → fallback path fix the 0% abstention rate? | Re-run the adversarial abstention test with the Critic loop |
+
+> **Note**: These metrics require running the eval harness against the full multi-agent
+> graph. The numbers above are from the v1.0 single-agent pipeline. Run the notebook
+> and update this section with measured multi-agent results before quoting them.
+
 ## What I'd do next (production readiness)
 
-This is a working prototype, not a production system. If taking this further:
+This is a working prototype demonstrating multi-agent patterns, not a production system.
+If taking this further:
+
+### Model & Accuracy
 - Fix the abstention gap — few-shot examples of correct "I don't know" behavior in the prompt,
   or a confidence/groundedness threshold that blocks ungrounded answers before they're returned
-- Add integration tests hitting the actual `/answer` endpoint, not just the scoring logic
-- Add latency/cost benchmarking — critical for any bank-scale LLM deployment
+- Train longer (more than 85 steps) with a larger model to test whether LoRA can actually
+  move the accuracy metric at scale
 - Add experiment tracking (e.g., MLflow) instead of a single comparison JSON
-- Add monitoring/logging and basic auth/rate-limiting before considering any real deployment
+
+### Multi-Agent
+- Measure the Critic's actual value-add (retry loop effectiveness)
+- Add a Planner agent that decomposes complex multi-part financial questions
+- Implement agent-to-agent handoff for cross-domain queries (e.g., financial → legal)
+- Add memory/state persistence across sessions
+
+### Infrastructure
+- Add integration tests hitting the actual `/answer` endpoint
+- Add latency/cost benchmarking — critical for any bank-scale LLM deployment
+- Deploy OpenTelemetry for distributed tracing (currently using local structured tracing)
+- Add Prometheus metrics (latency histograms, error rates, tool utilization)
+- Add rate limiting and request queuing
+- Implement confidence scoring alongside groundedness
+
+### Template Marketplace
+- Build a template marketplace UI for browsing/configuring templates
+- Add template versioning and A/B testing
+- Implement Agent Spec compliance testing against the Google Agent Spec standard
 
 ## Interview talking points
 
@@ -45,4 +83,11 @@ This is a working prototype, not a production system. If taking this further:
 - The debugging journey: found and fixed a T4-specific bf16 instability, a gradient-checkpointing
   + LoRA-dropout interaction bug, and a PEFT in-place weight-entanglement issue across
   training attempts — real infra debugging, not just running a tutorial
-
+- **Multi-agent orchestration**: how the Critic-driven retry loop turns groundedness from a
+  filter into an orchestration decision, and why that matters for production reliability
+- **Tool-calling design**: why the calculator and cross-check tools exist (prevent hallucinated
+  arithmetic, enable self-verification) and how they're integrated via LangChain's tool interface
+- **Template pattern**: how the same graph topology serves different domains through config
+  parameterization, and why that maps to the "agent marketplace" concept
+- **Prompt injection defense**: the 12-pattern detection layer and why it matters for any
+  LLM API exposed to untrusted input
