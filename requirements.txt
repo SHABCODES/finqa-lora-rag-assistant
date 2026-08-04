@@ -1,0 +1,11 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.9.2
+torch==2.4.1
+transformers==4.45.1
+peft==0.13.0
+bitsandbytes==0.44.1
+langchain==0.3.1
+langchain-community==0.3.1
+chromadb==0.5.5
+sentence-transformers==3.1.1
