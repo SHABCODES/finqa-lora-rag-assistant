@@ -10,17 +10,15 @@ Validates:
 
 from __future__ import annotations
 
-import pytest
-from unittest.mock import patch
 from pathlib import Path
 
-from middleware.guardrails import (
-    validate_request,
-    detect_prompt_injection,
-    load_roles_config,
-    reload_config,
-)
+import pytest
 
+from middleware.guardrails import (
+    detect_prompt_injection,
+    reload_config,
+    validate_request,
+)
 
 # ── Fixtures ─────────────────────────────────────────────────────────────────
 

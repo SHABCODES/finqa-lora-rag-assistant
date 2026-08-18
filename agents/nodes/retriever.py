@@ -11,7 +11,7 @@ from __future__ import annotations
 import logging
 
 from agents import resources
-from agents.state import AgentState, DEFAULT_TOP_K
+from agents.state import DEFAULT_TOP_K, AgentState
 from agents.tracing import traced
 
 logger = logging.getLogger("finqa.nodes.retriever")

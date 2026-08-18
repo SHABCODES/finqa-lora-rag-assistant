@@ -1,6 +1,6 @@
 # Financial Q&A Assistant — Multi-Agent LangGraph System
 
-A production-grade multi-agent financial Q&A system built with **LangGraph**, featuring
+A production-oriented multi-agent financial Q&A system built with **LangGraph**, featuring
 a LoRA-fine-tuned LLM, RAG retrieval, tool-calling, groundedness evaluation with retry
 loops, role-based access control, prompt injection defense, and streaming responses —
 deployed behind a FastAPI service with structured observability.

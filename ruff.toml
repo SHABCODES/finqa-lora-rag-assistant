@@ -1,0 +1,13 @@
+line-length = 100
+
+[lint]
+# BLE001 (blind except Exception): the agent nodes and tools deliberately catch
+# broad exceptions at their boundaries to support graceful degradation instead
+# of crashing the graph (see README "Graceful degradation" row). That's an
+# intentional design decision, not an oversight — flagging it here would
+# discourage the pattern the project is actually demonstrating.
+#
+# B008 (function call in default argument): FastAPI's dependency-injection
+# pattern (`Security(...)`, `Depends(...)` as a default arg) is idiomatic and
+# required by the framework, not a real mutable-default bug.
+ignore = ["BLE001", "B008"]

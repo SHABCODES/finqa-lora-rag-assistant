@@ -18,8 +18,7 @@ import re
 import torch
 
 from agents import resources
-from agents.state import AgentState, ABSTAIN_PHRASE
-from agents.tools.calculator import calculator_tool
+from agents.state import ABSTAIN_PHRASE, AgentState
 from agents.tracing import traced
 
 logger = logging.getLogger("finqa.nodes.analyst")

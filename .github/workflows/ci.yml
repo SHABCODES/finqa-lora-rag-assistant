@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install ruff mypy pytest
+
+      - name: Lint (ruff)
+        run: ruff check agents api middleware templates tests
+
+      - name: Type check (mypy)
+        run: mypy agents api middleware templates --ignore-missing-imports --no-strict-optional
+        continue-on-error: true # non-blocking until the codebase is fully typed
+
+      - name: Validate config files
+        run: |
+          python -c "
+          import yaml
+          for f in ['config/roles.yaml', 'config/api_keys.yaml']:
+              with open(f) as fh:
+                  data = yaml.safe_load(fh)
+              assert data, f'{f} is empty or invalid YAML'
+              print(f'{f}: OK')
+          "
+
+      - name: Run tests
+        run: python -m pytest -v --tb=short

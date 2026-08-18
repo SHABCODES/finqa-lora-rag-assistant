@@ -6,12 +6,12 @@ All tests are pure logic / mock-based, no GPU or vector store required.
 
 from __future__ import annotations
 
+from unittest.mock import MagicMock, patch
+
 import pytest
-from unittest.mock import patch, MagicMock
 
 from agents.tools.calculator import calculator_tool
 from agents.tools.cross_check import cross_check_tool
-
 
 # ── Calculator Tool Tests ───────────────────────────────────────────────────
 

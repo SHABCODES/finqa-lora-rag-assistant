@@ -14,7 +14,11 @@ from __future__ import annotations
 import logging
 
 from agents.scoring import groundedness_score
-from agents.state import AgentState, ABSTAIN_PHRASE, MAX_RETRIES, DEFAULT_GROUNDEDNESS_THRESHOLD
+from agents.state import (
+    DEFAULT_GROUNDEDNESS_THRESHOLD,
+    MAX_RETRIES,
+    AgentState,
+)
 from agents.tracing import traced
 
 logger = logging.getLogger("finqa.nodes.critic")

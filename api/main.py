@@ -27,19 +27,18 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 import torch
-from fastapi import FastAPI, HTTPException, Depends
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import StreamingResponse
+from langchain_community.embeddings import HuggingFaceEmbeddings
+from langchain_community.vectorstores import Chroma
+from peft import PeftModel
 from pydantic import BaseModel, Field
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
-from peft import PeftModel
-from langchain_community.vectorstores import Chroma
-from langchain_community.embeddings import HuggingFaceEmbeddings
 
 from agents import resources
 from agents.graph import compile_graph, make_initial_state
-from agents.state import ABSTAIN_PHRASE
-from middleware.guardrails import validate_request
 from middleware.auth import authenticate
+from middleware.guardrails import validate_request
 from templates import list_templates
 
 logging.basicConfig(level=logging.INFO)

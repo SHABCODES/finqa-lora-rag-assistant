@@ -16,7 +16,6 @@ from __future__ import annotations
 from agents.graph import build_graph, make_initial_state
 from agents.state import AgentState
 
-
 # ── Domain configuration ─────────────────────────────────────────────────────
 
 REQUIREMENTS_TRIAGE_CONFIG = {

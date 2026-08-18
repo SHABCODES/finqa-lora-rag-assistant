@@ -27,12 +27,17 @@ from __future__ import annotations
 
 import logging
 
-from langgraph.graph import StateGraph, END
+from langgraph.graph import END, StateGraph
 
-from agents.state import AgentState, ABSTAIN_PHRASE, DEFAULT_GROUNDEDNESS_THRESHOLD, DEFAULT_TOP_K
-from agents.nodes.retriever import retriever_node
 from agents.nodes.analyst import analyst_node
 from agents.nodes.critic import critic_node, route_after_critic
+from agents.nodes.retriever import retriever_node
+from agents.state import (
+    ABSTAIN_PHRASE,
+    DEFAULT_GROUNDEDNESS_THRESHOLD,
+    DEFAULT_TOP_K,
+    AgentState,
+)
 
 logger = logging.getLogger("finqa.graph")
 

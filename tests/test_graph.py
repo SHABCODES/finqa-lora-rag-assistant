@@ -11,14 +11,14 @@ Validates:
 
 from __future__ import annotations
 
+from unittest.mock import MagicMock, patch
+
 import pytest
-from unittest.mock import patch, MagicMock
 
-from agents.state import AgentState, MAX_RETRIES, ABSTAIN_PHRASE
-from agents.nodes.retriever import retriever_node
-from agents.nodes.critic import critic_node, route_after_critic
 from agents.graph import fallback_node, make_initial_state
-
+from agents.nodes.critic import critic_node, route_after_critic
+from agents.nodes.retriever import retriever_node
+from agents.state import ABSTAIN_PHRASE, MAX_RETRIES, AgentState
 
 # ── Fixtures ─────────────────────────────────────────────────────────────────
 

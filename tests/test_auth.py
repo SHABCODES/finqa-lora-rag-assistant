@@ -12,17 +12,17 @@ from __future__ import annotations
 
 import hashlib
 import os
-import pytest
-from unittest.mock import patch, MagicMock
 from pathlib import Path
+from unittest.mock import MagicMock, patch
+
+import pytest
 
 from middleware.auth import (
-    authenticate,
     _hash_key,
+    authenticate,
     load_auth_config,
     reload_auth_config,
 )
-
 
 # ── Fixtures ─────────────────────────────────────────────────────────────────
 

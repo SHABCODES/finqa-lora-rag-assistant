@@ -10,7 +10,6 @@ from __future__ import annotations
 
 from typing import TypedDict
 
-
 # ── Constants ────────────────────────────────────────────────────────────────
 
 MAX_RETRIES: int = 2

@@ -11,8 +11,8 @@ from __future__ import annotations
 import logging
 import re
 
-from sympy import sympify, SympifyError
 from langchain_core.tools import tool
+from sympy import SympifyError, sympify
 
 logger = logging.getLogger("finqa.tools.calculator")
 

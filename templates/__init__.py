@@ -11,7 +11,7 @@ pattern serves financial Q&A, requirements triage, or any future domain.
 
 from __future__ import annotations
 
-from typing import Callable
+from collections.abc import Callable
 
 from templates.financial_qa import build_financial_qa_graph
 from templates.requirements_triage import build_requirements_triage_graph
