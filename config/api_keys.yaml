@@ -18,12 +18,12 @@ api_keys:
     description: "Development key — analyst access"
 
   # sha256("auditor-dev-key")
-  "e7b2e5b44f2cd3b085cd5b95ad83be7c08e03e481e1f7d4c5f69e8f7b5d9c8a1":
+  "8584494444a26ac8cd37c82af381356672d0fc586c7a584e84a326fd890c9b07":
     role: auditor
     description: "Development key — auditor access"
 
   # sha256("public-dev-key")
-  "c3a8f1d2e4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1":
+  "366dfcb3c875236b4e2288ca5c056f97482405fa184540ef1a37e7c6fd56a403":
     role: public
     description: "Development key — public access"
 

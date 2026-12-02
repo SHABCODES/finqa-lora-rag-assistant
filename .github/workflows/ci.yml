@@ -25,10 +25,10 @@ jobs:
           pip install ruff mypy pytest
 
       - name: Lint (ruff)
-        run: ruff check agents api middleware templates tests
+        run: ruff check agents api middleware templates mcp_server tests
 
       - name: Type check (mypy)
-        run: mypy agents api middleware templates --ignore-missing-imports --no-strict-optional
+        run: mypy agents api middleware templates mcp_server --ignore-missing-imports --no-strict-optional
         continue-on-error: true # non-blocking until the codebase is fully typed
 
       - name: Validate config files
