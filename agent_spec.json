@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "financial-qa-multi-agent",
   "version": "2.0.0",
-  "description": "Multi-agent financial Q&A system using LangGraph orchestration with tool-calling, groundedness evaluation, and retry loops.",
+  "description": "Multi-agent financial Q&A system using LangGraph orchestration with groundedness evaluation and retry loops.",
   "spec_note": "This agent graph could be exported to a portable spec format such as Google Agent Spec (https://github.com/google/agent-spec) for interoperability with other agent frameworks and orchestration platforms.",
 
   "graph": {
@@ -18,10 +18,10 @@
       },
       "analyst": {
         "type": "agent",
-        "description": "Generates an answer using the LoRA fine-tuned LLM with role-specific system prompts. Can invoke tools for calculation and cross-checking.",
+        "description": "Generates an answer using the LoRA fine-tuned LLM with role-specific system prompts. Does not call tools yet; the tools are exposed through the MCP server.",
         "inputs": ["question", "context_text", "system_prompt_prefix", "retries"],
         "outputs": ["answer", "abstained", "tool_calls_made"],
-        "tools": ["calculator", "cross_check"],
+        "tools": [],
         "next": "critic"
       },
       "critic": {

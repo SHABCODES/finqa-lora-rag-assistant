@@ -1,7 +1,7 @@
 # Financial Q&A Assistant — Multi-Agent LangGraph System
 
-A production-oriented multi-agent financial Q&A system built with **LangGraph**, featuring
-a LoRA-fine-tuned LLM, RAG retrieval, tool-calling, groundedness evaluation with retry
+A multi-agent financial Q&A system built with **LangGraph**, featuring
+a LoRA-fine-tuned LLM, RAG retrieval, an MCP tool server, groundedness evaluation with retry
 loops, role-based access control, prompt injection defense, and streaming responses —
 deployed behind a FastAPI service with structured observability.
 
@@ -12,8 +12,9 @@ graph TD
     USER["🧑 User Request"] --> AUTH["🔐 Auth + Guardrails"]
     AUTH --> R["🔍 Retriever Agent"]
     R -->|context chunks| A["📊 Analyst Agent"]
-    A -->|uses tools| T1["🧮 Calculator Tool"]
-    A -->|uses tools| T2["🔎 Cross-Check Tool"]
+    MCP["🔌 MCP Server"] --> T1["🧮 Calculator Tool"]
+    MCP --> T2["🔎 Cross-Check Tool"]
+    MCP --> T3["📄 Filing Search"]
     A -->|answer| C["✅ Critic Agent"]
     C -->|"grounded ✓"| OUT["📤 Response"]
     C -->|"not grounded, retry < 2"| A
@@ -39,7 +40,7 @@ is real multi-agent orchestration, not a linear pipeline.
 | Capability | Implementation | Where |
 |---|---|---|
 | **Multi-agent orchestration** | LangGraph StateGraph with conditional edges, retry loops | `agents/graph.py`, `agents/nodes/` |
-| **Tool-calling** | Calculator (AST-based, arithmetic only) + cross-check retrieval — exposed over MCP; the LangGraph Analyst does not execute them yet | `agents/tools/` |
+| **Tools over MCP** | Filing search, arithmetic-only calculator and evidence retrieval. The LangGraph Analyst does not call them yet | `agents/tools/` |
 | **Agent templates / marketplace** | Parameterized graph pattern (FinQA + Requirements Triage) | `templates/` |
 | **Role-based access control** | Config-driven RBAC with per-role system prompts + groundedness thresholds | `middleware/guardrails.py`, `config/roles.yaml` |
 | **Prompt injection defense** | 12-pattern regex detection + sandwich prompt structure | `middleware/guardrails.py` |
@@ -52,7 +53,7 @@ is real multi-agent orchestration, not a linear pipeline.
 | **Groundedness evaluation** | Rule-based scorer (numeric match + token overlap) | `agents/scoring.py` |
 | **Agent Spec interoperability** | Portable JSON spec documenting graph, tools, roles | `agent_spec.json` |
 | **CI/CD** | GitHub Actions — tests, linting, type checking, config validation | `.github/workflows/ci.yml` |
-| **Production deployment** | FastAPI + Docker with volume-mounted artifacts | `Dockerfile` |
+| **Packaging** | FastAPI + Docker with volume-mounted artifacts | `Dockerfile` |
 
 ## Agent Templates (Marketplace Pattern)
 
@@ -62,7 +63,7 @@ criteria). This demonstrates the "agent marketplace" concept:
 
 | Template | Domain | Status | Tools |
 |---|---|---|---|
-| `financial_qa` | Finance (SEC 10-K analysis) | Production | Calculator, Cross-Check |
+| `financial_qa` | Finance (SEC 10-K analysis) | Working template | None called by the graph yet |
 | `requirements_triage` | Engineering (requirements analysis) | Stub/Demo | — |
 
 Templates are registered in `templates/__init__.py` and listed via `GET /templates`.
@@ -110,6 +111,7 @@ finqa-assistant/
 │   ├── test_graph.py                # Graph orchestration tests (mock-based)
 │   ├── test_guardrails.py           # RBAC + injection tests
 │   ├── test_tools.py                # Calculator + cross-check tests
+│   ├── test_mcp_server.py           # MCP client-server tests
 │   └── test_auth.py                 # Authentication tests
 ├── notebooks/
 │   └── finqa_lora_finetuning.ipynb  # Data prep → fine-tune → eval → RAG

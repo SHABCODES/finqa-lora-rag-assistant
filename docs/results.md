@@ -85,8 +85,8 @@ If taking this further:
   training attempts — real infra debugging, not just running a tutorial
 - **Multi-agent orchestration**: how the Critic-driven retry loop turns groundedness from a
   filter into an orchestration decision, and why that matters for production reliability
-- **Tool-calling design**: why the calculator and cross-check tools exist (prevent hallucinated
-  arithmetic, enable self-verification) and how they're integrated via LangChain's tool interface
+- **Tool design**: the calculator and cross-check tools are exposed over MCP; wiring them into
+  the Analyst is still to be done
 - **Template pattern**: how the same graph topology serves different domains through config
   parameterization, and why that maps to the "agent marketplace" concept
 - **Prompt injection defense**: the 12-pattern detection layer and why it matters for any
