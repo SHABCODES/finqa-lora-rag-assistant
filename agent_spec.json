@@ -48,7 +48,7 @@
 
   "tools": {
     "calculator": {
-      "description": "Safe arithmetic evaluation for financial calculations (deltas, percentages, ratios). Uses sympy for symbolic math — no exec/eval.",
+      "description": "Safe arithmetic evaluation for financial calculations (deltas, percentages, ratios). Parses the expression as an AST and allows arithmetic only — no exec/eval.",
       "input_schema": {
         "type": "object",
         "properties": {

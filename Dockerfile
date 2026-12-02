@@ -13,6 +13,7 @@ COPY api/ ./api/
 COPY agents/ ./agents/
 COPY templates/ ./templates/
 COPY middleware/ ./middleware/
+COPY mcp_server/ ./mcp_server/
 COPY config/ ./config/
 COPY agent_spec.json .
 

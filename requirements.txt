@@ -1,6 +1,6 @@
 fastapi==0.115.0
-uvicorn[standard]==0.30.6
-pydantic==2.9.2
+uvicorn[standard]>=0.31.1,<1
+pydantic>=2.11,<3
 torch==2.4.1
 transformers==4.45.1
 peft==0.13.0
@@ -11,5 +11,5 @@ langchain-community==0.3.1
 chromadb==0.5.5
 sentence-transformers==3.1.1
 langgraph>=0.2.0
-sympy>=1.13
 pyyaml>=6.0
+mcp>=1.23,<2

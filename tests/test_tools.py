@@ -62,6 +62,15 @@ class TestCalculatorTool:
         assert "Error" in result or "disallowed" in result.lower()
 
 
+class TestCalculatorSafety:
+    @pytest.mark.parametrize(
+        "expression", ["print(7)", "len('abc')", "().__class__", "9**9**9", "1/0", "(-8)**0.5"]
+    )
+    def test_rejects_non_arithmetic_and_runs_nothing(self, expression, capsys):
+        assert calculator_tool.invoke(expression).startswith("Error")
+        assert capsys.readouterr().out == ""
+
+
 # ── Cross-Check Tool Tests ──────────────────────────────────────────────────
 
 class TestCrossCheckTool:

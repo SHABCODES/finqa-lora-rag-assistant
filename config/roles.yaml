@@ -5,12 +5,14 @@
 #   - blocked_patterns: regex patterns that reject a query outright
 #   - groundedness_threshold: minimum token-overlap ratio for prose answers
 #   - allowed_templates: which agent templates this role can invoke
+#   - allowed_tools: which tools this role can call through the MCP server
 
 roles:
   analyst:
     system_prompt_prefix: "You are a financial analyst assistant."
     blocked_patterns: []
     groundedness_threshold: 0.5
+    allowed_tools: [search_filings, calculate, cross_check]
     allowed_templates:
       - financial_qa
       - requirements_triage
@@ -21,6 +23,7 @@ roles:
       for every factual claim. Do not paraphrase -- quote directly.
     blocked_patterns: []
     groundedness_threshold: 0.7
+    allowed_tools: [search_filings, calculate, cross_check]
     allowed_templates:
       - financial_qa
 
@@ -39,5 +42,6 @@ roles:
       # Internal system queries
       - '(?i)\b(internal|confidential|proprietary)\s+(report|data|system)\b'
     groundedness_threshold: 0.5
+    allowed_tools: [search_filings, calculate]
     allowed_templates:
       - financial_qa

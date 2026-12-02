@@ -39,7 +39,7 @@ is real multi-agent orchestration, not a linear pipeline.
 | Capability | Implementation | Where |
 |---|---|---|
 | **Multi-agent orchestration** | LangGraph StateGraph with conditional edges, retry loops | `agents/graph.py`, `agents/nodes/` |
-| **Tool-calling** | Calculator (sympy) + cross-check retrieval — model decides when to invoke | `agents/tools/` |
+| **Tool-calling** | Calculator (AST-based, arithmetic only) + cross-check retrieval — exposed over MCP; the LangGraph Analyst does not execute them yet | `agents/tools/` |
 | **Agent templates / marketplace** | Parameterized graph pattern (FinQA + Requirements Triage) | `templates/` |
 | **Role-based access control** | Config-driven RBAC with per-role system prompts + groundedness thresholds | `middleware/guardrails.py`, `config/roles.yaml` |
 | **Prompt injection defense** | 12-pattern regex detection + sandwich prompt structure | `middleware/guardrails.py` |
@@ -91,7 +91,7 @@ finqa-assistant/
 │   │   ├── analyst.py               # Analyst agent (with tool access)
 │   │   └── critic.py                # Critic agent (orchestration decisions)
 │   └── tools/
-│       ├── calculator.py            # Safe arithmetic via sympy
+│       ├── calculator.py            # Safe arithmetic via AST parsing
 │       └── cross_check.py           # Evidence cross-checking
 ├── templates/                       # Agent marketplace pattern
 │   ├── __init__.py                  # Template registry
@@ -123,6 +123,38 @@ finqa-assistant/
 ├── Dockerfile
 └── README.md
 ```
+
+## MCP server
+
+`mcp_server/` exposes the tools over the Model Context Protocol.
+
+| Tool | Does | analyst | auditor | public |
+|---|---|---|---|---|
+| `search_filings` | Returns the closest filing excerpts | yes | yes | yes |
+| `calculate` | Arithmetic only | yes | yes | yes |
+| `cross_check` | Evidence lookup for a claim | yes | yes | no |
+
+Every call needs an API key. Search queries and claims also pass the prompt injection and
+role guardrails.
+
+```bash
+# stdio, for a local MCP client
+FINQA_API_KEY=analyst-dev-key python -m mcp_server
+
+# streamable HTTP at http://127.0.0.1:8001/mcp (send Authorization: Bearer <key>)
+python -m mcp_server --transport http
+```
+
+Client configuration for stdio (set `cwd` to this folder if your client supports it):
+
+```json
+{"mcpServers": {"finqa": {"command": "python", "args": ["-m", "mcp_server"],
+  "cwd": "/path/to/finqa", "env": {"FINQA_API_KEY": "analyst-dev-key"}}}}
+```
+
+The search tools need `artifacts/chroma_finqa/` from the notebook. The development keys are
+public, so replace them before exposing the server beyond your machine. TLS, rate limiting and
+key rotation are not implemented.
 
 ## Running
 
