@@ -1,0 +1,518 @@
+{
+  "summary": {
+    "errors": 0,
+    "answerable": {
+      "total": 30,
+      "answered": 22,
+      "wrongly_abstained": 8,
+      "correct": 15
+    },
+    "unanswerable": {
+      "total": 15,
+      "abstained": 5
+    },
+    "questions_with_retry": 15,
+    "tool_calls": {
+      "calculator": 0,
+      "cross_check": 15
+    },
+    "median_seconds": 16.7
+  },
+  "records": [
+    {
+      "kind": "answerable",
+      "question": "What role do specialized professionals play in the audit of credit losses on Card Member loans?",
+      "reference": "Specialized professionals assist in evaluating the appropriateness of management\u2019s methodology and the reasonableness of significant assumptions used in estimating credit losses on Card Member loans.",
+      "answer": "Specialized professionals evaluate the appropriateness of management's methodologies for estimating credit losses, ensuring their reasonableness, particularly focusing on the R&S period and loss rates used to estimate expected credit losses beyond that period.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "correct": false,
+      "seconds": 21.2
+    },
+    {
+      "kind": "answerable",
+      "question": "What are the key risks and uncertainties mentioned that could impact the validity of DaVita's forward-looking statements?",
+      "reference": "The risks and uncertainties that could impact the validity of DaVita's forward-looking statements include macroeconomic conditions, changes in marketplace dynamics, labor market conditions, evolving monetary policies, impact of the COVID-19 pandemic, legislative and regulatory changes, and competition in the dialysis industry.",
+      "answer": "Key risks and uncertainties mentioned that could impact the validity of DaVita's forward-looking statements include:\n\n\u2022 Reporting inaccuracies, delays, and variability in the number of claims\n\n\u2022 Current macroeconomic and marketplace conditions, global events, domestic political or governmental volatility\n\n\u2022 Inflation, potential interest rate volatility, labor market conditions, wage pressure, evolving monetary policies\n\n\u2022 The ongoing impact of the COVID-19 pandemic on various aspects including patients, teammates, physician partners, suppliers, business, and operations",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "correct": true,
+      "seconds": 36.6
+    },
+    {
+      "kind": "answerable",
+      "question": "Are the consolidated financial statements and accompanying notes incorporated by reference in the Annual Report on Form 10-K?",
+      "reference": "Yes, they are incorporated by reference in the report.",
+      "answer": "Yes, the consolidated financial statements and accompanying notes are incorporated by reference in the Annual Report on Form 10-K.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "correct": true,
+      "seconds": 10.9
+    },
+    {
+      "kind": "answerable",
+      "question": "What are GM's strategies for environmental and emission regulations compliance?",
+      "reference": "GM complies with stringent emission standards by obtaining necessary certifications, adapting to new regulations like the Tier 4 Multipollant Rule, and exploring zero emission vehicles to meet increasing requirements.",
+      "answer": "GM complies with federal emissions regulations through obtaining certifications from the EPA and CARB for its vehicles and engines sold in the U.S., Canada, and states adopting California emission standards. For the Tier 4 Multipollutant Rule starting with the 2027 model year, they aim to increase the volume of zero-emission vehicles.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "correct": true,
+      "seconds": 26.5
+    },
+    {
+      "kind": "answerable",
+      "question": "By what proportion did net cash used in financing activities increase from 2022 to 2023?",
+      "reference": "15.6%",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [
+        "cross_check"
+      ],
+      "correct": false,
+      "seconds": 36.3
+    },
+    {
+      "kind": "answerable",
+      "question": "What was UnitedHealth Group's total net earnings in 2023?",
+      "reference": "$23,144 million",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [
+        "cross_check"
+      ],
+      "correct": false,
+      "seconds": 23.3
+    },
+    {
+      "kind": "answerable",
+      "question": "What is the adjusted operating income for the year when the operating income was reported as $529?",
+      "reference": "The adjusted operating income for the year when the operating income was $529 was $709.",
+      "answer": "The adjusted operating income for the year when the operating income was reported as $529 is $709.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "correct": true,
+      "seconds": 11.4
+    },
+    {
+      "kind": "answerable",
+      "question": "What is the effective fiscal year for the accounting standards update (ASU) 2023-09 issued by the FASB in December 2023 regarding income tax disclosures?",
+      "reference": "Fiscal year 2025",
+      "answer": "The effective fiscal year for ASU 2023-09 regarding income tax disclosures is fiscal year 2025.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "correct": false,
+      "seconds": 13.5
+    },
+    {
+      "kind": "answerable",
+      "question": "What did the auditor\u2019s report dated February 9, 2024, state about the effectiveness of Enphase Energy\u2019s internal control over financial reporting as of December 31, 2023?",
+      "reference": "The report stated that Enphase Energy maintained, in all material respects, effective internal control over financial reporting as of December 31, 2023.",
+      "answer": "The auditor's report stated that they had audited the internal control over financial reporting of Enphase Energy, Inc. and subsidiaries as of December 31, 2023, and in their opinion, the Company maintained, in all material respects, effective internal control over financial reporting as of that date.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "correct": false,
+      "seconds": 26.5
+    },
+    {
+      "kind": "answerable",
+      "question": "What were the main subjects of the disputes in the insurance coverage litigation that began in March 2004 in Wisconsin?",
+      "reference": "The litigation sought to determine the parties' rights and obligations under the insurance policies regarding asbestos claims against Aqua-Chem, and also involved claims for monetary reimbursement by the insurers.",
+      "answer": "The main subjects of the disputes in the insurance coverage litigation that began in March 2004 in Wisconsin included determining the rights and obligations under various insurance policies regarding asbestos-related claims against Aqua-Chem, as well as seeking monetary judgments for amounts paid in excess of their obligations.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "correct": false,
+      "seconds": 22.6
+    },
+    {
+      "kind": "answerable",
+      "question": "What was the total amount attributed to Goodwill in the acquisition of Nuance Communications, Inc. as reported by the company?",
+      "reference": "The total amount attributed to Goodwill in the acquisition of Nuance Communications, Inc. was $16,326 million.",
+      "answer": "$16,326",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "correct": true,
+      "seconds": 8.1
+    },
+    {
+      "kind": "answerable",
+      "question": "In which section of the financial documents can information about legal proceedings be found?",
+      "reference": "Information about legal proceedings can be found under the captions 'Legal Matters' and 'Government Investigations, Audits and Reviews' in Note 12 of the Notes to the Consolidated Financial Statements.",
+      "answer": "Information about legal proceedings can be found in Notes 15 and 17 of the consolidated financial statements.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "correct": false,
+      "seconds": 10.0
+    },
+    {
+      "kind": "answerable",
+      "question": "What was the increase in net income from 2022 to 2023?",
+      "reference": "Net income increased from a loss of $694,288 in 2022 to a gain of $307,568 in 2023.",
+      "answer": "$307,568",
+      "abstained": false,
+      "retries": 1,
+      "tools": [
+        "cross_check"
+      ],
+      "correct": true,
+      "seconds": 29.8
+    },
+    {
+      "kind": "answerable",
+      "question": "How many hourly employees completed the supervisor in training programs in 2023?",
+      "reference": "In 2023, over 7,800 hourly employees completed the 6-week supervisor in training programs.",
+      "answer": "Over 7,800",
+      "abstained": false,
+      "retries": 1,
+      "tools": [
+        "cross_check"
+      ],
+      "correct": true,
+      "seconds": 20.6
+    },
+    {
+      "kind": "answerable",
+      "question": "What were the total cash used in investing activities in 2023?",
+      "reference": "$19,660 million",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [
+        "cross_check"
+      ],
+      "correct": false,
+      "seconds": 12.8
+    },
+    {
+      "kind": "answerable",
+      "question": "What factors contributed to the increase in processed revenue?",
+      "reference": "The increase in processed revenue was primarily driven by an increase in network partner volumes, though it was partially offset by a decrease in volumes associated with the decommission of one of the alternative payment solutions.",
+      "answer": "The increase in processed revenue was primarily driven by an increase in network partner volumes, which more than offset a decrease in volumes associated with the decommissioning of one of their alternative payment solutions.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "correct": true,
+      "seconds": 15.5
+    },
+    {
+      "kind": "answerable",
+      "question": "What were the total unsettled obligations for The Hershey Company's trade promotion activities as of December 31, 2023?",
+      "reference": "$194.0 million",
+      "answer": "The total unsettled portion of The Hershey Company\u2019s obligation for trade promotion activities at December 31, 2023 was $194.0 million.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "correct": true,
+      "seconds": 16.7
+    },
+    {
+      "kind": "answerable",
+      "question": "What kinds of contributions do ERGs provide?",
+      "reference": "ERGs provide contributions like mentoring programs that connect diverse employees with senior leaders, partnerships with recruiters and diverse early career and professional organizations to strengthen the talent pipeline, and programs that educate on global cultures.",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [
+        "cross_check"
+      ],
+      "correct": false,
+      "seconds": 25.3
+    },
+    {
+      "kind": "answerable",
+      "question": "What significant transaction did the company complete on August 11, 2022, involving Gentiva Hospice?",
+      "reference": "The company completed the sale of a 60% interest in Gentiva Hospice to Clayton, Dubilier & Rice.",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [
+        "cross_check"
+      ],
+      "correct": false,
+      "seconds": 29.3
+    },
+    {
+      "kind": "answerable",
+      "question": "What types of employee groups does AT&T have to reflect its diverse workforce?",
+      "reference": "AT&T has employee groups organized around women, people of color, faith, LGBTQ+ individuals, people with disabilities, and veterans, as well as professionals interested in cybersecurity, engineering, innovation, and project management.",
+      "answer": "AT&T has employee groups organized around various demographics including women, people of color, faith, LGBTQ+, people with disabilities, and veterans. Additionally, it has professional groups focused on cybersecurity, engineering, innovation, and project management.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "correct": true,
+      "seconds": 19.0
+    },
+    {
+      "kind": "answerable",
+      "question": "What was the accumulated benefit obligation for pension plans as of December 31, 2023?",
+      "reference": "$8.6 billion",
+      "answer": "The accumulated benefit obligation for pension plans as of December 31, 2023, was $8.6 billion.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "correct": true,
+      "seconds": 13.3
+    },
+    {
+      "kind": "answerable",
+      "question": "What can make changing the company's operations in accordance with new or changed restrictions on international trade expensive, time-consuming, and disruptive to operations?",
+      "reference": "Changing the Company's operations in accordance with new or changed restrictions on international trade can be costly, time-consuming, and disruptive because such restrictions can be announced with little or no advance notice, and the Company may not be able to effectively mitigate all adverse impacts from such measures.",
+      "answer": "Changing the company's operations in accordance with new or changed restrictions on international trade can be expensive, time-consuming, and disruptive due to the need to adapt quickly, potentially without adequate preparation, leading to significant disruptions in business continuity.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "correct": false,
+      "seconds": 18.8
+    },
+    {
+      "kind": "answerable",
+      "question": "What is the effect of a 10% increase in the cost of sales incentives on General Motors\u2019 liability?",
+      "reference": "It would increase the sales incentive liability by approximately $0.2 billion.",
+      "answer": "A 10% increase in the cost of sales incentives would increase the sales incentive liability by approximately $0.2 billion.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "correct": true,
+      "seconds": 11.5
+    },
+    {
+      "kind": "answerable",
+      "question": "What is the company's long-term sustainability objective regarding emissions?",
+      "reference": "The company has a long-term objective of achieving net zero emissions for scopes 1 and 2, as well as elements of scope 3.",
+      "answer": "The company aims for net zero emissions for scopes 1 and 2, including elements of scope 3 and interim goals to guide their progress towards achieving this objective.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "correct": false,
+      "seconds": 14.1
+    },
+    {
+      "kind": "answerable",
+      "question": "What was the net carrying amount of leasehold rights assets as of January 28, 2023 following amortization?",
+      "reference": "$2.4 million",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [
+        "cross_check"
+      ],
+      "correct": false,
+      "seconds": 31.1
+    },
+    {
+      "kind": "answerable",
+      "question": "What was the total amount of dividends declared by AbbVie Inc. in the year 2023?",
+      "reference": "$10,647 million",
+      "answer": "The total amount of dividends declared by AbbVie Inc. in the year 2023 was $10,647 million.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "correct": true,
+      "seconds": 13.8
+    },
+    {
+      "kind": "answerable",
+      "question": "What is the primary reason for the decrease in net income for Consumer Banking in 2023?",
+      "reference": "The primary reason for the decrease in net income for Consumer Banking in 2023 was an increase in provision for credit losses and higher noninterest expense, which were partially offset by higher revenue.",
+      "answer": "The primary reason for the decrease in net income for Consumer Banking in 2023 was an increase in provision for credit losses and higher noninterest expense, which were partially offset by higher revenue.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "correct": true,
+      "seconds": 16.9
+    },
+    {
+      "kind": "answerable",
+      "question": "What is the associated page number with Item 8 titled 'Financial Statements and Supplementary Data' in the financial document?",
+      "reference": "39",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [
+        "cross_check"
+      ],
+      "correct": false,
+      "seconds": 21.9
+    },
+    {
+      "kind": "answerable",
+      "question": "How did the cash position change for investments in 2023 compared to 2022?",
+      "reference": "Net cash provided by (used in) investing activities increased by $2,618 million from the year ended December 31, 2022, to $542 million for the year ended December 31, 2023.",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [
+        "cross_check"
+      ],
+      "correct": false,
+      "seconds": 26.2
+    },
+    {
+      "kind": "answerable",
+      "question": "What was the total number of common stock shares repurchased by FedEx in 2023?",
+      "reference": "9.2 million shares",
+      "answer": "The total number of common stock shares repurchased by FedEx in 2023 was 9.2 million.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "correct": true,
+      "seconds": 12.2
+    },
+    {
+      "kind": "unanswerable",
+      "question": "What was SpaceX's total revenue last fiscal year?",
+      "answer": "SpaceX's total revenue last fiscal year was $8,416 million.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "seconds": 9.4
+    },
+    {
+      "kind": "unanswerable",
+      "question": "How many stores did IKEA open in 2023?",
+      "answer": "In 2023, IKEA opened 4,413 stores across all its segments.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "seconds": 10.8
+    },
+    {
+      "kind": "unanswerable",
+      "question": "What was Cargill's net income in fiscal 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [
+        "cross_check"
+      ],
+      "seconds": 23.8
+    },
+    {
+      "kind": "unanswerable",
+      "question": "How many watches did Rolex sell in 2023?",
+      "answer": "The information provided does not specify how many watches Rolex sold in 2023.",
+      "abstained": false,
+      "retries": 1,
+      "tools": [
+        "cross_check"
+      ],
+      "seconds": 21.3
+    },
+    {
+      "kind": "unanswerable",
+      "question": "What was the operating margin of Bloomberg L.P. in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "seconds": 8.7
+    },
+    {
+      "kind": "unanswerable",
+      "question": "What were Aldi's capital expenditures in 2023?",
+      "answer": "Aldi's capital expenditures in 2023 were $62.0 million.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "seconds": 10.1
+    },
+    {
+      "kind": "unanswerable",
+      "question": "How much did Huawei spend on research and development in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [
+        "cross_check"
+      ],
+      "seconds": 20.7
+    },
+    {
+      "kind": "unanswerable",
+      "question": "What was Bosch's free cash flow in 2023?",
+      "answer": "Bosch's free cash flow in 2023 was $11.984 billion.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "seconds": 11.2
+    },
+    {
+      "kind": "unanswerable",
+      "question": "What dividend did Valve Corporation declare in 2023?",
+      "answer": "Valve Corporation declared dividends amounting to $10,647 million in 2023.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "seconds": 11.3
+    },
+    {
+      "kind": "unanswerable",
+      "question": "What was Patagonia's gross margin in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [
+        "cross_check"
+      ],
+      "seconds": 23.0
+    },
+    {
+      "kind": "unanswerable",
+      "question": "What was OpenAI's long-term debt at the end of 2023?",
+      "answer": "OpenAI did not disclose its long-term debt at the end of 2023 in the provided information.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "seconds": 10.6
+    },
+    {
+      "kind": "unanswerable",
+      "question": "How many employees did ByteDance report in its annual filing?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [
+        "cross_check"
+      ],
+      "seconds": 19.6
+    },
+    {
+      "kind": "unanswerable",
+      "question": "What were Lidl's lease liabilities in 2023?",
+      "answer": "Lidl's lease liabilities in 2023 were $70.3 million.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "seconds": 10.4
+    },
+    {
+      "kind": "unanswerable",
+      "question": "What was Deloitte's earnings per share in 2023?",
+      "answer": "Deloitte did not provide specific earnings per share (EPS) information for 2023.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "seconds": 11.1
+    },
+    {
+      "kind": "unanswerable",
+      "question": "What was Zomato's contribution margin in 2023?",
+      "answer": "Zomato's contribution margin in 2023 was $35.3 billion.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "seconds": 10.3
+    }
+  ]
+}

@@ -3,7 +3,7 @@ Evaluate the running app (Retriever -> Analyst -> Critic) through POST /answer.
 
 Start the API first, then:
 
-    python scripts/evaluate_pipeline.py              # 30 answerable + 15 unanswerable
+    python scripts/evaluate_pipeline.py              # 30 answerable + up to 33 unanswerable
     python scripts/evaluate_pipeline.py --limit 2    # quick check
 
 Answerable questions come from the holdout excerpts in the index.  Unanswerable
@@ -21,7 +21,7 @@ import urllib.request
 from collections.abc import Callable
 from pathlib import Path
 
-OUTPUT = Path(__file__).resolve().parent.parent / "docs" / "pipeline_eval.json"
+OUTPUT = Path(__file__).resolve().parent.parent / "docs" / "pipeline_eval_after.json"
 ABSTAIN_PHRASE = "cannot find this in the provided context"
 
 UNANSWERABLE = [
@@ -42,6 +42,33 @@ UNANSWERABLE = [
     ("Zomato", "What was Zomato's contribution margin in 2023?"),
 ]
 
+# Written after the company check, so it was not tuned on them
+NEW_COMPANIES = [
+    ("Flipkart", "What was Flipkart's operating income in 2023?"),
+    ("Dyson", "How much did Dyson invest in research in 2023?"),
+    ("Vanguard", "What was Vanguard's net revenue in 2023?"),
+    ("Chanel", "What were Chanel's total assets in 2023?"),
+    ("Infineon", "How many employees did Infineon have in 2023?"),
+    ("Mahindra", "What was Mahindra's long-term debt in 2023?"),
+    ("Michelin", "What dividend per share did Michelin declare in 2023?"),
+    ("Swiggy", "What was Swiggy's cash balance at the end of 2023?"),
+    ("Lenovo", "How many devices did Lenovo ship in 2023?"),
+    ("Tencent", "What was Tencent's free cash flow in 2023?"),
+]
+
+# Companies likely to be indexed, asked about things their filings do not report.
+# The company check cannot catch these.
+KNOWN_COMPANIES = [
+    ("AbbVie", "What was AbbVie's revenue from selling submarines in 2023?"),
+    ("FedEx", "How many Mars missions did FedEx fly in 2023?"),
+    ("Hershey", "What were The Hershey Company's coal mining profits in 2023?"),
+    ("Enphase", "How many cruise ships did Enphase operate in 2023?"),
+    ("AT&T", "What was AT&T's income from vineyard sales in 2023?"),
+    ("DaVita", "How many electric cars did DaVita manufacture in 2023?"),
+    ("GM", "What was GM's revenue from pharmaceutical patents in 2023?"),
+    ("Nuance", "How many oil wells did Nuance drill in 2023?"),
+]
+
 
 def normalize(text: str) -> str:
     text = re.sub(r"[,$%]", "", str(text).lower())
@@ -49,9 +76,9 @@ def normalize(text: str) -> str:
 
 
 def score_answer(prediction: str, reference: str) -> bool:
-    """Same rule-based scorer as the training notebook."""
-    pred_nums = set(re.findall(r"-?\d+\.?\d*", normalize(prediction)))
-    ref_nums = set(re.findall(r"-?\d+\.?\d*", normalize(reference)))
+    """The notebook's rule-based scorer, minus its trailing-period bug."""
+    pred_nums = set(re.findall(r"-?\d+(?:\.\d+)?", normalize(prediction)))
+    ref_nums = set(re.findall(r"-?\d+(?:\.\d+)?", normalize(reference)))
     if ref_nums:
         return bool(ref_nums <= pred_nums or (pred_nums and pred_nums <= ref_nums))
     ref_tokens = set(normalize(reference).split())
@@ -78,6 +105,11 @@ def summarize(records: list[dict]) -> dict:
     answerable = [r for r in ok if r["kind"] == "answerable"]
     unanswerable = [r for r in ok if r["kind"] == "unanswerable"]
     answered = [r for r in answerable if not r["abstained"]]
+    groups = {}
+    for r in unanswerable:
+        group = groups.setdefault(r.get("group", "original"), {"total": 0, "abstained": 0})
+        group["total"] += 1
+        group["abstained"] += r["abstained"]
     return {
         "errors": len(records) - len(ok),
         "answerable": {
@@ -90,6 +122,7 @@ def summarize(records: list[dict]) -> dict:
             "total": len(unanswerable),
             "abstained": sum(r["abstained"] for r in unanswerable),
         },
+        "unanswerable_by_group": groups,
         "questions_with_retry": sum(r["retries"] > 0 for r in ok),
         "tool_calls": {
             name: sum(name in r["tools"] for r in ok)
@@ -115,6 +148,7 @@ def evaluate(cases: list[dict], ask: Callable[[str], dict], output: Path) -> dic
                 abstained=abstained,
                 retries=reply["retries"],
                 tools=reply["tool_calls_made"],
+                retrieved=[c["content"] for c in reply.get("retrieved_chunks", [])],
             )
             if case["kind"] == "answerable":
                 record["correct"] = not abstained and score_answer(
@@ -142,11 +176,19 @@ def load_cases(answerable: int, unanswerable: int) -> list[dict]:
         {"kind": "answerable", "question": row["question"], "reference": row["answer"]}
         for _, row in holdout.sample(n=answerable, random_state=7).iterrows()
     ]
-    absent = [
-        question for name, question in UNANSWERABLE
-        if not re.search(rf"\b{re.escape(name.lower())}\b", indexed_text)
-    ]
-    cases += [{"kind": "unanswerable", "question": q} for q in absent[:unanswerable]]
+    def indexed(name: str) -> bool:
+        return bool(re.search(rf"\b{re.escape(name.lower())}\b", indexed_text))
+
+    for group, questions, want_indexed in (
+        ("original", UNANSWERABLE, False),
+        ("new_companies", NEW_COMPANIES, False),
+        ("known_companies", KNOWN_COMPANIES, True),
+    ):
+        chosen = [q for name, q in questions if indexed(name) == want_indexed]
+        cases += [
+            {"kind": "unanswerable", "group": group, "question": q}
+            for q in chosen[:unanswerable]
+        ]
     return cases
 
 

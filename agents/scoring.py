@@ -5,8 +5,8 @@ Extracted from api/main.py so that both the Critic node and the API layer
 share a single source of truth, and tests can import these without triggering
 torch/transformers/chromadb imports.
 
-The logic is intentionally kept identical to the original notebook scorer so
-that eval_comparison.json numbers don't silently drift.
+Differs from the notebook scorer in one way: a sentence-ending period is no
+longer kept as part of a number ("2025." now matches "2025").
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ def normalize(s: str) -> str:
 
 def extract_numbers(s: str) -> set[str]:
     """Pull all decimal / integer tokens from a normalized string."""
-    return set(re.findall(r"-?\d+\.?\d*", normalize(s)))
+    return set(re.findall(r"-?\d+(?:\.\d+)?", normalize(s)))
 
 
 def groundedness_score(
