@@ -17,6 +17,12 @@ from agents import resources
 logger = logging.getLogger("finqa.tools.cross_check")
 
 
+def find_evidence(claim: str, k: int = 2) -> list[str]:
+    """Return the excerpts closest to a claim. Raises if retrieval is unavailable."""
+    vectordb = resources.require("vectordb")
+    return [doc.page_content for doc in vectordb.similarity_search(claim, k=k)]
+
+
 @tool
 def cross_check_tool(claim: str) -> str:
     """Search the document store for evidence supporting or contradicting a claim.

@@ -85,8 +85,8 @@ If taking this further:
   training attempts — real infra debugging, not just running a tutorial
 - **Multi-agent orchestration**: how the Critic-driven retry loop turns groundedness from a
   filter into an orchestration decision, and why that matters for production reliability
-- **Tool design**: the calculator and cross-check tools are exposed over MCP; wiring them into
-  the Analyst is still to be done
+- **Tool design**: the calculator and cross-check tools are called by the Analyst and exposed over
+  MCP; computed figures must come from the retrieved text
 - **Template pattern**: how the same graph topology serves different domains through config
   parameterization, and why that maps to the "agent marketplace" concept
 - **Prompt injection defense**: the 12-pattern detection layer and why it matters for any

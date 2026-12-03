@@ -50,6 +50,9 @@ class AgentState(TypedDict, total=False):
     # ── Generation (written by Analyst node) ─────────────────────────────
     answer: str
     tool_calls_made: list[str]   # names of tools the Analyst invoked
+    tool_results: list[str]      # readable record of what each tool returned
+    calculation: str             # "expression = result" from the calculator
+    extra_evidence: str          # excerpts added by cross_check on a retry
 
     # ── Evaluation (written by Critic node) ──────────────────────────────
     grounded: bool

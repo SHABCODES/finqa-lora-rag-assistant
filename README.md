@@ -40,7 +40,7 @@ is real multi-agent orchestration, not a linear pipeline.
 | Capability | Implementation | Where |
 |---|---|---|
 | **Multi-agent orchestration** | LangGraph StateGraph with conditional edges, retry loops | `agents/graph.py`, `agents/nodes/` |
-| **Tools over MCP** | Filing search, arithmetic-only calculator and evidence retrieval. The LangGraph Analyst does not call them yet | `agents/tools/` |
+| **Tools over MCP** | Arithmetic-only calculator and evidence retrieval, called by the Analyst and also exposed over MCP with filing search | `agents/tools/` |
 | **Agent templates / marketplace** | Parameterized graph pattern (FinQA + Requirements Triage) | `templates/` |
 | **Role-based access control** | Config-driven RBAC with per-role system prompts + groundedness thresholds | `middleware/guardrails.py`, `config/roles.yaml` |
 | **Prompt injection defense** | 12-pattern regex detection + sandwich prompt structure | `middleware/guardrails.py` |
@@ -89,7 +89,7 @@ finqa-assistant/
 │   ├── tracing.py                   # Per-node structured tracing
 │   ├── nodes/
 │   │   ├── retriever.py             # Retriever agent
-│   │   ├── analyst.py               # Analyst agent (with tool access)
+│   │   ├── analyst.py               # Analyst agent (calls calculator and cross-check)
 │   │   └── critic.py                # Critic agent (orchestration decisions)
 │   └── tools/
 │       ├── calculator.py            # Safe arithmetic via AST parsing
@@ -112,7 +112,11 @@ finqa-assistant/
 │   ├── test_guardrails.py           # RBAC + injection tests
 │   ├── test_tools.py                # Calculator + cross-check tests
 │   ├── test_mcp_server.py           # MCP client-server tests
+│   ├── test_tool_use.py             # Analyst tool-call tests
 │   └── test_auth.py                 # Authentication tests
+├── scripts/
+│   ├── build_index.py               # Builds the Chroma store
+│   └── evaluate_pipeline.py         # Full-pipeline evaluation
 ├── notebooks/
 │   └── finqa_lora_finetuning.ipynb  # Data prep → fine-tune → eval → RAG
 ├── docs/
@@ -170,10 +174,34 @@ pip install -r requirements.txt
 uvicorn api.main:app --reload --port 8000
 ```
 
+### How the Analyst uses tools
+
+- **Calculator:** for arithmetic questions, the model proposes an expression. It runs only if
+  every figure in it appears in the retrieved text. This does not check that the model chose
+  the right figures.
+- **Cross-check:** when the Critic rejects an answer, the Analyst searches for evidence on it
+  before retrying. Roles without `cross_check` in `config/roles.yaml` skip this.
+
+### Build the index and evaluate
+
+Put the adapter in `artifacts/finqa-lora-adapter-v2/`, then:
+
+```bash
+pip install -r requirements-data.txt
+python scripts/build_index.py
+uvicorn api.main:app --port 8000          # leave running
+python scripts/evaluate_pipeline.py       # in a second terminal
+```
+
+The evaluation writes `docs/pipeline_eval.json`.
+
 ### Docker
 ```bash
 docker build -t finqa-assistant .
-docker run -p 8000:8000 -v $(pwd)/artifacts:/app/artifacts finqa-assistant
+docker run -p 8000:8000 \
+  -v $(pwd)/artifacts:/app/artifacts \
+  -v $HOME/.cache/huggingface:/root/.cache/huggingface \
+  finqa-assistant
 ```
 
 ### API Examples

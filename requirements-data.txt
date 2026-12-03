@@ -1,0 +1,6 @@
+# Only needed by scripts/ (index build and evaluation)
+-r requirements.txt
+datasets>=3,<4
+pyarrow<19
+pandas<3
+numpy<2

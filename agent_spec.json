@@ -18,10 +18,10 @@
       },
       "analyst": {
         "type": "agent",
-        "description": "Generates an answer using the LoRA fine-tuned LLM with role-specific system prompts. Does not call tools yet; the tools are exposed through the MCP server.",
+        "description": "Generates an answer using the LoRA fine-tuned LLM with role-specific system prompts. Calls the calculator on arithmetic questions and cross-check on retries, subject to the role's allowed tools.",
         "inputs": ["question", "context_text", "system_prompt_prefix", "retries"],
-        "outputs": ["answer", "abstained", "tool_calls_made"],
-        "tools": [],
+        "outputs": ["answer", "abstained", "tool_calls_made", "tool_results"],
+        "tools": ["calculator", "cross_check"],
         "next": "critic"
       },
       "critic": {

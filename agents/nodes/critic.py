@@ -27,7 +27,8 @@ logger = logging.getLogger("finqa.nodes.critic")
 def critic_node(state: AgentState) -> dict:
     """Evaluate the Analyst's answer for groundedness.
 
-    Reads: answer, context_text, abstained, retries, groundedness_threshold
+    Reads: answer, context_text, extra_evidence, calculation, abstained, retries,
+        groundedness_threshold
     Writes: grounded, retries (incremented if not grounded)
     """
     with traced("critic", state) as trace:
@@ -57,7 +58,13 @@ def critic_node(state: AgentState) -> dict:
                 "node_traces": state.get("node_traces", []),
             }
 
-        grounded = groundedness_score(answer, context_text, threshold=threshold)
+        # Evidence = retrieved text, cross-check excerpts and the calculator result
+        calculated = state.get("calculation", "").rpartition("=")[2].strip().lstrip("-")
+        signed = state.get("calculation", "").rpartition("=")[2].strip()
+        evidence = " ".join(
+            [context_text, state.get("extra_evidence", ""), signed, calculated],
+        )
+        grounded = groundedness_score(answer, evidence, threshold=threshold)
 
         if grounded:
             trace["detail"] = f"accepted — grounded (threshold={threshold})"
