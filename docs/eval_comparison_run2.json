@@ -1,0 +1,487 @@
+{
+  "baseline_accuracy": 0.7166666666666667,
+  "finetuned_accuracy": 0.7333333333333333,
+  "n_eval": 60,
+  "examples": [
+    {
+      "question": "What position did K. Michelle Borninkhof hold at McDonald\u2019s before joining AutoZone?",
+      "reference": "Chief Information Officer and Vice President for U.S. Technology",
+      "baseline_prediction": "K. Michelle Borninkhof held the position of Chief Information Officer and Vice President for U.S. Technology at McDonald's from 2018 onwards.",
+      "baseline_correct": true,
+      "finetuned_prediction": "K. Michelle Borninkhof held the position of Chief Information Officer and Vice President for U.S. Technology at McDonald's from 2018.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What are the types of dialysis available for ESKD patients and how often is hemodialysis typically performed?",
+      "reference": "The types of dialysis available for ESKD patients are hemodialysis and peritoneal dialysis. Hemodialysis is usually performed three times per week.",
+      "baseline_prediction": "The types of dialysis available for ESKD (End-Stage Kidney Disease) patients include hemodialysis and peritoneal dialysis. Hemodialysis is typically performed three times per week.",
+      "baseline_correct": true,
+      "finetuned_prediction": "ESKD patients have two main dialysis options: hemodialysis, which is usually performed three times per week, and peritoneal dialysis.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What is the purpose of the Employee Opinion Survey at Salesforce?",
+      "reference": "The Employee Opinion Survey is a vehicle for employees to provide confidential feedback on their experience at Salesforce, which is then used to assess employee engagement, company culture, and workplace environment.",
+      "baseline_prediction": "The purpose of the Employee Opinion Survey at Salesforce is to gather feedback from employees to assess their experience as an employee, evaluate company culture, and understand the workplace environment.",
+      "baseline_correct": true,
+      "finetuned_prediction": "The purpose of the Employee Opinion Survey at Salesforce is to gather feedback from employees about their experiences as employees, which helps assess employee engagement, company culture, and workplace environment.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "How does Iron Mountain recognize revenue from its contracts?",
+      "reference": "Iron Mountain recognizes revenue from contracts when or as control of promised goods or services is transferred to the customer, reflecting the consideration they expect to receive, in accordance with ASC 606.",
+      "baseline_prediction": "Iron Mountain recognizes revenue when or as control over the promised goods or services is transferred to the customer, based on the expected entitlement to receive payment for those goods or services.",
+      "baseline_correct": false,
+      "finetuned_prediction": "Iron Mountain recognizes revenue when or as control over the promised goods or services is transferred to the customer, based on the expected entitlement to receive consideration.",
+      "finetuned_correct": false
+    },
+    {
+      "question": "What were the total acquisition-related expenses recognized in 2021 in connection with the acquisition of MIRROR?",
+      "reference": "In 2021, the total acquisition-related expenses recognized in connection with the acquisition of MIRROR amounted to $41.394 million.",
+      "baseline_prediction": "The total acquisition-related expenses recognized in 2021 in connection with the acquisition of MIRROR was $41,394.",
+      "baseline_correct": false,
+      "finetuned_prediction": "The total acquisition-related expenses recognized in 2021 in connection with the acquisition of MIRROR was $41,394.",
+      "finetuned_correct": false
+    },
+    {
+      "question": "By what percentage has Chevron's UK oil-equivalent production increased from 2022 to 2023?",
+      "reference": "4 percent",
+      "baseline_prediction": "The UK oil-equivalent production of Chevron has increased by approximately 4% from 2022 to 2023.",
+      "baseline_correct": true,
+      "finetuned_prediction": "Chevron's UK oil-equivalent production has increased by approximately 4% from 2022 to 2023.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What was the increase in UnitedHealthcare's Medicare Advantage individuals served from 2022 to 2023?",
+      "reference": "590 thousand",
+      "baseline_prediction": "The increase in UnitedHealthcare's Medicare Advantage individuals served from 2022 to 2023 was 590 thousand.",
+      "baseline_correct": true,
+      "finetuned_prediction": "The increase in UnitedHealthcare's Medicare Advantage individuals served from 2022 to 2023 was 590 thousand.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What limitations are imposed by the Dodd-Frank Act on network exclusivity and merchant routing in the U.S.?",
+      "reference": "The Dodd-Frank Act imposes limitations on network exclusivity by restricting merchant routing choices for debit and prepaid market segments in the U.S.",
+      "baseline_prediction": "The Dodd-Frank Act imposes limitations on network exclusivity and restrictions on merchant routing choice for the debit and prepaid market segments in the U.S.",
+      "baseline_correct": true,
+      "finetuned_prediction": "The Dodd-Frank Act restricts network exclusivity and merchant routing choices for the debit and prepaid markets in the U.S.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What was the total amount of future lease payments under operating leases as of December 31, 2023?",
+      "reference": "$17.7 billion",
+      "baseline_prediction": "$17.7 billion.",
+      "baseline_correct": true,
+      "finetuned_prediction": "The total amount of future lease payments under operating leases as of December 31, 2023, was $17.7 billion.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What was the gross margin as a percentage of net revenue for the fiscal year 2023?",
+      "reference": "69%",
+      "baseline_prediction": "The gross margin was 69% of net revenue in fiscal year 2023.",
+      "baseline_correct": true,
+      "finetuned_prediction": "The gross margin was 69% of net revenue in fiscal year 2023.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What are Etsy's main operating marketplaces as of 2023?",
+      "reference": "As of 2023, Etsy's main operating marketplaces are Etsy.com, Reverb, and Depop.",
+      "baseline_prediction": "Etsy's main operating marketplaces as of 2023 include Etsy.com, Reverb (a musical instrument marketplace), and Depop (a fashion resale marketplace).",
+      "baseline_correct": true,
+      "finetuned_prediction": "Etsy operates its primary marketplace through Etsy.com, along with other marketplaces such as Reverb (for musical instruments) and Depop (for fashion resale).",
+      "finetuned_correct": false
+    },
+    {
+      "question": "What are the attendance figures for movie theaters in the United Kingdom and Germany in 2023?",
+      "reference": "United Kingdom had 124.4 million and Germany had 96.3 million.",
+      "baseline_prediction": "The attendance figure for movie theaters in the United Kingdom is 124.4 million, while in Germany it is 96.3 million in 2023.",
+      "baseline_correct": true,
+      "finetuned_prediction": "In 2023, the attendance figure for movie theaters in the United Kingdom was 124.4 million, while in Germany it was 96.3 million.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "How did the sensitivity of EVE change with interest rate increases in 2023?",
+      "reference": "As interest rates rose throughout 2023, the sensitivity of Economic Value of Equity (EVE) generally trended higher due to the shortening of liability duration.",
+      "baseline_prediction": "EVE sensitivity generally trended higher due to a shortening of liability duration.",
+      "baseline_correct": false,
+      "finetuned_prediction": "EVE sensitivity increased as interest rates rose throughout 2023.",
+      "finetuned_correct": false
+    },
+    {
+      "question": "What type of financial documents are included in Part IV, Item 15(a)(1) of the Annual Report on Form 10-K?",
+      "reference": "The consolidated financial statements and accompanying notes are included.",
+      "baseline_prediction": "The type of financial documents included in Part IV, Item 15(a)(1) of the Annual Report on Form 10-K are the consolidated financial statements and their accompanying notes.",
+      "baseline_correct": true,
+      "finetuned_prediction": "Part IV, Item 15(a)(1) includes the consolidated financial statements and accompanying notes.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What causes the Company to perform quantitative goodwill impairment tests outside its annual schedule?",
+      "reference": "Quantitative goodwill impairment tests outside the annual schedule are performed when specific events or changes in circumstances indicate that the carrying value of a reporting unit may exceed its fair value.",
+      "baseline_prediction": "An event or circumstance changes indicate that the carrying value of a reporting unit exceeds its fair market value, prompting the Company to perform an interim quantitative goodwill impairment test.",
+      "baseline_correct": false,
+      "finetuned_prediction": "An event or circumstance indicates that the carrying value of a reporting unit exceeds its fair market value, prompting the Company to perform an interim quantitative goodwill impairment test.",
+      "finetuned_correct": false
+    },
+    {
+      "question": "What methodology does the company use to recognize automotive sales revenue?",
+      "reference": "The company recognizes automotive sales revenue upon delivery to the customer, which is the point when control of a vehicle transfers.",
+      "baseline_prediction": "The company recognizes automotive sales revenue upon delivery to the customer, which occurs when the control of the vehicle transfers.",
+      "baseline_correct": true,
+      "finetuned_prediction": "The company recognizes automotive sales revenue upon delivery to the customer, where the control of the vehicle transfers.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What was Ford's company adjusted free cash flow in 2023?",
+      "reference": "$6.8 billion",
+      "baseline_prediction": "$6.8 billion.",
+      "baseline_correct": true,
+      "finetuned_prediction": "Ford's company-adjusted free cash flow in 2023 was $6.8 billion.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "Which section of the report discusses Legal Proceedings?",
+      "reference": "Legal Proceedings are discussed in Note 10 to the consolidated financial statements included in Item 8 of the report.",
+      "baseline_prediction": "The relevant information is found in Item 8 of the report, which includes a discussion on Legal Proceedings as part of the notes to the consolidated financial statements.",
+      "baseline_correct": true,
+      "finetuned_prediction": "The section discussing Legal Proceedings is found in Note 10 to the consolidated financial statements included in Item 8 of this Report.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What is the rate for the Singapore Swap Offer Rate as of December 31, 2023?",
+      "reference": "3.62%",
+      "baseline_prediction": "The rate for the Singapore Swap Offer Rate (SOR) as of December 31, 2023, is 3.62%.",
+      "baseline_correct": true,
+      "finetuned_prediction": "The Singapore Swap Offer Rate (SOR) as of December 31, 2023, was 3.62%.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What are some of the risks associated with owning and operating clearing houses?",
+      "reference": "Risks associated with owning and operating clearing houses include defaults by clearing members, risks related to investing margin and guaranty funds, and the cost of operating the clearing houses.",
+      "baseline_prediction": "Some of the risks associated with owning and operating clearing houses include:\n\n1. Risks related to defaults by clearing members.\n2. Risks related to investing margin and guarantee funds.\n3. The cost of operating the clearing house.",
+      "baseline_correct": true,
+      "finetuned_prediction": "Some of the risks associated with owning and operating clearing houses include default risk from clearing members, investment risks related to margin and guarantee funds, and operational costs for running the clearing house.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What year was American Express founded and when was it incorporated as a New York corporation?",
+      "reference": "American Express was founded in 1850 and was incorporated as a New York corporation in 1965.",
+      "baseline_prediction": "American Express was founded in 1850 and incorporated as a New York corporation in 1965.",
+      "baseline_correct": true,
+      "finetuned_prediction": "American Express was founded in 1850 and incorporated as a New York corporation in 1965.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What is the maximum borrowing limit of the debt financing provided by the syndicate of Chinese financial institutions for Universal Beijing Resort?",
+      "reference": "\u00a529.7 billion RMB (approximately $4.2 billion)",
+      "baseline_prediction": "\u00a529.7 billion RMB (approximately $4.2 billion).",
+      "baseline_correct": true,
+      "finetuned_prediction": "The maximum borrowing limit of the debt financing provided by the syndicate of Chinese financial institutions for Universal Beijing Resort is \u00a529.7 billion RMB (approximately $4.2 billion).",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What was the total net uncertain tax positions as of December 31, 2023?",
+      "reference": "As of December 31, 2023, the company had net uncertain tax positions totaling $6.95 billion.",
+      "baseline_prediction": "The total net uncertain tax positions as of December 31, 2023, was $6.95 billion.",
+      "baseline_correct": true,
+      "finetuned_prediction": "The total net uncertain tax positions as of December 31, 2023, was $6.95 billion.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What conclusion was made from the quantitative assessments of goodwill and indefinite-lived intangible assets in 2023?",
+      "reference": "The assessments concluded that there was no indication of impairment since the fair value of each asset exceeded its carrying value by at least 20%.",
+      "baseline_prediction": "The conclusion drawn from the quantitative assessments of goodwill and indefinite-lived intangible assets in 2023 was that there was no impairment indicated because the fair value of each asset exceeded its carrying value by at least 20%.",
+      "baseline_correct": true,
+      "finetuned_prediction": "No impairment was indicated for the goodwill and indefinite-lived intangible assets based on their fair values exceeding their carrying values by at least 20%.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What total amount was spent on share repurchases during fiscal year 2023?",
+      "reference": "Approximately $1,295 million",
+      "baseline_prediction": "The total amount spent on share repurchases during fiscal year 2023 was approximately $1,295 million.",
+      "baseline_correct": true,
+      "finetuned_prediction": "Approximately $1,295 million",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What percentage of Meta's U.S. workforce in 2023 were represented by people with disabilities, veterans, and members of the LGBTQ+ community?",
+      "reference": "In 2023, people with disabilities represented 7.2% of Meta's U.S. workforce, veterans accounted for 2.3%, and members of the LGBTQ+ community made up 9.8%.",
+      "baseline_prediction": "According to the information provided, people with disabilities made up 7.2%, veterans made up 2.3%, and members of the LGBTQ+ community made up 9.8% of Meta's U.S. workforce in 2023. The total percentage for these groups combined would be:\n\n\\[ 7.2\\% + 2.3\\% + 9.",
+      "baseline_correct": false,
+      "finetuned_prediction": "In 2023, people with disabilities represented 7.2%, veterans represented 2.3%, and members of the LGBTQ+ community made up 9.8% of Meta's U.S. workforce.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What are the primary locations where the majority of the business operations for the parent company are based?",
+      "reference": "The majority of the business operations are based in Macao, held by various Macao-incorporated indirect subsidiaries of SCL.",
+      "baseline_prediction": "The primary locations where the majority of the business operations for the parent company are based are Macau and the Cayman Islands.",
+      "baseline_correct": false,
+      "finetuned_prediction": "The majority of the business operations for the parent company are primarily based in Macao.",
+      "finetuned_correct": false
+    },
+    {
+      "question": "What action did the Circuit Court take on July 17, 2023, regarding Apple's motion?",
+      "reference": "The Circuit Court granted Apple\u2019s motion to stay enforcement of the injunction pending appeal to the U.S. Supreme Court.",
+      "baseline_prediction": "The Circuit Court granted Apple's motion to stay enforcement of the injunction pending appeal to the U.S. Supreme Court.",
+      "baseline_correct": true,
+      "finetuned_prediction": "The Circuit Court granted Apple's motion to stay enforcement of the injunction pending appeal to the U.S. Supreme Court.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "How much did a stronger U.S. dollar negatively impact net sales in fiscal 2022?",
+      "reference": "$339 million",
+      "baseline_prediction": "$339 million",
+      "baseline_correct": true,
+      "finetuned_prediction": "A stronger U.S. dollar negatively impacted net sales by $339 million in fiscal 2022.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What does Gross Merchandise Volume (GMV) represent in financial terms?",
+      "reference": "Gross Merchandise Volume (GMV) represents the total value of all paid transactions between users on the company's platforms during the applicable period, inclusive of shipping fees and taxes.",
+      "baseline_prediction": "Gross Merchandise Volume (GMV) represents the total value of all paid transactions between users on the company's platforms over a specific time period, including shipping fees and taxes.",
+      "baseline_correct": true,
+      "finetuned_prediction": "Gross Merchandise Volume (GMV) represents the total value of all paid transactions between users on the company's platforms, including shipping fees and taxes.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What will the future effective tax rate depend on?",
+      "reference": "The future effective tax rate will depend on the proportion of U.S. tax benefits from foreign-derived intangible income, tax effects from share-based compensation, research tax credit, and tax effects from other elements including capital losses, restructurings, settlement of tax contingency items, and changes in our business or tax law.",
+      "baseline_prediction": "The future effective tax rate will depend on the proportion between the following items and income before provision for income taxes: U.S. tax benefits from foreign-derived intangible income, tax effects from share-based compensation, research tax credit, tax effects from capital losses not expected to be utilized, restructurings, settlement of tax contingency items, tax effects of changes in our business, and the effects of changes",
+      "baseline_correct": true,
+      "finetuned_prediction": "The future effective tax rate will depend on the proportion between various items such as U.S. tax benefits from foreign-derived intangible income, tax effects from share-based compensation, research tax credit, tax effects from capital losses not expected to be utilized, restructurings, settlement of tax contingency items, tax effects of changes in our business, and the effects of changes in tax law.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What percentage of multicultural representation does the company aim to achieve within the U.S. workforce?",
+      "reference": "The company aims to achieve 40% multicultural representation within the U.S. workforce, both overall and at management and leadership levels.",
+      "baseline_prediction": "The company aims to achieve 40% multicultural representation overall within the U.S. workforce.",
+      "baseline_correct": true,
+      "finetuned_prediction": "The company aims to achieve 40% multicultural representation overall and at management and leadership levels within the U.S. workforce.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What were the basic earnings per share for Visa's Class A common stock in fiscal 2023?",
+      "reference": "$8.29",
+      "baseline_prediction": "$8.29",
+      "baseline_correct": true,
+      "finetuned_prediction": "The basic earnings per share for Visa's Class A common stock in fiscal 2023 was $8.29.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What was the net cash impact from investing activities for the year ended December 31, 2023?",
+      "reference": "Net cash provided by (used in) investing activities for the year ended December 31, 2023 was -$49,833 million.",
+      "baseline_prediction": "The net cash impact from investing activities for the year ended December 31, 2023, was used ($49,833 million).",
+      "baseline_correct": false,
+      "finetuned_prediction": "The net cash impact from investing activities for the year ended December 31, 2023, was -$49,833 million.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What was the outstanding number of common stock shares for Equifax as of December 31, 2023?",
+      "reference": "123.3 million",
+      "baseline_prediction": "The outstanding number of common stock shares for Equifax as of December 31, 2023, was 123.3 million.",
+      "baseline_correct": true,
+      "finetuned_prediction": "The outstanding number of common stock shares for Equifax as of December 31, 2023, was 123.3 million.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What were the peak periods for COVID-19 vaccine administration in 2023 and 2022?",
+      "reference": "In 2023, the highest quarterly volume of COVID-19 vaccinations was during the fourth quarter, whereas in 2022, high volumes were administered during the first quarter and there was an increase in the fourth quarter related to the bivalent COVID-19 booster.",
+      "baseline_prediction": "The peak period for COVID-19 vaccine administration in 2023 was during the fourth quarter of 2023, with the highest quarterly volume reaching its maximum. In 2022, the Company experienced high volumes of administration of COVID-19 vaccinations during both the first quarter and the fourth quarter.",
+      "baseline_correct": true,
+      "finetuned_prediction": "The peak period for COVID-19 vaccine administration occurred during the fourth quarter of 2023.",
+      "finetuned_correct": false
+    },
+    {
+      "question": "How does GameStop's store location choice impact its business strategy?",
+      "reference": "GameStop targets store locations that are conveniently located, have high visibility and high customer traffic, such as strip centers with mass merchant or supermarket anchor tenants, to ensure high frequency of visits and customer engagement.",
+      "baseline_prediction": "Based on the information provided, GameStop's store locations are strategically chosen to be situated in convenient strip centers with high foot traffic. These locations often feature anchors such as supermarkets or mass merchants, which can drive higher sales volumes. The goal is to maximize customer convenience and attract a large number of shoppers, thereby enhancing the store's profitability through increased foot traffic and sales opportunities.",
+      "baseline_correct": false,
+      "finetuned_prediction": "GameStop's store locations are strategically chosen to be convenient for customers, with anchors like supermarkets or mass merchants, ensuring high foot traffic.",
+      "finetuned_correct": false
+    },
+    {
+      "question": "What was the net income of Electronic Arts Inc. for the fiscal year ended March 31, 2023?",
+      "reference": "$802 million",
+      "baseline_prediction": "The net income of Electronic Arts Inc. for the fiscal year ended March 31, 2023, was $802 million.",
+      "baseline_correct": true,
+      "finetuned_prediction": "The net income of Electronic Arts Inc. for the fiscal year ended March 31, 2023, was $802 million.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What does a contract need to include to be considered a lease under the described financial standards?",
+      "reference": "A contract is considered a lease if it conveys the right to control the use of an identified asset for a period in exchange for consideration. Control includes the lessee having the rights to obtain substantially all economic benefits from the use of the asset and to direct the use of the asset.",
+      "baseline_prediction": "To be considered a lease under the described financial standards, a contract must convey the right to control the use of an identified asset for a specified period in exchange for consideration. This includes having both the right to obtain substantial economic benefits from the use of the asset and the ability to direct its use.",
+      "baseline_correct": true,
+      "finetuned_prediction": "A contract needs to convey the right to control the use of an identified asset for a specified period in exchange for consideration to be considered a lease under the described financial standards.",
+      "finetuned_correct": false
+    },
+    {
+      "question": "What development features are included in the Quiluma and Maboqueiro fields?",
+      "reference": "Two wellhead platforms and an onshore gas treatment plant",
+      "baseline_prediction": "Two wellhead platforms and an onshore gas treatment plant with connections to the Angola LNG plant are included in the Quiluma and Maboqueiro fields.",
+      "baseline_correct": true,
+      "finetuned_prediction": "Two wellhead platforms and an onshore gas treatment plant are part of the Quiluma and Maboqueiro fields.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What dictates the evaluation of indefinite-lived intangible assets for impairment?",
+      "reference": "The evaluation of indefinite-lived intangible assets for impairment is dictated by changes in events or circumstances that may indicate impairment exists, requiring either a qualitative assessment or a quantitative fair value calculation.",
+      "baseline_prediction": "The evaluation of indefinite-lived intangible assets for impairment is dictated by the company's policy on performing an initial qualitative assessment before proceeding with quantitative analysis. If no such assessment is performed or if it concludes that there is less than a 50% chance that the asset will be impaired, then further valuation methods like discounted cash flows or combinations thereof would be employed.",
+      "baseline_correct": false,
+      "finetuned_prediction": "Indefinite-lived intangible assets are evaluated for impairment when performing an initial qualitative assessment or when determining whether there is a likelihood that the asset's fair value will be less than its carrying amount.",
+      "finetuned_correct": false
+    },
+    {
+      "question": "How did the Bank of America Corporation's capital ratios under Basel 3 compare at December 31, 2023 and 2022?",
+      "reference": "At December 31, 2023 and 2022, the Common equity tier 1 capital ratio was 11.8% and 11.2% respectively, the Tier 1 capital ratio was 13.5% and 13.0% respectively, and the Total capital ratio was 15.2% and 14.9% respectively.",
+      "baseline_prediction": "The Bank of America Corporation's capital ratios under Basel 3 were higher at December 31, 2023 compared to December 31, 2022.",
+      "baseline_correct": false,
+      "finetuned_prediction": "The Bank of America Corporation's capital ratios under Basel 3 were higher at December 31, 2023 compared to December 31, 2022.",
+      "finetuned_correct": false
+    },
+    {
+      "question": "What could potentially influence the medical cost per member per month (PMPM) trend factors?",
+      "reference": "Pharmacy utilization trends, inpatient hospital authorization data, and seasonal and other incidence data from the National Centers for Disease Control.",
+      "baseline_prediction": "Pharmacy utilization trends, inpatient hospital authorization data, and seasonal and other incidence data from the National Centers for Disease Control, among other health care utilization indicators.",
+      "baseline_correct": true,
+      "finetuned_prediction": "Pharmacy utilization trends, inpatient hospital authorization data, and seasonal and other incidence data from the National Centers for Disease Control, among other health care utilization indicators, could potentially influence the medical cost per member per month (PMPM) trend factors.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "In which note can further details on Legal Proceedings be found within the Consolidated Financial Statements?",
+      "reference": "Further details on Legal Proceedings can be found in Note 12 \u2013 Commitments and Contingencies.",
+      "baseline_prediction": "Further details on Legal Proceedings can be found within Note 12 - Commitments and Contingencies of the Consolidated Financial Statements.",
+      "baseline_correct": true,
+      "finetuned_prediction": "Further details on Legal Proceedings can be found within Note 12 - Commitments and Contingencies of the Consolidated Financial Statements.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "How did the Energy & Transportation segment's sales and profit change in 2023?",
+      "reference": "The Energy & Transportation segment's total sales increased by $4.249 billion, or 18 percent, and profit increased by $1.627 billion, or 49 percent, in 2023 compared to 2022.",
+      "baseline_prediction": "The Energy & Transportation segment's sales increased by $4.249 billion, or 18%, from 2022 to 2023. The profit also increased significantly, rising by $1.627 billion, or 49%.",
+      "baseline_correct": false,
+      "finetuned_prediction": "In 2023, the Energy & Transportation segment's sales increased by $4.249 billion, representing a 18% growth from the previous year. Profit also saw an increase of $1.627 billion, with a 49% rise over the prior year.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What type of websites does Airbnb own related to their business?",
+      "reference": "Airbnb owns registered domain names such as the airbnb.com domain name and country code top level domain names related to their business.",
+      "baseline_prediction": "Airbnb owns related websites such as the airbnb.com domain name and country code top-level domain name equivalents.",
+      "baseline_correct": true,
+      "finetuned_prediction": "Airbnb owns related websites such as the airbnb.com domain name and country code top-level domain name equivalents.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What factors contribute to disruptions in the supply chain of pharmaceutical products?",
+      "reference": "Factors such as consolidation in supply chains, labor market issues, international tensions, economic fluctuations, and increased demand for specific products and materials can contribute to supply chain disruptions in the pharmaceutical industry.",
+      "baseline_prediction": "The following factors contribute to disruptions in the supply chain of pharmaceutical products:\n\n1. Cost and wage inflation.\n2. Availability of adequate capacity in global transportation.\n3. Supply chain complexities, including consolidation.\n4. Labor market issues.\n5. International tensions and conflicts.\n6. Uneven economic growth or downturns.\n7. An increase in overall demand for certain products and materials.\n8. Public health",
+      "baseline_correct": true,
+      "finetuned_prediction": "The supply chain of pharmaceutical products can be disrupted due to cost and wage inflation, availability of adequate capacity in global transportation, supply chain complexities such as consolidation, labor market issues, international tensions and conflicts, uneven economic growth or downturns, an increase in overall demand for certain products and materials, and public health outbreaks, epidemics, or pandemics.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "How much jet fuel did Delta Air Lines save between 2022 and 2023 through optimizations in aircraft operations?",
+      "reference": "Delta Air Lines saved over 20 million gallons of jet fuel through optimizations to flight routing, speed, and weight reduction initiatives between 2022 and 2023.",
+      "baseline_prediction": "Delta Air Lines saved over 20 million gallons of jet fuel between 2022 and 2023 through their optimizations in aircraft operations.",
+      "baseline_correct": false,
+      "finetuned_prediction": "Delta saved over 20 million gallons of jet fuel between 2022 and 2023 through optimizations in aircraft operations.",
+      "finetuned_correct": false
+    },
+    {
+      "question": "How much cash and cash equivalents did the company have as of June 30, 2023, related to foreign subsidiaries?",
+      "reference": "As of June 30, 2023, the company had $5.1 billion of cash and cash equivalents related to foreign subsidiaries.",
+      "baseline_prediction": "The company had $5.1 billion of cash and cash equivalents related to foreign subsidiaries as of June 30, 2023.",
+      "baseline_correct": false,
+      "finetuned_prediction": "The company had $5.1 billion of cash and cash equivalents related to foreign subsidiaries as of June 30, 2023.",
+      "finetuned_correct": false
+    },
+    {
+      "question": "What is the purpose of the Management\u2019s Discussion and Analysis section in Equifax Inc.\u2019s Form 10-K?",
+      "reference": "The Management\u2019s Discussion and Analysis (MD&A) section in Equifax Inc.\u2019s Form 10-K is intended to help the reader understand the results of operations and financial condition of the company.",
+      "baseline_prediction": "The purpose of the Management's Discussion and Analysis (\"MD&A\") section in Equifax Inc.'s Form 10-K is to help the reader understand the results of operations and financial condition of the company.",
+      "baseline_correct": true,
+      "finetuned_prediction": "The purpose of the Management's Discussion and Analysis section in Equifax Inc.'s Form 10-K is to provide information that helps readers understand the company's results of operations and financial condition.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What critical accounting estimates most significantly affect the impairment calculation of long-lived assets?",
+      "reference": "Future cash flow projections are the most significant estimates affecting the impairment calculation of long-lived assets. These projections include assumptions on variables such as inflation, the economy, and market competition.",
+      "baseline_prediction": "Our estimates of future cash flows are the critical accounting estimates that most significantly affect the impairment calculation of long-lived assets.",
+      "baseline_correct": false,
+      "finetuned_prediction": "The critical accounting estimate that most significantly affects the impairment calculation of long-lived assets is the estimation of future cash flows.",
+      "finetuned_correct": false
+    },
+    {
+      "question": "How might macroeconomic conditions impact the Company's results of operations and financial condition?",
+      "reference": "Macroeconomic conditions, including inflation, changes in interest rates, and currency fluctuations, have directly and indirectly impacted, and could in the future materially impact, the Company\u2019s results of operations and financial condition.",
+      "baseline_prediction": "Macroeconomic conditions can affect the Company's results of operations and financial condition through several ways:\n\n1. **Inflation**: Higher inflation rates increase the cost of goods and services, which can lead to higher expenses for the company. This may result in reduced profit margins if the revenue does not grow proportionally with increased costs.\n\n2. **Changes in Interest Rates**: Fluctuations in interest rates can influence",
+      "baseline_correct": false,
+      "finetuned_prediction": "Macroeconomic conditions can affect the Company's results of operations and financial condition through factors such as inflation, changes in interest rates, and currency fluctuations.",
+      "finetuned_correct": false
+    },
+    {
+      "question": "How many countries and territories does Hilton operate in as of December 31, 2023?",
+      "reference": "126 countries and territories",
+      "baseline_prediction": "Hilton operates in 126 countries and territories as of December 31, 2023.",
+      "baseline_correct": true,
+      "finetuned_prediction": "Hilton operates in 126 countries and territories as of December 31, 2023.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What amount was available for borrowing under the company's revolving credit facility as of January 28, 2024?",
+      "reference": "As of January 28, 2024, the available borrowing amount under the company's revolving credit facility was up to $400.0 million.",
+      "baseline_prediction": "The amount available for borrowing under the company's revolving credit facility as of January 28, 2024, was up to $400.0 million.",
+      "baseline_correct": true,
+      "finetuned_prediction": "As of January 28, 2024, the available borrowing limit under the company's revolving credit facility was $400.0 million.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What is the primary business of AMC Entertainment Holdings, Inc.?",
+      "reference": "AMC Entertainment Holdings, Inc. is principally involved in the theatrical exhibition business.",
+      "baseline_prediction": "The primary business of AMC Entertainment Holdings, Inc. is the theatrical exhibition business.",
+      "baseline_correct": true,
+      "finetuned_prediction": "The primary business of AMC Entertainment Holdings, Inc. is the theatrical exhibition business.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "How does AutoZone's Point-of-Sale System enhance customer service?",
+      "reference": "AutoZone's Point-of-Sale System incorporates bar code scanning and point-of-sale data collection terminals which enhances customer service by facilitating efficient transaction processing and providing administrative support.",
+      "baseline_prediction": "AutoZone's Point-of-Sale System enhances customer service by efficiently processing transactions and assisting with administrative tasks through its use of bar code scanning and terminals.",
+      "baseline_correct": false,
+      "finetuned_prediction": "AutoZone's Point-of-Sale System enhances customer service by improving transaction efficiency and facilitating administrative tasks through features like bar code scanning and terminal assistance.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What types of insurance coverage does the company provide to its employees at no premium cost, as part of their general employee benefits package?",
+      "reference": "The company provides its employees with several types of insurance at no premium cost, including medical/prescription, dental, vision, short-term disability, life, and accidental death and disability insurance.",
+      "baseline_prediction": "The company provides various types of insurance coverage to its employees at no premium cost, including medical/ prescription, dental, vision, short-term disability, and life and accidental death and disability insurance.",
+      "baseline_correct": true,
+      "finetuned_prediction": "The company provides various types of insurance coverage including medical/prescription, dental, vision, short-term disability, and life and accidental death and disability insurance options at no premium cost to its employees through a group healthcare insurance plan.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "Is Hepcludex approved in the U.S.?",
+      "reference": "No, Hepcludex is not approved in the U.S.",
+      "baseline_prediction": "No, Hepcludex is not approved in the U.S.",
+      "baseline_correct": true,
+      "finetuned_prediction": "No, Hepcludex is not approved in the U.S.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "In which geographic segments does GameStop operate?",
+      "reference": "GameStop operates in four geographic segments: United States, Canada, Australia, and Europe.",
+      "baseline_prediction": "GameStop operates in the following geographic segments: United States, Canada, Australia, and Europe.",
+      "baseline_correct": true,
+      "finetuned_prediction": "GameStop operates in the following geographic segments: United States, Canada, Australia, and Europe.",
+      "finetuned_correct": true
+    },
+    {
+      "question": "What is the maximum duration for patent term restoration for pharmaceutical products in the U.S.?",
+      "reference": "The maximum duration for patent term restoration for pharmaceutical products in the U.S. is five years, and no patent expiration date may be extended beyond 14 years from FDA approval.",
+      "baseline_prediction": "The maximum duration for patent term restoration for pharmaceutical products in the U.S. is five years.",
+      "baseline_correct": false,
+      "finetuned_prediction": "The maximum duration for patent term restoration for pharmaceutical products in the U.S. is 5 years.",
+      "finetuned_correct": false
+    }
+  ]
+}

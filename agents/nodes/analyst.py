@@ -18,6 +18,7 @@ import logging
 import torch
 
 from agents import resources
+from agents.entity_check import unknown_name
 from agents.state import ABSTAIN_PHRASE, AgentState
 from agents.tool_use import (
     ARITHMETIC_PATTERN,
@@ -113,6 +114,16 @@ def _run_cross_check(claim: str, context_text: str) -> str | None:
     return "\n\n---\n\n".join(e for e in excerpts if e not in context_text)
 
 
+def _indexed_documents() -> list[str]:
+    """All indexed text, or [] if the store cannot list it."""
+    try:
+        documents = resources.require("vectordb").get()["documents"]
+    except Exception as exc:
+        logger.warning("Company check skipped: %s", exc)
+        return []
+    return documents if isinstance(documents, list) else []
+
+
 def analyst_node(state: AgentState) -> dict:
     """Generate an answer, calling tools when they apply.
 
@@ -133,6 +144,18 @@ def analyst_node(state: AgentState) -> dict:
             }
 
         question = state.get("question", "")
+
+        # Refuse before generating if the question names something not indexed
+        missing = unknown_name(question, _indexed_documents())
+        if missing:
+            trace["detail"] = f"abstained: '{missing}' is not in the index"
+            return {
+                "answer": f"I {ABSTAIN_PHRASE}.",
+                "abstained": True,
+                "tool_calls_made": [],
+                "node_traces": state.get("node_traces", []),
+            }
+
         context_text = state.get("context_text", "")
         retries = state.get("retries", 0)
         system_prefix = state.get(

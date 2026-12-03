@@ -120,7 +120,7 @@ finqa-assistant/
 ├── notebooks/
 │   └── finqa_lora_finetuning.ipynb  # Data prep → fine-tune → eval → RAG
 ├── docs/
-│   ├── results.md                   # Measured results + honest interpretation
+│   ├── results.md                   # Measured results and limits
 │   ├── eval_comparison.json         # Baseline vs fine-tuned accuracy
 │   └── groundedness_eval.json       # Hallucination rate evaluation
 ├── .github/workflows/ci.yml        # CI pipeline (tests, lint, type check)
@@ -179,6 +179,8 @@ uvicorn api.main:app --reload --port 8000
 - **Calculator:** for arithmetic questions, the model proposes an expression. It runs only if
   every figure in it appears in the retrieved text. This does not check that the model chose
   the right figures.
+- **Company check:** before generating, the Analyst refuses a question whose capitalised names
+  appear nowhere in the index. It is a heuristic, not entity recognition.
 - **Cross-check:** when the Critic rejects an answer, the Analyst searches for evidence on it
   before retrying. Roles without `cross_check` in `config/roles.yaml` skip this.
 
@@ -193,7 +195,7 @@ uvicorn api.main:app --port 8000          # leave running
 python scripts/evaluate_pipeline.py       # in a second terminal
 ```
 
-The evaluation writes `docs/pipeline_eval.json`.
+The evaluation writes `docs/pipeline_eval_after.json`.
 
 ### Docker
 ```bash
@@ -250,13 +252,12 @@ python -m pytest tests/test_auth.py -v       # authentication
 
 - **Base model**: `Qwen/Qwen2.5-1.5B-Instruct`, chosen for feasibility on a free Colab T4 —
   not a claim of production-scale model training.
-- **Fine-tuning result**: accuracy delta was -3.3 points (negative). This is documented
-  honestly in `docs/results.md` with a full interpretation — it's an explainable result,
-  not a hidden flaw.
+- **Fine-tuning result**: no clear accuracy gain over the base model across two runs
+  (68.3% and 73.3% against 71.7%, 60 questions).
 - **Groundedness scoring** uses an auditable rule-based scorer (numeric match + token overlap),
   not an LLM-judge, so the number is reproducible and inspectable.
-- **The 100% hallucination rate** under adversarial testing is the project's most useful
-  finding — documented in results.md.
+- **Made-up answers**: in the full-pipeline run, 7 of 15 questions about companies outside the
+  index got an invented figure. See `docs/results.md`.
 - **Requirements Triage template** is intentionally a stub — it demonstrates the template
   pattern, not a second production system.
 - **Agent Spec** is a self-describing JSON export, not a full implementation of the
@@ -264,6 +265,5 @@ python -m pytest tests/test_auth.py -v       # authentication
 
 ## Results
 
-See `docs/results.md` for measured baseline-vs-fine-tuned accuracy, groundedness rates,
-and the honest hallucination-rate finding. See `docs/eval_comparison.json` and
-`docs/groundedness_eval.json` for raw evaluation data.
+See [`docs/results.md`](docs/results.md) for the full-pipeline evaluation and the base vs
+LoRA comparison. Raw data is in `docs/*.json`.
