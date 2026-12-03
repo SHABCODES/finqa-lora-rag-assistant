@@ -3,7 +3,7 @@ Financial Q&A Assistant — Multi-Agent API Service
 
 Serves a LoRA-fine-tuned Qwen2.5-1.5B-Instruct model behind a multi-agent
 LangGraph pipeline (Retriever → Analyst → Critic) with:
-  - Tool-calling (calculator, cross-check retrieval)
+  - Tool calls (calculator, cross-check retrieval)
   - Retry loops for ungrounded answers
   - Role-based access control & prompt guardrails
   - Prompt injection defense
@@ -158,6 +158,7 @@ class AnswerResponse(BaseModel):
     role: str
     retries: int
     tool_calls_made: list[str]
+    tool_results: list[str] = []
     degraded: bool = False
     degraded_reason: str | None = None
     node_traces: list[NodeTraceResponse] = []
@@ -244,6 +245,7 @@ def answer_question(
         role=role,
         retries=final_state.get("retries", 0),
         tool_calls_made=final_state.get("tool_calls_made", []),
+        tool_results=final_state.get("tool_results", []),
         degraded=final_state.get("degraded", False),
         degraded_reason=final_state.get("degraded_reason"),
         node_traces=[
@@ -282,8 +284,15 @@ async def answer_question_stream(
     async def event_generator():
         """Yield SSE events as the graph executes node by node."""
         try:
-            # LangGraph's stream() yields {node_name: state_update} per step
-            for step in _compiled_graph.stream(initial_state):
+            # "updates" yields {node_name: state_update}; "values" yields the
+            # full state, so the graph only has to run once.
+            final_state = initial_state
+            for mode, step in _compiled_graph.stream(
+                initial_state, stream_mode=["updates", "values"],
+            ):
+                if mode == "values":
+                    final_state = step
+                    continue
                 for node_name, node_output in step.items():
                     # Extract the latest trace for this node
                     traces = node_output.get("node_traces", [])
@@ -308,7 +317,6 @@ async def answer_question_stream(
                     yield f"data: {json.dumps(event_data)}\n\n"
 
             # Final event with complete state
-            final_state = _compiled_graph.invoke(initial_state)
             final_event = {
                 "node": "__complete__",
                 "status": "done",

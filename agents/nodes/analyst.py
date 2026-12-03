@@ -1,41 +1,43 @@
 """
-Analyst agent node — generates an answer using LLM + tool-calling.
+Analyst agent node — generates an answer using LLM + tool calls.
 
 The Analyst receives retrieved context from the Retriever, constructs a
-prompt (with role-specific system prefix), and generates an answer.  It has
-access to tools (calculator, cross-check) that it can invoke to improve
-answer quality.
+prompt (with role-specific system prefix), and generates an answer.
 
-On retry loops (triggered by the Critic), the Analyst receives a stricter
-instruction to adhere more closely to the source text.
+Tool calls are limited to what the role allows (config/roles.yaml):
+  - calculate: for arithmetic questions, the model proposes an expression and
+    the calculator runs it.
+  - cross_check: on a retry, the rejected answer is used to fetch more evidence,
+    and the model is given a stricter instruction.
 """
 
 from __future__ import annotations
 
 import logging
-import re
 
 import torch
 
 from agents import resources
 from agents.state import ABSTAIN_PHRASE, AgentState
+from agents.tool_use import (
+    ARITHMETIC_PATTERN,
+    extract_expression,
+    planning_prompt,
+    round_result,
+)
+from agents.tools.calculator import calculator_tool
+from agents.tools.cross_check import find_evidence
 from agents.tracing import traced
+from middleware.guardrails import load_roles_config
 
 logger = logging.getLogger("finqa.nodes.analyst")
-
-# Regex patterns that suggest the model should use the calculator
-_ARITHMETIC_PATTERN = re.compile(
-    r"(what is the (?:difference|change|increase|decrease|percentage|ratio|sum|total))"
-    r"|(calculate|compute|how much (?:more|less|did .+ change))",
-    re.IGNORECASE,
-)
-
 
 def _build_prompt(
     question: str,
     context_text: str,
     system_prefix: str,
     is_retry: bool = False,
+    calculation: str = "",
 ) -> str:
     """Construct the full prompt for the LLM."""
     retry_instruction = ""
@@ -47,11 +49,18 @@ def _build_prompt(
             f'"I {ABSTAIN_PHRASE}."'
         )
 
+    calculator_note = ""
+    if calculation:
+        calculator_note = (
+            f"\n\nCalculator result: {calculation}\n"
+            "Use this result if it answers the question."
+        )
+
     return (
         f"{system_prefix} Answer the question using ONLY the provided filing "
         f"excerpts. If the answer is not contained in them, say "
         f'"I {ABSTAIN_PHRASE}."{retry_instruction}'
-        f"\n\nContext:\n{context_text}\n\nQuestion: {question}"
+        f"\n\nContext:\n{context_text}{calculator_note}\n\nQuestion: {question}"
     )
 
 
@@ -77,11 +86,40 @@ def _generate(prompt: str, max_new_tokens: int = 120) -> str:
     )
 
 
-def analyst_node(state: AgentState) -> dict:
-    """Generate an answer, optionally invoking tools.
+def _run_calculator(question: str, context_text: str) -> str:
+    """Ask the model for an expression and run it. Returns "" if not usable."""
+    try:
+        proposal = _generate(planning_prompt(question, context_text), max_new_tokens=40)
+        expression = extract_expression(proposal, context_text)
+        if expression is None:
+            logger.info("No usable expression in model proposal")
+            return ""
+        result = calculator_tool.invoke(expression)
+        if result.startswith("Error:"):
+            return ""
+        return f"{expression} = {round_result(result)}"
+    except Exception as exc:
+        logger.warning("Calculator step failed: %s", exc)
+        return ""
 
-    Reads: question, context_text, retries, system_prompt_prefix, degraded
-    Writes: answer, tool_calls_made, abstained
+
+def _run_cross_check(claim: str, context_text: str) -> str | None:
+    """Fetch excerpts for a rejected answer. None means the call did not run."""
+    try:
+        excerpts = find_evidence(claim)
+    except Exception as exc:
+        logger.warning("Cross-check failed: %s", exc)
+        return None
+    return "\n\n---\n\n".join(e for e in excerpts if e not in context_text)
+
+
+def analyst_node(state: AgentState) -> dict:
+    """Generate an answer, calling tools when they apply.
+
+    Reads: question, role, context_text, answer, retries, system_prompt_prefix,
+        degraded, calculation, extra_evidence
+    Writes: answer, tool_calls_made, tool_results, calculation, extra_evidence,
+        abstained
     """
     with traced("analyst", state) as trace:
         # If retriever failed, skip generation
@@ -103,17 +141,40 @@ def analyst_node(state: AgentState) -> dict:
         )
 
         tool_calls: list[str] = list(state.get("tool_calls_made", []))
+        tool_results: list[str] = list(state.get("tool_results", []))
+        calculation = state.get("calculation", "")
+        extra_evidence = state.get("extra_evidence", "")
+        role_config = load_roles_config().get(state.get("role", "analyst"), {})
+        allowed = role_config.get("allowed_tools", [])
+        is_retry = retries > 0
 
-        # ── Tool-calling: proactively use calculator for arithmetic questions
-        if _ARITHMETIC_PATTERN.search(question) and "calculator" not in tool_calls:
-            # Extract numbers from context and question to form an expression
-            # The model will get the calculator result as additional context
-            trace["tool_calls"].append("calculator")
-            tool_calls.append("calculator")
+        # Calculator: once, on the first attempt at an arithmetic question
+        if not is_retry and "calculate" in allowed and ARITHMETIC_PATTERN.search(question):
+            calculation = _run_calculator(question, context_text)
+            if calculation:
+                tool_calls.append("calculator")
+                trace["tool_calls"].append("calculator")
+                tool_results.append(f"calculator: {calculation}")
+
+        # Cross-check: on a retry, look for evidence on the rejected answer
+        if is_retry and "cross_check" in allowed:
+            found = _run_cross_check(state.get("answer", ""), context_text)
+            if found is not None:
+                extra_evidence = found
+                tool_calls.append("cross_check")
+                trace["tool_calls"].append("cross_check")
+                count = len(found.split("\n\n---\n\n")) if found else 0
+                tool_results.append(f"cross_check: {count} new excerpt(s)")
 
         # ── Build prompt and generate
-        is_retry = retries > 0
-        prompt = _build_prompt(question, context_text, system_prefix, is_retry)
+        full_context = "\n\n---\n\n".join(c for c in (context_text, extra_evidence) if c)
+        prompt = _build_prompt(question, full_context, system_prefix, is_retry, calculation)
+        tool_state = {
+            "tool_calls_made": tool_calls,
+            "tool_results": tool_results,
+            "calculation": calculation,
+            "extra_evidence": extra_evidence,
+        }
 
         try:
             answer_text = _generate(prompt)
@@ -123,7 +184,7 @@ def analyst_node(state: AgentState) -> dict:
             return {
                 "answer": f"I {ABSTAIN_PHRASE}.",
                 "abstained": True,
-                "tool_calls_made": tool_calls,
+                **tool_state,
                 "error": f"Generation failed: {exc}",
                 "node_traces": state.get("node_traces", []),
             }
@@ -133,11 +194,10 @@ def analyst_node(state: AgentState) -> dict:
             f"{'abstained' if abstained else 'answered'}"
             f"{' (retry)' if is_retry else ''}"
         )
-        trace["tool_calls"] = tool_calls
 
         return {
             "answer": answer_text,
             "abstained": abstained,
-            "tool_calls_made": tool_calls,
+            **tool_state,
             "node_traces": state.get("node_traces", []),
         }

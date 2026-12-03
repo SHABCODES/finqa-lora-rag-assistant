@@ -25,7 +25,7 @@ jobs:
           pip install ruff mypy pytest
 
       - name: Lint (ruff)
-        run: ruff check agents api middleware templates mcp_server tests
+        run: ruff check agents api middleware templates mcp_server scripts tests
 
       - name: Type check (mypy)
         run: mypy agents api middleware templates mcp_server --ignore-missing-imports --no-strict-optional
@@ -44,3 +44,14 @@ jobs:
 
       - name: Run tests
         run: python -m pytest -v --tb=short
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t finqa-assistant .
+
+      - name: Check the app imports inside the image
+        run: docker run --rm finqa-assistant python -c "import api.main, mcp_server.server"
