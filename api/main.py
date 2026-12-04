@@ -159,6 +159,7 @@ class AnswerResponse(BaseModel):
     retries: int
     tool_calls_made: list[str]
     tool_results: list[str] = []
+    rejected_answers: list[str] = []
     degraded: bool = False
     degraded_reason: str | None = None
     node_traces: list[NodeTraceResponse] = []
@@ -246,6 +247,7 @@ def answer_question(
         retries=final_state.get("retries", 0),
         tool_calls_made=final_state.get("tool_calls_made", []),
         tool_results=final_state.get("tool_results", []),
+        rejected_answers=final_state.get("rejected_answers", []),
         degraded=final_state.get("degraded", False),
         degraded_reason=final_state.get("degraded_reason"),
         node_traces=[

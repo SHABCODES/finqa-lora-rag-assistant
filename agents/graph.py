@@ -119,6 +119,7 @@ def make_initial_state(
         calculation="",
         extra_evidence="",
         grounded=False,
+        rejected_answers=[],
         abstained=False,
         retries=0,
         groundedness_threshold=groundedness_threshold,

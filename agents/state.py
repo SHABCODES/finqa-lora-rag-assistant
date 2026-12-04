@@ -56,6 +56,7 @@ class AgentState(TypedDict, total=False):
 
     # ── Evaluation (written by Critic node) ──────────────────────────────
     grounded: bool
+    rejected_answers: list[str]  # answers the Critic turned down
     abstained: bool
     retries: int
 

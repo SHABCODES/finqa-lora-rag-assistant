@@ -181,6 +181,8 @@ uvicorn api.main:app --reload --port 8000
   the right figures.
 - **Company check:** before generating, the Analyst refuses a question whose capitalised names
   appear nowhere in the index. It is a heuristic, not entity recognition.
+- **Verifier (off by default):** start the API with `FINQA_VERIFY=1` and the model is also asked
+  whether the excerpts state what was asked. Compare with `evaluate_pipeline.py --set fresh`.
 - **Cross-check:** when the Critic rejects an answer, the Analyst searches for evidence on it
   before retrying. Roles without `cross_check` in `config/roles.yaml` skip this.
 

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import logging
 
+from agents import verifier
 from agents.scoring import groundedness_score
 from agents.state import (
     DEFAULT_GROUNDEDNESS_THRESHOLD,
@@ -64,7 +65,24 @@ def critic_node(state: AgentState) -> dict:
         evidence = " ".join(
             [context_text, state.get("extra_evidence", ""), signed, calculated],
         )
-        grounded = groundedness_score(answer, evidence, threshold=threshold)
+        question = state.get("question", "")
+        grounded = groundedness_score(
+            answer, evidence, threshold=threshold, question=question,
+        )
+        rejected = list(state.get("rejected_answers", []))
+
+        full_context = f"{context_text}\n\n{state.get('extra_evidence', '')}".strip()
+        if grounded and verifier.enabled() and not verifier.is_supported(question, full_context):
+            # A retry would not add evidence, so go straight to abstention
+            trace["detail"] = "rejected by verifier → abstain"
+            return {
+                "grounded": False,
+                "retries": MAX_RETRIES,
+                "rejected_answers": [*rejected, answer],
+                "node_traces": state.get("node_traces", []),
+            }
+        if not grounded:
+            rejected.append(answer)
 
         if grounded:
             trace["detail"] = f"accepted — grounded (threshold={threshold})"
@@ -82,6 +100,7 @@ def critic_node(state: AgentState) -> dict:
         return {
             "grounded": grounded,
             "retries": retries,
+            "rejected_answers": rejected,
             "node_traces": state.get("node_traces", []),
         }
 

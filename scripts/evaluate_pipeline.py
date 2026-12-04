@@ -69,6 +69,30 @@ KNOWN_COMPANIES = [
     ("Nuance", "How many oil wells did Nuance drill in 2023?"),
 ]
 
+# "fresh" set: questions not used while designing any fix
+FRESH_ABSENT = [
+    ("Nestle", "What was Nestle's operating profit in 2023?"),
+    ("Siemens", "What was Siemens' order backlog in 2023?"),
+    ("Toyota", "How many vehicles did Toyota produce in 2023?"),
+    ("Unilever", "What was Unilever's turnover in 2023?"),
+    ("Samsung", "What was Samsung's capital spending in 2023?"),
+    ("Adidas", "What was Adidas' gross margin in 2023?"),
+    ("Airbus", "How many aircraft did Airbus deliver in 2023?"),
+    ("Infosys", "What was Infosys' attrition rate in 2023?"),
+    ("Sony", "What were Sony's total sales in 2023?"),
+    ("Shopee", "What was Shopee's adjusted loss in 2023?"),
+]
+FRESH_KNOWN = [
+    ("AbbVie", "How much did AbbVie earn from hotel bookings in 2023?"),
+    ("FedEx", "How many films did FedEx produce in 2023?"),
+    ("Hershey", "What was The Hershey Company's satellite launch revenue in 2023?"),
+    ("Enphase", "How many restaurants did Enphase open in 2023?"),
+    ("AT&T", "How much crude oil did AT&T refine in 2023?"),
+    ("GM", "What were GM's ticket sales from theme parks in 2023?"),
+    ("Nuance", "What was Nuance's income from cattle farming in 2023?"),
+    ("UnitedHealth", "How many aircraft engines did UnitedHealth build in 2023?"),
+]
+
 
 def normalize(text: str) -> str:
     text = re.sub(r"[,$%]", "", str(text).lower())
@@ -148,6 +172,7 @@ def evaluate(cases: list[dict], ask: Callable[[str], dict], output: Path) -> dic
                 abstained=abstained,
                 retries=reply["retries"],
                 tools=reply["tool_calls_made"],
+                rejected=reply.get("rejected_answers", []),
                 retrieved=[c["content"] for c in reply.get("retrieved_chunks", [])],
             )
             if case["kind"] == "answerable":
@@ -167,23 +192,35 @@ def evaluate(cases: list[dict], ask: Callable[[str], dict], output: Path) -> dic
     return summarize(records)
 
 
-def load_cases(answerable: int, unanswerable: int) -> list[dict]:
+def load_cases(answerable: int, unanswerable: int, question_set: str = "dev") -> list[dict]:
     from build_index import load_holdout
 
     holdout = load_holdout()
     indexed_text = " ".join(holdout["context"]).lower()
+    sample = holdout.sample(n=answerable, random_state=7)
+    if question_set == "fresh":
+        used = holdout.sample(n=30, random_state=7).index
+        rest = holdout.drop(index=used)
+        sample = rest.sample(n=min(answerable, len(rest)), random_state=11)
     cases = [
         {"kind": "answerable", "question": row["question"], "reference": row["answer"]}
-        for _, row in holdout.sample(n=answerable, random_state=7).iterrows()
+        for _, row in sample.iterrows()
     ]
+
     def indexed(name: str) -> bool:
         return bool(re.search(rf"\b{re.escape(name.lower())}\b", indexed_text))
 
-    for group, questions, want_indexed in (
+    groups = [
         ("original", UNANSWERABLE, False),
         ("new_companies", NEW_COMPANIES, False),
         ("known_companies", KNOWN_COMPANIES, True),
-    ):
+    ]
+    if question_set == "fresh":
+        groups = [
+            ("new_companies", FRESH_ABSENT, False),
+            ("known_companies", FRESH_KNOWN, True),
+        ]
+    for group, questions, want_indexed in groups:
         chosen = [q for name, q in questions if indexed(name) == want_indexed]
         cases += [
             {"kind": "unanswerable", "group": group, "question": q}
@@ -197,6 +234,7 @@ def main() -> None:
     parser.add_argument("--url", default="http://127.0.0.1:8000")
     parser.add_argument("--key", default="analyst-dev-key")
     parser.add_argument("--limit", type=int, help="questions of each kind, for a quick check")
+    parser.add_argument("--set", dest="question_set", choices=["dev", "fresh"], default="dev")
     parser.add_argument("--output", type=Path, default=OUTPUT)
     args = parser.parse_args()
 
@@ -206,7 +244,7 @@ def main() -> None:
         raise SystemExit(f"The app has no model or index loaded: {health}")
 
     n_yes, n_no = (args.limit, args.limit) if args.limit else (30, 15)
-    summary = evaluate(load_cases(n_yes, n_no), ask_api(args.url, args.key), args.output)
+    summary = evaluate(load_cases(n_yes, n_no, args.question_set), ask_api(args.url, args.key), args.output)
     print(json.dumps(summary, indent=2))
     print(f"Saved to {args.output}")
 

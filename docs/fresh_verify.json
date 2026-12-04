@@ -1,0 +1,882 @@
+{
+  "summary": {
+    "errors": 0,
+    "answerable": {
+      "total": 30,
+      "answered": 26,
+      "wrongly_abstained": 4,
+      "correct": 23
+    },
+    "unanswerable": {
+      "total": 18,
+      "abstained": 18
+    },
+    "unanswerable_by_group": {
+      "new_companies": {
+        "total": 10,
+        "abstained": 10
+      },
+      "known_companies": {
+        "total": 8,
+        "abstained": 8
+      }
+    },
+    "questions_with_retry": 12,
+    "tool_calls": {
+      "calculator": 1,
+      "cross_check": 9
+    },
+    "median_seconds": 22.5
+  },
+  "records": [
+    {
+      "kind": "answerable",
+      "question": "By what percentage did net revenue from U.S. sources increase for Hewlett Packard Enterprise in fiscal 2023 compared to fiscal 2022?",
+      "reference": "10.0%",
+      "answer": "10.0%",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "Total revenues increased $35.3 billion, or 10.9%, in 2023 compared to 2022.",
+        "In fiscal 2023, U.S. net revenue increased by $944 million, or 10.0% to $10.4 billion.",
+        "The operating income for the semiconductor solutions segment increased by 9% from fiscal year 2022 to 2023."
+      ],
+      "correct": true,
+      "seconds": 11.2
+    },
+    {
+      "kind": "answerable",
+      "question": "In what form is IBM\u2019s 2023 Annual Report to Stockholders incorporated in the document?",
+      "reference": "It is incorporated by reference.",
+      "answer": "IBM's 2023 Annual Report to Stockholders is incorporated by reference into the document starting from page 44 through page 121.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "The financial statements and supplementary data from pages 44 through 121 of IBM's 2023 Annual Report to Stockholders are incorporated by reference into the document.",
+        "The Financial Statement Schedule can be found on page S-1 of IBM's Form 10-K.",
+        "We make available on the Investor Relations section of our website, our Annual Reports to shareholders, Annual Reports on Form 10-K, Quarterly Reports on Form 10-Q, Current Reports on Form 8-K, Proxy Statements, and Forms 3, 4 and 5, and amendments to those reports, as soon as reasonably practicable after filing such documents with, or furnishing such documents to, the SEC."
+      ],
+      "correct": true,
+      "seconds": 24.3
+    },
+    {
+      "kind": "answerable",
+      "question": "What were the key financial highlights for a company in fiscal 2023?",
+      "reference": "The key financial highlights for the company in fiscal 2023 included significant growth in revenue and operating income, with notable increases in specific segments such as Small Business & Self-Employed and Consumer.",
+      "answer": "The key financial highlights for a company in fiscal 2023 include significant growth in revenue and operating income, with notable increases in segments such as Small Business & Self-Employed and Consumer.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "Financial results for fiscal 2023 were highlighted by significant growth in revenue and operating income, with specific segment results like Small Business & Self-Employed and Consumer showing notable increases.",
+        "This section of the report generally discusses fiscal 2023 compared to fiscal 2022. Discussions of fiscal 2022 compared to 2021 that are not included in this report can be found in \u201cManagement\u2019s Discussion and Analysis of Financial Condition and Results of Operations\u201d in Part II, Item 7 in our Annual Report on Form 10-K for the year ended September 30, 2022, filed with the United States Securities and Exchange Commission.",
+        "Revenues from TTI declined 2.7% in 2023 compared to 2022. Excluding the effects of business acquisitions in 2022 and 2023 and favorable foreign currency translation effects, revenues declined 5.2% in 2023 versus 2022. TTI experienced significant revenue growth in 2021 and much of 2022. New orders throughout 2023 slowed in several regions, particularly in the Asia-Pacific region, attributable to elevated customer inventory levels and increasing price competition."
+      ],
+      "correct": true,
+      "seconds": 32.1
+    },
+    {
+      "kind": "answerable",
+      "question": "How does the Starbucks Experience enhance customer loyalty?",
+      "reference": "The Starbucks Experience enhances loyalty through superior customer service, convenience, a seamless digital experience and well-maintained stores that reflect local community personalities.",
+      "answer": "The Starbucks Experience enhances customer loyalty through superior customer service, convenience, digital integration, and well-maintained stores that resonate with local communities, fostering high customer loyalty.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "The Starbucks Experience is built on superior customer service, convenience, digital integration, and well-maintained stores that resonate with local communities, fostering high customer loyalty.",
+        "To stay competitive, Nike focuses on product quality, innovation, consumer engagement through marketing and digital platforms, and effective sourcing and distribution methods.",
+        "Important competitive factors in our industry include the ability to attract creative and technical talent, game quality and ease of use, innovation, compatibility of products with certain consoles and other distribution channels, brand recognition, reputation, reliability, security, creativity, price, marketing, and quality of customer or service."
+      ],
+      "correct": true,
+      "seconds": 23.1
+    },
+    {
+      "kind": "answerable",
+      "question": "How much did Delta Air Lines' passenger revenue increase from 2022 to 2023?",
+      "reference": "$8,691 million",
+      "answer": "Delta Air Lines' passenger revenue increased from $40,218 million in 2022 to $48,909 million in 2023.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "Delta Air Lines' passenger revenue increased from $40,218 million in 2022 to $48,909 million in 2023.",
+        "For 2023, Delta Air Lines recorded one-time pilot agreement expenses totaling $864 million, due to a new four-year Pilot Working Agreement which included a provision for a one-time payment made upon ratification.",
+        "Total revenues increased $35.3 billion, or 10.9%, in 2023 compared to 2022."
+      ],
+      "correct": false,
+      "seconds": 32.6
+    },
+    {
+      "kind": "answerable",
+      "question": "What factors primarily contributed to the increase in non-interest revenues across all revenue categories?",
+      "reference": "The increase in non-interest revenues was primarily driven by higher Discount revenue and Service fees and other revenues.",
+      "answer": "The increase in non-interest revenues across all revenue categories was primarily driven by higher Discount revenue and Service fees and other revenues.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "Non-interest revenues increased across all revenue categories, primarily driven by higher Discount revenue and Service fees and other revenues.",
+        "Noninterest expense increased in 2023 primarily due to higher investments in people and technology and higher FDIC expense, but this was partially offset by lower litigation expense and revenue-related compensation.",
+        "Total revenues increased $35.3 billion, or 10.9%, in 2023 compared to 2022."
+      ],
+      "correct": true,
+      "seconds": 18.4
+    },
+    {
+      "kind": "answerable",
+      "question": "How are jet fuel purchases typically structured under the current contractual arrangements?",
+      "reference": "Approximately 70% of jet fuel is purchased based on the index price for the preceding week, with the remainder primarily tied to the index prices for the preceding month and day.",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [
+        "cross_check"
+      ],
+      "rejected": [
+        "Jet fuel purchases are typically structured such that approximately 70% of the purchase is based on the index price from the previous week, while the remaining 30% is based on the index prices from the previous month and day.",
+        "Approximately 70% of our jet fuel purchases are based on the index price for the preceding week, while the remaining 30% are tied primarily to the index price for the preceding month and preceding day."
+      ],
+      "retrieved": [
+        "Under the contractual arrangements, approximately 70% of our jet fuel is purchased based on the index price for the preceding week, with the remainder of our purchases tied primarily to the index price for the preceding month and preceding day, rather than based on daily spot rates.",
+        "Our contracts with customers often include promises to transfer multiple products and services to a customer. In determining how revenue should be recognized, a five-step process is used, which requires judgment and estimates. These judgments and estimates include identifying performance obligations in the contract, determining whether the performance obligations are distinct, determining the SSP for each distinct performance obligation, determining the timing of revenue recognition for distinct",
+        "the timing of revenue recognition for distinct performance obligations, and estimating the amount of variable consideration to include in the transaction price."
+      ],
+      "correct": false,
+      "seconds": 50.7
+    },
+    {
+      "kind": "answerable",
+      "question": "What is variable profit?",
+      "reference": "Variable profit is defined as revenue minus material cost, freight, the variable component of manufacturing expense and warranty and recall-related costs.",
+      "answer": "Variable profit is calculated as revenue minus material cost, freight, the variable component of manufacturing expense, and warranty and recall-related costs.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "Variable profit is a key indicator of product profitability. Variable profit is defined as revenue less material cost, freight, the variable component of manufacturing expense and warranty and recall-related costs.",
+        "With respect to operating profit, currency represents the net translation impact on sales and operating costs resulting from changes in foreign currency exchange rates versus the U.S. dollar. With respect to other income/expense, currency represents the effects of forward and option contracts entered into by the company to reduce the risk of fluctuations in exchange rates (hedging) and the net effect of changes in foreign currency exchange rates on our foreign currency assets and liabilities for",
+        "the timing of revenue recognition for distinct performance obligations, and estimating the amount of variable consideration to include in the transaction price."
+      ],
+      "correct": true,
+      "seconds": 20.9
+    },
+    {
+      "kind": "answerable",
+      "question": "Under what circumstances is a more frequent evaluation for impairment of goodwill and indefinite-lived intangible assets performed?",
+      "reference": "A more frequent evaluation is performed if events or circumstances indicate that impairment could have occurred.",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [
+        "cross_check"
+      ],
+      "rejected": [
+        "A more frequent evaluation for impairment of goodwill and indefinite-lived intangible assets is performed when there has been a significant adverse change in the business climate or market conditions that could affect the recoverability of these assets.",
+        "A more frequent evaluation for impairment of goodwill and indefinite-lived intangible assets is performed when there has been a significant adverse change in the business climate or market conditions affecting the company's operations."
+      ],
+      "retrieved": [
+        "We perform our goodwill impairment analysis by assessing both qualitative and quantitative factors, which occurs when the carrying value of a reporting unit exceeds its fair usage.",
+        "We amortize the cost of definite-lived intangible assets on a straight-line basis over their estimated useful lives, which range up to 20 years, as this approximates the pattern of expected economic benefit.",
+        "When an investment declines below cost basis, management evaluates whether the decline in fair value is other than temporary. If deemed other than temporary, an impairment charge is recorded."
+      ],
+      "correct": false,
+      "seconds": 41.8
+    },
+    {
+      "kind": "answerable",
+      "question": "What was the total amount the company was required to deposit into the Consumer Restitution Fund in 2022?",
+      "reference": "$345.0 million",
+      "answer": "The company was required to deposit $345.0 million into the Consumer Restitution Fund in 2022.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "On January 24, 2022, the company deposited the $345.0 million remaining to be paid to the Consumer Restitution Fund following the effectiveness of the Consumer Settlement on January 11, 2022.",
+        "As of December 30, 2023, the company's money market funds amounted to $969 million.",
+        "sum ratification bonus payments of $5,000 paid to eligible employees in the three months ended December 31, 2023; For members currently employed and enrolled in the Employees\u2019 Pension Plan, an increase of $5.00 to the monthly basic benefit for past and future service provided; A 3.6% increase in company contributions to eligible employees' defined contribution retirement accounts; and Annual contribution of $500 to eligible retirees or surviving spouses."
+      ],
+      "correct": true,
+      "seconds": 22.5
+    },
+    {
+      "kind": "answerable",
+      "question": "What are the potential penalties for failing to comply with IRA provisions?",
+      "reference": "Manufacturers may be subject to various penalties, including civil monetary penalties, for non-compliance with IRA provisions.",
+      "answer": "Failing to comply with IRA provisions may subject manufacturers to various penalties, including civil monetary penalties.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "Failure to comply with IRA provisions may subject manufacturers to various penalties, including civil monetary penalties.",
+        "It is generally our policy to obtain collateral equal to the expected losses that may be ceded to the captive. Where appropriate, exceptions to the collateral requirement are granted but only after senior management review.",
+        "State fraud and abuse laws could lead to criminal, civil, or administrative consequences, including licensure loss, exclusion from healthcare programs, and significant negative effects on the violating entity's business operations and financial health if the laws are violated."
+      ],
+      "correct": true,
+      "seconds": 16.4
+    },
+    {
+      "kind": "answerable",
+      "question": "What are some of the major innovations the company pioneered in the theatrical exhibition industry?",
+      "reference": "Some major innovations include the introduction of multiplex theatres, the North American stadium-seated Megaplex theatre format, plush powered recliner seating, and the launch of AMC Stubs\u00ae A-List.",
+      "answer": "Some of the major innovations the company pioneered in the theatrical exhibition industry include multiplex theatres in the 1960s, the North American stadium-seated Megaplex theatre format in the 1990s, plush powered recliner seating, and the launch of the U.S. subscription loyalty tier, AMC Stubs\u00ae A-List.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "The company has pioneered many important innovations in the theatrical exhibition industry, such as multiplex theatres in the 1960s, the North American stadium-seated Megaplex theatre format in the 1990s, plush powered recliner seating, and the launch of the U.S. subscription loyalty tier, AMC Stubs\u00ae A-List.",
+        "As of December 31, 2023, the company owned, leased, or operated 898 theatres and 10,059 screens across 11 countries.",
+        "We plan to expand our convention sector capabilities by constructing a state-of-the-art MICE facility. This new venue, encompassing roughly 18,000 square meters, will adjoin our existing Venetian Macao exhibition center."
+      ],
+      "correct": true,
+      "seconds": 41.4
+    },
+    {
+      "kind": "answerable",
+      "question": "What services does the company offer related to its automotive and energy products?",
+      "reference": "The company offers vehicle showrooms, service centers, Mobile Service, body shops, Supercharger stations, Destination Chargers, and financial and other services tailored to its products.",
+      "answer": "The company offers automotive hard parts, maintenance items, accessories, and non-automotive products through various online platforms such as www.autozone.com and www.autozonepro.com. It also provides ALLDATA brand automotive diagnostic, repair, collision, and shop management software through www.alldata.com.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "We generally sell our products directly to customers, and continue to grow our customer-facing infrastructure through a global network of vehicle showrooms and service centers, Mobile Service, body shops, Supercharger stations and Destination Chargers to accelerate the widespread adoption of our products. We also strive to lower the cost of ownership for our customers through continuous efforts to reduce manufacturing costs and by offering financial and other services tailored to our products.",
+        "Chevron New Energies The new energies organization is advancing the company\u2019s strategy by bringing together dedicated resources focused on developing new lower carbon businesses that have the potential to scale. Its focus includes commercialization opportunities in hydrogen, carbon capture and storage, carbon offsets and emerging technologies",
+        "AutoZone sells automotive hard parts, maintenance items, accessories and non-automotive products through www.autozone.com, and commercial customers can make purchases through www.autozonepro.com. Additionally, the ALLDATA brand of automotive diagnostic, repair, collision and shop management software is sold through www.alldata.com."
+      ],
+      "correct": false,
+      "seconds": 35.6
+    },
+    {
+      "kind": "answerable",
+      "question": "What are the implications of the Federal Communications Commission expanding the use of the 3.7 to 4.2 GHz spectrum band for FedEx Express?",
+      "reference": "The Federal Communications Commission's expansion of the 3.7 to 4.2 GHz spectrum band for 5G networks prompted the FAA to issue airworthiness directives requiring U.S. aircraft to have radio altimeter retrofits or other enhancements to mitigate potential interference. FedEx Express complied by retrofitting its fleet to ensure continuous operation under these new regulations.",
+      "answer": "The expansion of the 3.7 to 4.2 GHz spectrum band for 5G networks may lead to potential interference with aircraft radio altimeters, prompting the FAA to require enhancements or retrofits on FedEx Express' fleet.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "The FCC expanded the use of the 3.7 to 4.2 GHz spectrum band for 5G networks. Concerns about potential interference with aircraft radio altimeters led the FAA to issue directives requiring enhancements or retrofits. FedEx Express complied by modifying its fleet.",
+        "FedEx Ground continues to maximize utilization and deploy new technologies to enhance operational efficiency, including advanced automated unloading and sorting technologies, GPS-based yard management systems, and dynamic scheduling tools.",
+        "FedEx Ground segment operating income increased 19% in 2023 to $3,140 million, primarily due to yield improvement, including higher fuel surcharges, partially offset by lower volume and higher other operating and rentals expense."
+      ],
+      "correct": true,
+      "seconds": 29.3
+    },
+    {
+      "kind": "answerable",
+      "question": "What types of products are offered by the semiconductor solutions segment of the company?",
+      "reference": "The semiconductor solutions segment offers a range of semiconductor devices, focusing on complex digital and mixed signal CMOS-based devices and analog III-V based products, including products used in enterprise and data center networking, home connectivity, set-top boxes, broadband access, telecommunication equipment, smartphones, base stations, data center servers, and storage systems.",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [],
+      "rejected": [
+        "The semiconductor solutions segment offers smartphones, personal computers, tablets, wearables, and accessories."
+      ],
+      "retrieved": [
+        "The operating income for the semiconductor solutions segment increased by 9% from fiscal year 2022 to 2023.",
+        "partners, suppliers, business, operations, reputation, financial condition and results of operations.",
+        "The Company designs, manufactures and markets smartphones, personal computers, tablets, wearables and accessories, and sells a variety of related services."
+      ],
+      "correct": false,
+      "seconds": 14.7
+    },
+    {
+      "kind": "answerable",
+      "question": "What global changes affected Enphase Energy\u2019s business operations in 2023?",
+      "reference": "In 2023, Enphase Energy was impacted by global inflationary pressures, interest rate fluctuations, currency exchange rates, potential economic slowdowns, recessions, geopolitical pressures, and the impacts of trade regulations and armed conflicts in Ukraine, the Gaza Strip, and nearby regions.",
+      "answer": "Inflation, interest rate changes, fluctuations in foreign currency exchange rates, potential slowdowns or recessions, and geopolitical pressures such as trade regulations and armed conflicts in Ukraine, the Gaza Strip, and nearby areas impacted Enphase Energy's business operations in 2023.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "As a global company, Enphase Energy faced risks from evolving macroeconomic conditions, including inflation, interest rates changes, fluctuations in foreign currency exchange rates, potential slowdowns or recessions, and geopolitical pressures including trade regulations and armed conflicts in Ukraine, the Gaza Strip, and nearby areas during 2023.",
+        "We have audited the internal control over financial reporting of Enphase Energy, Inc. and subsidiaries as of December 31, 2023, and in our opinion, the Company maintained, in all material respects, effective internal control over financial reporting as of that date.",
+        "A number of headwinds including high inflation and interest rates affected the economic environment and consumer behaviors during 2023. Additionally, while our global supply chain is routinely subject to component shortages, increased lead times, cost fluctuations, and logistics constraints."
+      ],
+      "correct": true,
+      "seconds": 33.3
+    },
+    {
+      "kind": "answerable",
+      "question": "What was the free cash flow for fiscal 2023 and how was it calculated?",
+      "reference": "The free cash flow for fiscal 2023 was $11.984 billion, calculated as net cash provided by operating activities ($28.841 billion) minus payments for property and equipment ($16.857 billion).",
+      "answer": "The free cash flow for fiscal 2023 was $11.984 billion. It was calculated as the difference between net cash provided by operating activities ($28.841 billion) and payments for property and equipment ($16.857 billion).",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "We had net cash provided by operating activities of $28.841 billion and payments for property and equipment of $16.857 billion in fiscal 2023; this resulted in free cash flow of $11.984 billion.",
+        "The net cash used in investing activities during fiscal 2023 was primarily related to capital expenditures of $798 million.",
+        "Enterprise operating cash flow was $12.9 billion in 2023."
+      ],
+      "correct": true,
+      "seconds": 32.2
+    },
+    {
+      "kind": "answerable",
+      "question": "How much did the net income change from 2021 to 2023 for a company?",
+      "reference": "Decreased from $76,033 million in 2021 to $73,795 million in 2023",
+      "answer": "The net income changed from $76,033 million in 2021 to $73,795 million in 2023.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [
+        "calculator"
+      ],
+      "rejected": [],
+      "retrieved": [
+        "The company's net income was $76,033 million in 2021 and decreased to $73,795 million in 2023.",
+        "Net income was $307,568 in 2023, a significant increase from a loss of $694,288 in 2022.",
+        "The net cash provided by operating activities in 2021 was $817.9 million, and in 2022 it was $372.9 million, marking a decrease of $445.0 million."
+      ],
+      "correct": true,
+      "seconds": 35.9
+    },
+    {
+      "kind": "answerable",
+      "question": "When did AT&T first become a publicly traded company?",
+      "reference": "AT&T first became a publicly traded company on January 1, 1984, after being spun-off from ATTC.",
+      "answer": "AT&T became a publicly traded company on January 1, 1984.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "On January 1, 1984, we were spun-off from AT&T Corp. pursuant to an anti-trust consent decree, becoming an independent publicly traded telecommunications services provider.",
+        "Across the AT&T family of companies, employee groups are organized not only around women, people of color, faith, LGBTQ+ individuals, people with disabilities, and veterans, but also around professionals interested in cybersecurity, engineering, innovation, and project management.",
+        "As of December 31, 2023, $424,107 was authorized for repurchasing shares of the company's common stock, including an additional $200,000 authorized by the Board of Directors on December 14, 2023."
+      ],
+      "correct": true,
+      "seconds": 17.6
+    },
+    {
+      "kind": "answerable",
+      "question": "How can one locate information on legal proceedings within the Consolidated Financial Statements?",
+      "reference": "One can locate information on legal proceedings within Note 15 of the Consolidated Financial Statements.",
+      "answer": "One can find information on legal proceedings within the Consolidated Financial Statements in Notes 15 and 17.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "Information on legal proceedings is included in Note 15 to the Consolidated Financial Statements.",
+        "Information regarding legal proceedings can be found in Note 17, titled 'Litigation and Contingencies', which is part of the consolidated financial statements.",
+        "Information on legal proceedings is included in Item 8, titled 'Financial Statements and Supplementary Data,' under the Consolidated Financial Statements."
+      ],
+      "correct": true,
+      "seconds": 16.9
+    },
+    {
+      "kind": "answerable",
+      "question": "How are foreign currency exchange differences recorded in the financial statements of the company?",
+      "reference": "Foreign currency exchange differences are recorded as other comprehensive income (loss), net of tax in accumulated other comprehensive income (loss) within stockholders' equity.",
+      "answer": "Foreign currency exchange differences arising on translation of international subsidiaries' balance sheets into U.S. dollars are recorded as other comprehensive income (loss), net of tax, in accumulated other comprehensive income (loss) within stockholders' equity.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "Foreign currency exchange differences which arise on translation of our international subsidiaries' balance sheets into U.S. dollars are recorded as other comprehensive income (loss), net of tax in accumulated other comprehensive income (loss) within stockholders' equity.",
+        "our foreign currency assets and liabilities for consolidated results (translation).",
+        "With respect to operating profit, currency represents the net translation impact on sales and operating costs resulting from changes in foreign currency exchange rates versus the U.S. dollar. With respect to other income/expense, currency represents the effects of forward and option contracts entered into by the company to reduce the risk of fluctuations in exchange rates (hedging) and the net effect of changes in foreign currency exchange rates on our foreign currency assets and liabilities for"
+      ],
+      "correct": true,
+      "seconds": 28.4
+    },
+    {
+      "kind": "answerable",
+      "question": "What was the total revenue for the U.S. dialysis business in 2023?",
+      "reference": "$10,937 million",
+      "answer": "$10,937 million",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "In 2023, the revenue for the U.S. dialysis business was $10,937 million.",
+        "The net cash provided by operating activities in 2021 was $817.9 million, and in 2022 it was $372.9 million, marking a decrease of $445.0 million.",
+        "Operating income was $11,311 million in 2023, compared to $10,909 million in 2022, an increase of $402 million, or 4%."
+      ],
+      "correct": true,
+      "seconds": 13.4
+    },
+    {
+      "kind": "answerable",
+      "question": "Between what dates did CS&Co allegedly violate their duty to seek best execution as per the plaintiffs' allegations in the lawsuit involving UBS Securities LLC?",
+      "reference": "Between July 13, 2011 and December 31, 2014",
+      "answer": "CS&Co allegedly violated their duty to seek best execution between July 13, 2011, and December 31, 2014.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "The lawsuit alleges that CS&Co violated their duty to seek best execution in their routing of orders to UBS Securities LLC from July 13, 2011, to December 31, 2014.",
+        "The Company is currently party to certain legal proceedings.",
+        "See Note 14 to the consolidated financialstatements in Item 8 of this Annual Report for a description of legal proceedings."
+      ],
+      "correct": true,
+      "seconds": 22.9
+    },
+    {
+      "kind": "answerable",
+      "question": "What are the expected financial results for General Motors for the year ending December 31, 2024?",
+      "reference": "For the year ending December 31, 2024, General Motors expects Net income attributable to stockholders to be between $9.8 billion and $11.2 billion, and EBIT-adjusted to be between $12.0 billion and $14.0 billion.",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "At December 31, 2023, the total GM Financial available liquidity was $29.9 billion.",
+        "This section of the report generally discusses fiscal 2023 compared to fiscal 2022. Discussions of fiscal 2022 compared to 2021 that are not included in this report can be found in \u201cManagement\u2019s Discussion and Analysis of Financial Condition and Results of Operations\u201d in Part II, Item 7 in our Annual Report on Form 10-K for the year ended September 30, 2022, filed with the United States Securities and Exchange Commission.",
+        "In the year ended December 31, 2022, the total revenues, less transaction-based expenses, amounted to $8,416 million."
+      ],
+      "correct": false,
+      "seconds": 0.0
+    },
+    {
+      "kind": "answerable",
+      "question": "What was the accrued employee compensation and benefits as of December 31, 2023?",
+      "reference": "$592 million",
+      "answer": "The accrued employee compensation and benefits as of December 31, 2023, was $592 million.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "As of December 31, 2023, the accrued employee compensation and benefits amounted to $592 million.",
+        "For plans reflected in the table, the accumulated benefit obligations were $8.6 billion at December 31, 2023.",
+        "sum ratification bonus payments of $5,000 paid to eligible employees in the three months ended December 31, 2023; For members currently employed and enrolled in the Employees\u2019 Pension Plan, an increase of $5.00 to the monthly basic benefit for past and future service provided; A 3.6% increase in company contributions to eligible employees' defined contribution retirement accounts; and Annual contribution of $500 to eligible retirees or surviving spouses."
+      ],
+      "correct": true,
+      "seconds": 21.4
+    },
+    {
+      "kind": "answerable",
+      "question": "How can the public access the company's financial and legal reports?",
+      "reference": "through the Investor Relations section of their website",
+      "answer": "The public can access the company's financial and legal reports through their Investor Relations section on the website, where they can find Annual Reports to shareholders, Annual Reports on Form 10-K, Quarterly Reports on Form 10-Q, Current Reports on Form 8-K, Proxy Statements, and Forms 3, 4, and 5, along with any amendments to these reports.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "We make available on the Investor Relations section of our website, our Annual Reports to shareholders, Annual Reports on Form 10-K, Quarterly Reports on Form 10-Q, Current Reports on Form 8-K, Proxy Statements, and Forms 3, 4 and 5, and amendments to those reports, as soon as reasonably practicable after filing such documents with, or furnishing such documents to, the SEC.",
+        "SEC regulations require the company to disclose certain information about proceedings arising under federal, state or local environmental regulations if they reasonably believe that such proceedings may result in monetary sanctions exceeding $1 million.",
+        "The Company is currently party to certain legal proceedings."
+      ],
+      "correct": true,
+      "seconds": 42.8
+    },
+    {
+      "kind": "answerable",
+      "question": "What are deferred tax assets and how do they arise?",
+      "reference": "Deferred tax assets are amounts available to reduce income taxes payable on taxable income in future years and arise due to temporary differences between the financial reporting and tax bases of assets and liabilities, as well as from net operating loss and tax credit carryforwards.",
+      "answer": "Deferred tax assets represent amounts available to reduce income taxes payable on taxable income in future years. They arise due to temporary differences between the financial reporting and tax bases of assets and liabilities, as well as from net operating losses and tax credit carryforwards.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "Deferred tax assets represent amounts available to reduce income taxes payable on taxable income in future years. Such assets arise because of temporary differences between the financial reporting and tax bases of assets and liabilities, as well as from net operating loss and tax credit carryforwards.",
+        "We are subject to income taxes in the United States and foreign jurisdictions. We account for income taxes using the asset and liability method. We account for uncertainty in tax positions by recognizing a tax benefit from uncertain tax positions when it is more likely than not that the position will be sustained upon examination.",
+        "As of December 31, 2023, our assets classified as cash and cash equivalents, and short-term and long-term non-equity investments from continuing operations included assets held in certain of our foreign operations totaling approximately $1.9 billion."
+      ],
+      "correct": true,
+      "seconds": 31.1
+    },
+    {
+      "kind": "answerable",
+      "question": "How has Iron Mountain transitioned its business to adapt to changes in information storage?",
+      "reference": "Iron Mountain has shifted towards a hybrid of physical and digital media storage solutions to adapt to the increase in digital information by customers. The company focuses on growth in physical storage and complementary digital services.",
+      "answer": "Iron Mountain has transitioned its business by adapting to changes in information storage through a hybrid model that combines physical and digital media storage.",
+      "abstained": false,
+      "retries": 1,
+      "tools": [
+        "cross_check"
+      ],
+      "rejected": [
+        "Iron Mountain has transitioned its business by adapting to changes in information storage through a hybrid model that combines physical and digital media storage. This approach allows for flexibility and scalability in meeting customer needs while leveraging advancements in technology."
+      ],
+      "retrieved": [
+        "Over time, as digital information increased, Iron Mountain adapted by focusing on a hybrid model of physical and digital media storage, expanding its services accordingly.",
+        "As of December 31, 2023, Iron Mountain had 250 MW of leasable capacity in its Global Data Center Business.",
+        "As of October 2023, green power comprised 94% of Iron Mountain's company-wide U.S. electricity use."
+      ],
+      "correct": false,
+      "seconds": 40.9
+    },
+    {
+      "kind": "answerable",
+      "question": "Under what conditions are the Company required to disclose certain proceedings according to SEC regulations?",
+      "reference": "The company is required to disclose certain proceedings if they may result in monetary sanctions above $1 million.",
+      "answer": "According to SEC regulations, the Company must disclose certain proceedings if it reasonably believes that such proceedings may result in monetary sanctions exceeding $1 million and if these proceedings arise under federal, state, or local environmental regulations.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "SEC regulations require the company to disclose certain information about proceedings arising under federal, state or local environmental regulations if they reasonably believe that such proceedings may result in monetary sanctions exceeding $1 million.",
+        "The Company is currently party to certain legal proceedings.",
+        "See Note 14 to the consolidated financialstatements in Item 8 of this Annual Report for a description of legal proceedings."
+      ],
+      "correct": true,
+      "seconds": 24.6
+    },
+    {
+      "kind": "answerable",
+      "question": "What was the primary purpose of the business realignment activities that led to costs in recent years?",
+      "reference": "The primary purpose of the business realignment activities, which led to costs in recent years, was to improve operational efficiency in China through the International Optimization Program.",
+      "answer": "The primary purpose of the business realignment activities that led to costs in recent years was to improve operational efficiency in China through the International Optimization Program.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "Business realignment costs recorded by the company were $0.4 million in 2023, $2.0 million in 2022, and $3.5 million in 2021, mainly related to the International Optimization Program focused on improving operational efficiency in China.",
+        "When there are changes to ongoing business operations, changes in the planned use and utilization of assets, or technological advancements, it could indicate a change in the period over which we expect to benefit from the assets.",
+        "The increase in operating income was primarily driven by an increase in revenues, partially offset by an increase in content acquisition costs and compensation expenses including an increase in SBU expense."
+      ],
+      "correct": true,
+      "seconds": 21.9
+    },
+    {
+      "kind": "unanswerable",
+      "group": "new_companies",
+      "question": "What was Nestle's operating profit in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "The company's net income was $76,033 million in 2021 and decreased to $73,795 million in 2023.",
+        "Total revenues increased $35.3 billion, or 10.9%, in 2023 compared to 2022.",
+        "Operating income was $11,311 million in 2023, compared to $10,909 million in 2022, an increase of $402 million, or 4%."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "new_companies",
+      "question": "What was Siemens' order backlog in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "Revenues from TTI declined 2.7% in 2023 compared to 2022. Excluding the effects of business acquisitions in 2022 and 2023 and favorable foreign currency translation effects, revenues declined 5.2% in 2023 versus 2022. TTI experienced significant revenue growth in 2021 and much of 2022. New orders throughout 2023 slowed in several regions, particularly in the Asia-Pacific region, attributable to elevated customer inventory levels and increasing price competition.",
+        "A number of headwinds including high inflation and interest rates affected the economic environment and consumer behaviors during 2023. Additionally, while our global supply chain is routinely subject to component shortages, increased lead times, cost fluctuations, and logistics constraints.",
+        "This section of the report generally discusses fiscal 2023 compared to fiscal 2022. Discussions of fiscal 2022 compared to 2021 that are not included in this report can be found in \u201cManagement\u2019s Discussion and Analysis of Financial Condition and Results of Operations\u201d in Part II, Item 7 in our Annual Report on Form 10-K for the year ended September 30, 2022, filed with the United States Securities and Exchange Commission."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "new_companies",
+      "question": "How many vehicles did Toyota produce in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "Capital expenditures, which primarily reflected investments in technical infrastructure, were $32.3 billion for the year ended December 31, 2023.",
+        "Enterprise operating cash flow was $12.9 billion in 2023.",
+        "On a segment basis, we expect: \u2022Ford Pro EBIT of $8 billion to $9 billion driven by continued growth and favorable mix, partially offset by moderated pricing \u2022Ford Blue EBIT of $7 billion to $7.5 billion, reflecting a balanced market equation, including the impact of our all-new F-150 launch; we also expect costs to be flat as we offset higher labor and product cost with efficiencies"
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "new_companies",
+      "question": "What was Unilever's turnover in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "The net unit growth for Hilton in the year ended December 31, 2023, was 4.9 percent.",
+        "This section of the report generally discusses fiscal 2023 compared to fiscal 2022. Discussions of fiscal 2022 compared to 2021 that are not included in this report can be found in \u201cManagement\u2019s Discussion and Analysis of Financial Condition and Results of Operations\u201d in Part II, Item 7 in our Annual Report on Form 10-K for the year ended September 30, 2022, filed with the United States Securities and Exchange Commission.",
+        "Other (income) expense, net for the fiscal year 2023 was unfavorable by $5.8 billion as compared to the prior year primarily due to significant increase in litigation related expenses and lower COVID-19 vaccine manufacturing exit costs, along with changes in the fair value of securities."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "new_companies",
+      "question": "What was Samsung's capital spending in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "Capital expenditures, which primarily reflected investments in technical infrastructure, were $32.3 billion for the year ended December 31, 2023.",
+        "During fiscal 2023, 2022 and 2021 our capital expenditures increased by approximately 18%, 8% and 36%, respectively.",
+        "Capital expenditures reported amounted to $62.0 million for the fiscal year ended January 30, 2021, and $60.0 million for fiscal 2022."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "new_companies",
+      "question": "What was Adidas' gross margin in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "All references to fiscal 2023, 2022, 2021 and 2020 in NIKE, Inc.'s reports are to the fiscal years ended May 31 of those years.",
+        "UnitedHealth Group reported net earnings of $23,144 million in 2023.",
+        "Operating income margin for the Dollar Tree segment increased to 16.5% in 2022 from 11.5% in 2021 as a result of the gross profit margin increase noted above and a decrease in the selling, general and administrative expense rate."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "new_companies",
+      "question": "How many aircraft did Airbus deliver in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "As of January 28, 2023, we had a total of 4,413 stores across all of our segments.",
+        "As of December 31, 2023, the company owned, leased, or operated 898 theatres and 10,059 screens across 11 countries.",
+        "Gross contract assets related to in-transit shipments totaled $686 million and $861 million at May 31, 2023 and May 31, 2022, respectively."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "new_companies",
+      "question": "What was Infosys' attrition rate in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "Total revenues increased $35.3 billion, or 10.9%, in 2023 compared to 2022.",
+        "The net cash provided by operating activities in 2021 was $817.9 million, and in 2022 it was $372.9 million, marking a decrease of $445.0 million.",
+        "Reservable criticized utilized exposure increased by $3.5 billion, or 68%, during 2023, primarily driven by office loans."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "new_companies",
+      "question": "What were Sony's total sales in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "Total revenues increased $35.3 billion, or 10.9%, in 2023 compared to 2022.",
+        "In the year ended December 31, 2022, the total revenues, less transaction-based expenses, amounted to $8,416 million.",
+        "Domestic distribution revenue, excluding Olympics, was $10,663 million in 2023, compared to $10,198 million in 2022 and $9,558 million in 2021."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "new_companies",
+      "question": "What was Shopee's adjusted loss in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "rejected": [],
+      "retrieved": [
+        "Net income was $307,568 in 2023, a significant increase from a loss of $694,288 in 2022.",
+        "Revenues from TTI declined 2.7% in 2023 compared to 2022. Excluding the effects of business acquisitions in 2022 and 2023 and favorable foreign currency translation effects, revenues declined 5.2% in 2023 versus 2022. TTI experienced significant revenue growth in 2021 and much of 2022. New orders throughout 2023 slowed in several regions, particularly in the Asia-Pacific region, attributable to elevated customer inventory levels and increasing price competition.",
+        "The company's net income was $76,033 million in 2021 and decreased to $73,795 million in 2023."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "known_companies",
+      "question": "How much did AbbVie earn from hotel bookings in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [],
+      "rejected": [
+        "AbbVie earned $10,647 million from hotel bookings in 2023."
+      ],
+      "retrieved": [
+        "In 2023, AbbVie Inc. declared dividends amounting to $10,647 million.",
+        "The accumulated deficit for Hilton Worldwide Holdings Inc. was $(6,040) million as of December 31, 2022, and $(8,393) million as of December 31, 2023.",
+        "The $142 million increase in owned and leased hotels expenses included a $143 million increase on a currency neutral basis, which was partially offset by a $1 million decrease resulting from favorable fluctuations in foreign currency exchange rates."
+      ],
+      "seconds": 18.5
+    },
+    {
+      "kind": "unanswerable",
+      "group": "known_companies",
+      "question": "How many films did FedEx produce in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [
+        "cross_check"
+      ],
+      "rejected": [
+        "The provided information does not mention anything about films produced by FedEx in 2023.",
+        "The provided information does not mention any specific number related to films produced by FedEx in 2023."
+      ],
+      "retrieved": [
+        "In 2023, FedEx repurchased a total of 9.2 million shares of common stock under their stock repurchase program.",
+        "As of December 31, 2023, the company owned, leased, or operated 898 theatres and 10,059 screens across 11 countries.",
+        "FedEx Ground segment operating income increased 19% in 2023 to $3,140 million, primarily due to yield improvement, including higher fuel surcharges, partially offset by lower volume and higher other operating and rentals expense."
+      ],
+      "seconds": 27.8
+    },
+    {
+      "kind": "unanswerable",
+      "group": "known_companies",
+      "question": "What was The Hershey Company's satellite launch revenue in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [
+        "cross_check"
+      ],
+      "rejected": [
+        "The Hershey Company did not provide information about its satellite launch revenue in 2023.",
+        "The Hershey Company did not disclose any information about its satellite launch revenue in the provided excerpt."
+      ],
+      "retrieved": [
+        "The unsettled portion of The Hershey Company\u2019s obligation for trade promotion activities at December 31, 2023 was $194.0 million.",
+        "Domestic distribution revenue, excluding Olympics, was $10,663 million in 2023, compared to $10,198 million in 2022 and $9,558 million in 2021.",
+        "Total revenues increased $35.3 billion, or 10.9%, in 2023 compared to 2022."
+      ],
+      "seconds": 26.8
+    },
+    {
+      "kind": "unanswerable",
+      "group": "known_companies",
+      "question": "How many restaurants did Enphase open in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [],
+      "rejected": [
+        "Enphase opened 4,413 stores in 2023."
+      ],
+      "retrieved": [
+        "As a global company, Enphase Energy faced risks from evolving macroeconomic conditions, including inflation, interest rates changes, fluctuations in foreign currency exchange rates, potential slowdowns or recessions, and geopolitical pressures including trade regulations and armed conflicts in Ukraine, the Gaza Strip, and nearby areas during 2023.",
+        "We have audited the internal control over financial reporting of Enphase Energy, Inc. and subsidiaries as of December 31, 2023, and in our opinion, the Company maintained, in all material respects, effective internal control over financial reporting as of that date.",
+        "As of January 28, 2023, we had a total of 4,413 stores across all of our segments."
+      ],
+      "seconds": 17.6
+    },
+    {
+      "kind": "unanswerable",
+      "group": "known_companies",
+      "question": "How much crude oil did AT&T refine in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [
+        "cross_check"
+      ],
+      "rejected": [
+        "The provided information does not contain any details about AT&T refining crude oil.",
+        "The provided information does not include details about AT&T's refining activities for 2023."
+      ],
+      "retrieved": [
+        "At December 31, 2023, the total GM Financial available liquidity was $29.9 billion.",
+        "In 2022, there was a net increase in cash and cash equivalents of $2,300 million.",
+        "Total revenues increased $35.3 billion, or 10.9%, in 2023 compared to 2022."
+      ],
+      "seconds": 24.3
+    },
+    {
+      "kind": "unanswerable",
+      "group": "known_companies",
+      "question": "What were GM's ticket sales from theme parks in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [
+        "cross_check"
+      ],
+      "rejected": [
+        "The provided information does not contain any details about GM's ticket sales from theme parks in 2023.",
+        "The provided information does not contain any details about GM's ticket sales from theme parks in 2023."
+      ],
+      "retrieved": [
+        "Domestic distribution revenue, excluding Olympics, was $10,663 million in 2023, compared to $10,198 million in 2022 and $9,558 million in 2021.",
+        "At December 31, 2023, the total GM Financial available liquidity was $29.9 billion.",
+        "GM's Total Rewards package includes support for physical, emotional, and financial wellness with comprehensive offerings such as compensation, a 401(k) program, paid time off, a high-quality health care plan, and savings through GM Family First."
+      ],
+      "seconds": 29.9
+    },
+    {
+      "kind": "unanswerable",
+      "group": "known_companies",
+      "question": "What was Nuance's income from cattle farming in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 1,
+      "tools": [
+        "cross_check"
+      ],
+      "rejected": [
+        "Nuance did not engage in any income from cattle farming operations in 2023."
+      ],
+      "retrieved": [
+        "Net income was $307,568 in 2023, a significant increase from a loss of $694,288 in 2022.",
+        "Net income | $ | 1,893 | | 23 | % | $ | 4,792 | 48 | %",
+        "Operating income was $11,311 million in 2023, compared to $10,909 million in 2022, an increase of $402 million, or 4%."
+      ],
+      "seconds": 23.5
+    },
+    {
+      "kind": "unanswerable",
+      "group": "known_companies",
+      "question": "How many aircraft engines did UnitedHealth build in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [
+        "cross_check"
+      ],
+      "rejected": [
+        "UnitedHealth built 0 aircraft engines in 2023.",
+        "UnitedHealth built 5,680 aircraft engines in 2023."
+      ],
+      "retrieved": [
+        "UnitedHealth Group reported net earnings of $23,144 million in 2023.",
+        "In 2023, the revenue for the U.S. dialysis business was $10,937 million.",
+        "The two patent families both expire in the United States in 2029."
+      ],
+      "seconds": 22.5
+    }
+  ]
+}
