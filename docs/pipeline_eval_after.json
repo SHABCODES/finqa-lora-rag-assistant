@@ -1,0 +1,1009 @@
+{
+  "summary": {
+    "errors": 0,
+    "answerable": {
+      "total": 30,
+      "answered": 25,
+      "wrongly_abstained": 5,
+      "correct": 21
+    },
+    "unanswerable": {
+      "total": 32,
+      "abstained": 28
+    },
+    "unanswerable_by_group": {
+      "original": {
+        "total": 15,
+        "abstained": 15
+      },
+      "new_companies": {
+        "total": 10,
+        "abstained": 10
+      },
+      "known_companies": {
+        "total": 7,
+        "abstained": 3
+      }
+    },
+    "questions_with_retry": 6,
+    "tool_calls": {
+      "calculator": 0,
+      "cross_check": 6
+    },
+    "median_seconds": 9.6
+  },
+  "records": [
+    {
+      "kind": "answerable",
+      "question": "What role do specialized professionals play in the audit of credit losses on Card Member loans?",
+      "reference": "Specialized professionals assist in evaluating the appropriateness of management\u2019s methodology and the reasonableness of significant assumptions used in estimating credit losses on Card Member loans.",
+      "answer": "Specialized professionals with relevant skills and knowledge were utilized to evaluate the appropriateness of management's methodologies and the reasonableness of certain qualitative reserves and significant assumptions, including the R&S period and the loss rates used to estimate expected credit losses beyond the R&S period.",
+      "abstained": false,
+      "retries": 1,
+      "tools": [
+        "cross_check"
+      ],
+      "retrieved": [
+        "Although the ability to borrow under the credit facility is not affected by the company's credit rating, a downgrade in the Public Debt Rating may lead to increased interest costs and applicable margin on borrowings.",
+        "Upon the final resolution of legal cases, if the outcome results in losses exceeding the recorded amounts, there could be significant negative impacts on the company's operational results, cash flows, and financial stability.",
+        "In the ordinary course of business, various types of off-balance sheet arrangements are entered into for purposes such as securitizations, underwriting client securitization transactions, providing secondary market liquidity, making investments in performing and nonperforming debt, distressed loans, power-related assets, equity securities, real estate and other assets, and providing investors with credit-linked and asset-repackaged notes."
+      ],
+      "correct": false,
+      "seconds": 64.3
+    },
+    {
+      "kind": "answerable",
+      "question": "What are the key risks and uncertainties mentioned that could impact the validity of DaVita's forward-looking statements?",
+      "reference": "The risks and uncertainties that could impact the validity of DaVita's forward-looking statements include macroeconomic conditions, changes in marketplace dynamics, labor market conditions, evolving monetary policies, impact of the COVID-19 pandemic, legislative and regulatory changes, and competition in the dialysis industry.",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "risks and uncertainties including reporting inaccuracies, delays, and variability in the number of claims.",
+        "These risks and uncertainties include, among other things: \u2022current macroeconomic and marketplace conditions, global events and domestic political or governmental volatility, many of which are interrelated and which relate to, among other things, inflation, potential interest rate volatility, labor market conditions, wage pressure, evolving monetary policies, and the continuing impact of the COVID-19 pandemic on our patients, teammates, physician partners, suppliers, business, operations,",
+        "The outcomes of legal proceedings, claims, and government investigations are inherently unpredictable and subject to significant judgment to determine the likelihood and amount of loss related to such matters."
+      ],
+      "correct": false,
+      "seconds": 0.1
+    },
+    {
+      "kind": "answerable",
+      "question": "Are the consolidated financial statements and accompanying notes incorporated by reference in the Annual Report on Form 10-K?",
+      "reference": "Yes, they are incorporated by reference in the report.",
+      "answer": "Yes, the consolidated financial statements and accompanying notes are incorporated by reference in the Annual Report on Form 10-K.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "The consolidated financial statements and accompanying notes listed in Part IV, Item 15(a)(1) of this Annual Report on Form 10-K are included elsewhere in this Annual Report on Form 10-K.",
+        "The consolidated financial statements and accompanying notes are incorporated by reference herein.",
+        "Note 8 is included in Part II, Item 8, \"Financial Statements and Supplementary Data\" of the Annual Report on Form 10-K."
+      ],
+      "correct": true,
+      "seconds": 12.5
+    },
+    {
+      "kind": "answerable",
+      "question": "What are GM's strategies for environmental and emission regulations compliance?",
+      "reference": "GM complies with stringent emission standards by obtaining necessary certifications, adapting to new regulations like the Tier 4 Multipollant Rule, and exploring zero emission vehicles to meet increasing requirements.",
+      "answer": "GM complies with federal emissions regulations through obtaining certifications from the EPA and CARB for its vehicles and engines sold in the U.S., Canada, and states adopting California emission standards. For the Tier 4 Multipollutant Rule starting with the 2027 model year, they aim to increase the volume of zero-emission vehicles.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "For each model year, GM must obtain certification that its vehicles and engines meet emission requirements of the EPA and CARB before selling vehicles in the U.S., Canada, and states adopting California emission standards. The Tier 4 Multipollutant Rule beginning with the 2027 model year calls for increasing volumes of zero emission vehicles.",
+        "The U.S. NHTSA and EPA initially acted to preempt California\u2019s ZEV and GHG standards but later repealed these preemptions and walked back their withdrawals, allowing enforcement by California and other states, although these decisions have been legally challenged.",
+        "The company is required to adhere to a variety of laws such as the Federal Food, Drug, and Cosmetic Act, Federal Trade Commission Act, Lanham Act, and various consumer protection and competition laws among others regulating safety, marketing, labeling, competition, and workplace health."
+      ],
+      "correct": true,
+      "seconds": 30.4
+    },
+    {
+      "kind": "answerable",
+      "question": "By what proportion did net cash used in financing activities increase from 2022 to 2023?",
+      "reference": "15.6%",
+      "answer": "The net cash used in financing activities increased by 15.6% from $1,765 million in 2022 to $2,040 million in 2023.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "Net cash used in financing activities increased from $1,765 million in 2022 to $2,040 million in 2023, which is a 15.6% increase.",
+        "Net Cash Provided by (Used in) Financing Activities in 2023 was -$8,310 million, indicating a more significant cash outflow compared to previous years.",
+        "In 2022, there was a net increase in cash and cash equivalents of $2,300 million."
+      ],
+      "correct": true,
+      "seconds": 20.5
+    },
+    {
+      "kind": "answerable",
+      "question": "What was UnitedHealth Group's total net earnings in 2023?",
+      "reference": "$23,144 million",
+      "answer": "UnitedHealth Group's total net earnings in 2023 were $23,144 million.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "UnitedHealth Group reported net earnings of $23,144 million in 2023.",
+        "The company's net income was $76,033 million in 2021 and decreased to $73,795 million in 2023.",
+        "The net cash provided by operating activities in 2021 was $817.9 million, and in 2022 it was $372.9 million, marking a decrease of $445.0 million."
+      ],
+      "correct": true,
+      "seconds": 12.7
+    },
+    {
+      "kind": "answerable",
+      "question": "What is the adjusted operating income for the year when the operating income was reported as $529?",
+      "reference": "The adjusted operating income for the year when the operating income was $529 was $709.",
+      "answer": "The adjusted operating income for the year when the operating income was reported as $529 is $709.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "In the year the operating income is listed as $529, the adjusted operating income is recorded as $709.",
+        "Operating income was $11,311 million in 2023, compared to $10,909 million in 2022, an increase of $402 million, or 4%.",
+        "The operating income for the semiconductor solutions segment increased by 9% from fiscal year 2022 to 2023."
+      ],
+      "correct": true,
+      "seconds": 13.3
+    },
+    {
+      "kind": "answerable",
+      "question": "What is the effective fiscal year for the accounting standards update (ASU) 2023-09 issued by the FASB in December 2023 regarding income tax disclosures?",
+      "reference": "Fiscal year 2025",
+      "answer": "The effective fiscal year for ASU 2023-09 regarding income tax disclosures is fiscal year 2025.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "In December 2023, the FASB issued ASU 2023-09 Income Taxes (Topic 740) Improvements to Income Tax Disclosures. This ASU is effective for the Company\u2019s fiscal year 2025.",
+        "The standard is effective for public entities in fiscal years beginning after December 15, 2023, including interim periods within those fiscal years and will be applied prospectively.",
+        "For the fiscal year ended October 2, 2022, the effective tax rate was summarized as 22.4% in the reconciliation of statutory U.S. federal income tax rates to effective rates."
+      ],
+      "correct": true,
+      "seconds": 15.5
+    },
+    {
+      "kind": "answerable",
+      "question": "What did the auditor\u2019s report dated February 9, 2024, state about the effectiveness of Enphase Energy\u2019s internal control over financial reporting as of December 31, 2023?",
+      "reference": "The report stated that Enphase Energy maintained, in all material respects, effective internal control over financial reporting as of December 31, 2023.",
+      "answer": "The auditor's report stated that they had audited the internal control over financial reporting of Enphase Energy, Inc. and subsidiaries as of December 31, 2023, and in their opinion, the Company maintained, in all material respects, effective internal control over financial reporting as of that date.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "We have audited the internal control over financial reporting of Enphase Energy, Inc. and subsidiaries as of December 31, 2023, and in our opinion, the Company maintained, in all material respects, effective internal control over financial reporting as of that date.",
+        "As a global company, Enphase Energy faced risks from evolving macroeconomic conditions, including inflation, interest rates changes, fluctuations in foreign currency exchange rates, potential slowdowns or recessions, and geopolitical pressures including trade regulations and armed conflicts in Ukraine, the Gaza Strip, and nearby areas during 2023.",
+        "This section of the report generally discusses fiscal 2023 compared to fiscal 2022. Discussions of fiscal 2022 compared to 2021 that are not included in this report can be found in \u201cManagement\u2019s Discussion and Analysis of Financial Condition and Results of Operations\u201d in Part II, Item 7 in our Annual Report on Form 10-K for the year ended September 30, 2022, filed with the United States Securities and Exchange Commission."
+      ],
+      "correct": true,
+      "seconds": 29.8
+    },
+    {
+      "kind": "answerable",
+      "question": "What were the main subjects of the disputes in the insurance coverage litigation that began in March 2004 in Wisconsin?",
+      "reference": "The litigation sought to determine the parties' rights and obligations under the insurance policies regarding asbestos claims against Aqua-Chem, and also involved claims for monetary reimbursement by the insurers.",
+      "answer": "The main subjects of the disputes in the insurance coverage litigation that began in March 2004 in Wisconsin included determining the rights and obligations under various insurance policies regarding asbestos-related claims against Aqua-Chem, as well as seeking monetary judgments for amounts paid in excess of their obligations.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "In an insurance coverage litigation filed in 2004 in Wisconsin, the complaint sought a determination of the rights and obligations under various insurance policies regarding asbestos-related claims against Aqua-Chem, and the insurers also sought monetary judgments for amounts paid in excess of their obligations.",
+        "On July 24, 2007, the Wisconsin trial court issued a final declaratory judgment stating that each insurer whose policy is triggered is responsible for 100% of Aqua-Chem's losses up to the policy limits, concluding the insurance coverage litigation.",
+        "We review the developments in our contingencies that could affect the amount of the provisions that have been previously recorded, and the matters and related reasonably possible losses disclosed. Adjustments to provisions and changes to disclosures are made accordingly to reflect the impact of negotiations, settlements, rulings, advice of legal counsel, and updated information."
+      ],
+      "correct": false,
+      "seconds": 25.9
+    },
+    {
+      "kind": "answerable",
+      "question": "What was the total amount attributed to Goodwill in the acquisition of Nuance Communications, Inc. as reported by the company?",
+      "reference": "The total amount attributed to Goodwill in the acquisition of Nuance Communications, Inc. was $16,326 million.",
+      "answer": "$16,326",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "financial statements since the date of the acquisition. Nuance is reported as part of our Intelligent Cloud segment. The allocation of the purchase price to goodwill was completed as of December 31, 2022. The major classes of assets and liabilities to which we have allocated the purchase price were as follows:  (In millions) | |  Goodwill (a) | $ | 16,326 |",
+        "Nuance Communications, Inc. On March 4, 2022, we completed our acquisition of Nuance Communications, Inc. (\u201cNuance\u201d) for a total purchase price of $18.8 billion, consisting primarily of cash. Nuance is a cloud and artificial intelligence (\u201cAI\u201d) software provider with healthcare and enterprise AI experience, and the acquisition will build on our industry-specific cloud offerings. The financial results of Nuance have been included in our consolidated financial statements since the date of the",
+        "The decline in the fair value of the HPC & AI reporting unit in fiscal 2022 below its carrying value resulted in a goodwill impairment charge of $815 million."
+      ],
+      "correct": true,
+      "seconds": 8.9
+    },
+    {
+      "kind": "answerable",
+      "question": "In which section of the financial documents can information about legal proceedings be found?",
+      "reference": "Information about legal proceedings can be found under the captions 'Legal Matters' and 'Government Investigations, Audits and Reviews' in Note 12 of the Notes to the Consolidated Financial Statements.",
+      "answer": "Information about legal proceedings can be found in Notes 15 and 17 of the consolidated financial statements.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "Information on legal proceedings is included in Note 15 to the Consolidated Financial Statements.",
+        "Information regarding legal proceedings can be found in Note 17, titled 'Litigation and Contingencies', which is part of the consolidated financial statements.",
+        "See Note 14 to the consolidated financialstatements in Item 8 of this Annual Report for a description of legal proceedings."
+      ],
+      "correct": false,
+      "seconds": 11.4
+    },
+    {
+      "kind": "answerable",
+      "question": "What was the increase in net income from 2022 to 2023?",
+      "reference": "Net income increased from a loss of $694,288 in 2022 to a gain of $307,568 in 2023.",
+      "answer": "The net income increased significantly from a loss of $694,288 in 2022 to $307,568 in 2023.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "Net income was $307,568 in 2023, a significant increase from a loss of $694,288 in 2022.",
+        "In 2022, there was a net increase in cash and cash equivalents of $2,300 million.",
+        "Total revenues increased $35.3 billion, or 10.9%, in 2023 compared to 2022."
+      ],
+      "correct": true,
+      "seconds": 24.9
+    },
+    {
+      "kind": "answerable",
+      "question": "How many hourly employees completed the supervisor in training programs in 2023?",
+      "reference": "In 2023, over 7,800 hourly employees completed the 6-week supervisor in training programs.",
+      "answer": "Over 7,800 hourly employees completed the 6-week course in 2023.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "In 2023, over 7,800 hourly employees completed the 6-week course.",
+        "The amount of obligations confirmed under the program that remain unpaid by the Company were $43.3 million, and $76.1 million as of December 31, 2023 and December 25, 2022, respectively. These obligations are presented within Accounts payable in our condensed Consolidated Balance Sheets.",
+        "As of December 31, 2023, the accrued employee compensation and benefits amounted to $592 million."
+      ],
+      "correct": true,
+      "seconds": 12.4
+    },
+    {
+      "kind": "answerable",
+      "question": "What were the total cash used in investing activities in 2023?",
+      "reference": "$19,660 million",
+      "answer": "$19,660",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "During 2023, cash used in investing activities totaled $19,660.",
+        "Net cash provided by (used in) investing activities increased $2,618 million from the year ended December 31, 2022 to $542 million for the year ended December 31, 2023.",
+        "The net cash used in investing activities during fiscal 2023 was primarily related to capital expenditures of $798 million."
+      ],
+      "correct": true,
+      "seconds": 6.5
+    },
+    {
+      "kind": "answerable",
+      "question": "What factors contributed to the increase in processed revenue?",
+      "reference": "The increase in processed revenue was primarily driven by an increase in network partner volumes, though it was partially offset by a decrease in volumes associated with the decommission of one of the alternative payment solutions.",
+      "answer": "The increase in processed revenue was primarily driven by an increase in network partner volumes, which more than offset a decrease in volumes associated with the decommissioning of one of their alternative payment solutions.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "The increase in operating income was primarily driven by an increase in revenues, partially offset by an increase in content acquisition costs and compensation expenses including an increase in SBU expense.",
+        "Processed revenue increased, primarily driven by an increase in network partner volumes, partially offset by a decrease in volumes associated with the decommission of one of our alternative payment solutions.",
+        "Total revenues increased $35.3 billion, or 10.9%, in 2023 compared to 2022."
+      ],
+      "correct": true,
+      "seconds": 17.5
+    },
+    {
+      "kind": "answerable",
+      "question": "What were the total unsettled obligations for The Hershey Company's trade promotion activities as of December 31, 2023?",
+      "reference": "$194.0 million",
+      "answer": "The unsettled portion of The Hershey Company\u2019s obligation for trade promotion activities at December 31, 2023 was $194.0 million.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "The unsettled portion of The Hershey Company\u2019s obligation for trade promotion activities at December 31, 2023 was $194.0 million.",
+        "The amount of obligations confirmed under the program that remain unpaid by the Company were $43.3 million, and $76.1 million as of December 31, 2023 and December 25, 2022, respectively. These obligations are presented within Accounts payable in our condensed Consolidated Balance Sheets.",
+        "All references to fiscal 2023, 2022, 2021 and 2020 in NIKE, Inc.'s reports are to the fiscal years ended May 31 of those years."
+      ],
+      "correct": true,
+      "seconds": 17.9
+    },
+    {
+      "kind": "answerable",
+      "question": "What kinds of contributions do ERGs provide?",
+      "reference": "ERGs provide contributions like mentoring programs that connect diverse employees with senior leaders, partnerships with recruiters and diverse early career and professional organizations to strengthen the talent pipeline, and programs that educate on global cultures.",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [
+        "cross_check"
+      ],
+      "retrieved": [
+        "Our ERGs provide many contributions, such as mentoring programs that connect diverse employees with senior leaders who can support their career goals, partnerships with recruiters and diverse early career and professional organizations that can assist in strengthening the diverse talent pipeline and programs that educate and inform on the richness of the global cultures that we share.",
+        "Our 14 Employee Resource Groups (ERGs), which are sponsored and supported by leadership, help ensure different voices and perspectives contribute to our strategy for long-term profitable growth. They also engage our employees, helping contribute to development and retention.",
+        "Our compensation programs include a focus on fiscal responsibility, providing programs in line with economic conditions and our company's financial health."
+      ],
+      "correct": false,
+      "seconds": 28.2
+    },
+    {
+      "kind": "answerable",
+      "question": "What significant transaction did the company complete on August 11, 2022, involving Gentiva Hospice?",
+      "reference": "The company completed the sale of a 60% interest in Gentiva Hospice to Clayton, Dubilier & Rice.",
+      "answer": "The company completed the sale of a 60% interest in Gentiva (formerly Kindred) Hospice to Clayton, Dubilier & Rice on August 11, 2022.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "On August 11, 2022, the company completed the sale of a 60% interest in Gentiva (formerly Kindred) Hospice, to Clayton, Dubilier & Rice.",
+        "UnitedHealth Group reported net earnings of $23,144 million in 2023.",
+        "For the year ended December 31, 2023, Alphabet Inc. reported a net cash provided by operating activities of $101,746 million."
+      ],
+      "correct": true,
+      "seconds": 19.4
+    },
+    {
+      "kind": "answerable",
+      "question": "What types of employee groups does AT&T have to reflect its diverse workforce?",
+      "reference": "AT&T has employee groups organized around women, people of color, faith, LGBTQ+ individuals, people with disabilities, and veterans, as well as professionals interested in cybersecurity, engineering, innovation, and project management.",
+      "answer": "AT&T has employee groups organized around various demographics including women, people of color, faith, LGBTQ+, people with disabilities, and veterans. Additionally, it has professional groups focused on cybersecurity, engineering, innovation, and project management.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "Across the AT&T family of companies, employee groups are organized not only around women, people of color, faith, LGBTQ+ individuals, people with disabilities, and veterans, but also around professionals interested in cybersecurity, engineering, innovation, and project management.",
+        "Firm culture: An important part of these efforts includes the Firm\u2019s Business Resource Groups, which are groups of employees who support JPMorgan Chase\u2019s diversity, equity and inclusion strategies by leveraging the unique perspectives of their members. The Firm has global Diversity, Equity & Inclusion centers of excellence that lead the Firm\u2019s strategy in supporting its commitments to create more equity and lasting impact in communities, and strengthen its inclusive culture.",
+        "Our 14 Employee Resource Groups (ERGs), which are sponsored and supported by leadership, help ensure different voices and perspectives contribute to our strategy for long-term profitable growth. They also engage our employees, helping contribute to development and retention."
+      ],
+      "correct": true,
+      "seconds": 21.8
+    },
+    {
+      "kind": "answerable",
+      "question": "What was the accumulated benefit obligation for pension plans as of December 31, 2023?",
+      "reference": "$8.6 billion",
+      "answer": "The accumulated benefit obligation for pension plans as of December 31, 2023, was $8.6 billion.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "For plans reflected in the table, the accumulated benefit obligations were $8.6 billion at December 31, 2023.",
+        "sum ratification bonus payments of $5,000 paid to eligible employees in the three months ended December 31, 2023; For members currently employed and enrolled in the Employees\u2019 Pension Plan, an increase of $5.00 to the monthly basic benefit for past and future service provided; A 3.6% increase in company contributions to eligible employees' defined contribution retirement accounts; and Annual contribution of $500 to eligible retirees or surviving spouses.",
+        "As of December 31, 2023, the accrued employee compensation and benefits amounted to $592 million."
+      ],
+      "correct": true,
+      "seconds": 14.9
+    },
+    {
+      "kind": "answerable",
+      "question": "What can make changing the company's operations in accordance with new or changed restrictions on international trade expensive, time-consuming, and disruptive to operations?",
+      "reference": "Changing the Company's operations in accordance with new or changed restrictions on international trade can be costly, time-consuming, and disruptive because such restrictions can be announced with little or no advance notice, and the Company may not be able to effectively mitigate all adverse impacts from such measures.",
+      "answer": "Changing the company's operations in accordance with new or changed restrictions on international trade can be expensive, time-consuming, and disruptive due to the need to adapt quickly, potentially without adequate preparation, leading to significant disruptions in business continuity.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "Changing the Company\u2019s operations in accordance with new or changed restrictions on international trade can be expensive, time-consuming and disruptive to the Company\u2019s operations. Such restrictions can be announced with little or no advance notice and the Company may not be able to effectively mitigate all adverse impacts from such measures.",
+        "The principal competitive factors that affect the international operations are underwriting expertise and pricing, relative operating efficiency, product differentiation, producer relations, and the quality of policyholder services.",
+        "The Company is exposed to fluctuations in prices for energy, particularly electricity and natural gas, and other commodity products used in retail and manufacturing operations, which it seeks to partially mitigate through the use of fixed-price contracts for certain of its warehouses and other facilities, primarily in the U.S. and Canada."
+      ],
+      "correct": false,
+      "seconds": 21.1
+    },
+    {
+      "kind": "answerable",
+      "question": "What is the effect of a 10% increase in the cost of sales incentives on General Motors\u2019 liability?",
+      "reference": "It would increase the sales incentive liability by approximately $0.2 billion.",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "A 10% increase in the cost of incentives would increase the sales incentive liability by approximately $0.2 billion.",
+        "A decline in our fees due to competitive pressure or regulatory changes could lower our revenues, which would adversely affect our profitability.",
+        "The increase in operating income was primarily driven by an increase in revenues, partially offset by an increase in content acquisition costs and compensation expenses including an increase in SBU expense."
+      ],
+      "correct": false,
+      "seconds": 0.0
+    },
+    {
+      "kind": "answerable",
+      "question": "What is the company's long-term sustainability objective regarding emissions?",
+      "reference": "The company has a long-term objective of achieving net zero emissions for scopes 1 and 2, as well as elements of scope 3.",
+      "answer": "The company aims for net zero emissions for scopes 1 and 2, including elements of scope 3 and interim goals to guide their progress towards achieving this objective.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "This includes a long-term objective of net zero emissions for scopes 1 and 2, elements of scope 3 and interim goals to help us pace our progress.",
+        "advances our mission to accelerate the world\u2019s transition to sustainable energy.",
+        "For each model year, GM must obtain certification that its vehicles and engines meet emission requirements of the EPA and CARB before selling vehicles in the U.S., Canada, and states adopting California emission standards. The Tier 4 Multipollutant Rule beginning with the 2027 model year calls for increasing volumes of zero emission vehicles."
+      ],
+      "correct": true,
+      "seconds": 15.8
+    },
+    {
+      "kind": "answerable",
+      "question": "What was the net carrying amount of leasehold rights assets as of January 28, 2023 following amortization?",
+      "reference": "$2.4 million",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [
+        "cross_check"
+      ],
+      "retrieved": [
+        "At the end of fiscal 2022, the gross carrying amount of leasehold rights was $70.3 million with accumulated amortization of $67.9 million, resulting in a net carrying amount of $2.4 million.",
+        "As of December 31, 2023, our assets classified as cash and cash equivalents, and short-term and long-term non-equity investments from continuing operations included assets held in certain of our foreign operations totaling approximately $1.9 billion.",
+        "Of the nonperforming home equity loans at December 31, 2023, $256 million, or 57 percent, were current on contractual payments."
+      ],
+      "correct": false,
+      "seconds": 35.0
+    },
+    {
+      "kind": "answerable",
+      "question": "What was the total amount of dividends declared by AbbVie Inc. in the year 2023?",
+      "reference": "$10,647 million",
+      "answer": "The total amount of dividends declared by AbbVie Inc. in the year 2023 was $10,647 million.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "In 2023, AbbVie Inc. declared dividends amounting to $10,647 million.",
+        "We increased our common stock dividend by 22% during 2022.",
+        "In May 2023, the Company announced a new share repurchase program of up to $90 billion and raised its quarterly dividend from $0.23 to $0.24 per share beginning in May 2023. During 2023, the Company repurchased $76.6 billion of its common stock and paid dividends and dividend equivalents of $15.0 billion."
+      ],
+      "correct": true,
+      "seconds": 15.4
+    },
+    {
+      "kind": "answerable",
+      "question": "What is the primary reason for the decrease in net income for Consumer Banking in 2023?",
+      "reference": "The primary reason for the decrease in net income for Consumer Banking in 2023 was an increase in provision for credit losses and higher noninterest expense, which were partially offset by higher revenue.",
+      "answer": "The primary reason for the decrease in net income for Consumer Banking in 2023 was an increase in provision for credit losses and higher noninterest expense, which were partially offset by higher revenue.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "Consumer Banking Results Net income for Consumer Banking decreased $923 million to $11.6 billion due to an increase in provision for credit losses and higher noninterest expense, partially offset by higher revenue.",
+        "Mortgage Solutions revenue decreased 18% in 2023 compared to 2022, due to significantly lower mortgage credit inquiry volumes in 2023 compared to the prior year.",
+        "Operating revenues increased in 2023, mainly due to revenue growth in Mobility and Consumer Wireline segments, although there was a decline in the Business Wireline segment. The overall segment operating income also increased, reflecting growth in Mobility and Consumer Wireline, offset by declines in Business Wireline."
+      ],
+      "correct": true,
+      "seconds": 19.3
+    },
+    {
+      "kind": "answerable",
+      "question": "What is the associated page number with Item 8 titled 'Financial Statements and Supplementary Data' in the financial document?",
+      "reference": "39",
+      "answer": "The associated page number for Item 8 titled 'Financial Statements and Supplementary Data' in the financial document is 39.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "Item 8, titled 'Financial Statements and Supplementary Data,' starts on page 39 in the financial document.",
+        "Item 8 in the document is specified to cover Financial Statements and Supplementary Data.",
+        "Item 8 is titled 'Financial Statements and Supplementary Data.'"
+      ],
+      "correct": true,
+      "seconds": 12.2
+    },
+    {
+      "kind": "answerable",
+      "question": "How did the cash position change for investments in 2023 compared to 2022?",
+      "reference": "Net cash provided by (used in) investing activities increased by $2,618 million from the year ended December 31, 2022, to $542 million for the year ended December 31, 2023.",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [
+        "cross_check"
+      ],
+      "retrieved": [
+        "During 2023, cash used in investing activities totaled $19,660.",
+        "In 2022, there was a net increase in cash and cash equivalents of $2,300 million.",
+        "Net cash provided by (used in) investing activities increased $2,618 million from the year ended December 31, 2022 to $542 million for the year ended December 31, 2023."
+      ],
+      "correct": false,
+      "seconds": 29.8
+    },
+    {
+      "kind": "answerable",
+      "question": "What was the total number of common stock shares repurchased by FedEx in 2023?",
+      "reference": "9.2 million shares",
+      "answer": "The total number of common stock shares repurchased by FedEx in 2023 was 9.2 million.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "In 2023, FedEx repurchased a total of 9.2 million shares of common stock under their stock repurchase program.",
+        "As of December 31, 2023, $424,107 was authorized for repurchasing shares of the company's common stock, including an additional $200,000 authorized by the Board of Directors on December 14, 2023.",
+        "In May 2023, the Company announced a new share repurchase program of up to $90 billion and raised its quarterly dividend from $0.23 to $0.24 per share beginning in May 2023. During 2023, the Company repurchased $76.6 billion of its common stock and paid dividends and dividend equivalents of $15.0 billion."
+      ],
+      "correct": true,
+      "seconds": 14.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "original",
+      "question": "What was SpaceX's total revenue last fiscal year?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "In the year ended December 31, 2022, the total revenues, less transaction-based expenses, amounted to $8,416 million.",
+        "Revenues derived in the United States were $22,007 million, $18,749 million and $17,363 million for the fiscal years ended May 31, 2023, 2022 and 2021, respectively.",
+        "Total revenues increased $35.3 billion, or 10.9%, in 2023 compared to 2022."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "original",
+      "question": "How many stores did IKEA open in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "As of January 28, 2023, we had a total of 4,413 stores across all of our segments.",
+        "As of December 31, 2023, the company owned, leased, or operated 898 theatres and 10,059 screens across 11 countries.",
+        "Mr. Herrington has served as CEO Worldwide Amazon Stores since July 2022, Senior Vice President, North America Consumer from January 2015 to July 2022."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "original",
+      "question": "What was Cargill's net income in fiscal 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "Other (income) expense, net for the fiscal year 2023 was unfavorable by $5.8 billion as compared to the prior year primarily due to significant increase in litigation related expenses and lower COVID-19 vaccine manufacturing exit costs, along with changes in the fair value of securities.",
+        "Net income was $307,568 in 2023, a significant increase from a loss of $694,288 in 2022.",
+        "Operating income was $11,311 million in 2023, compared to $10,909 million in 2022, an increase of $402 million, or 4%."
+      ],
+      "seconds": 0.1
+    },
+    {
+      "kind": "unanswerable",
+      "group": "original",
+      "question": "How many watches did Rolex sell in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "As of December 31, 2023, the company owned, leased, or operated 898 theatres and 10,059 screens across 11 countries.",
+        "As of January 28, 2023, we had a total of 4,413 stores across all of our segments.",
+        "In 2023, the Etsy marketplace contributed $11.6 billion, which is 88.0% of the total Gross Merchandise Sales."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "original",
+      "question": "What was the operating margin of Bloomberg L.P. in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "The accumulated deficit for Hilton Worldwide Holdings Inc. was $(6,040) million as of December 31, 2022, and $(8,393) million as of December 31, 2023.",
+        "For the year ending December 31, 2022, we expect EPS-diluted and EPS-diluted-adjusted of between $8.50 and $9.50, Net income attributable to stockholders of between $9.8 billion and $11.2 billion and EBIT-adjusted of between $12.0 billion and $14.0 billion.",
+        "This section of the report generally discusses fiscal 2023 compared to fiscal 2022. Discussions of fiscal 2022 compared to 2021 that are not included in this report can be found in \u201cManagement\u2019s Discussion and Analysis of Financial Condition and Results of Operations\u201d in Part II, Item 7 in our Annual Report on Form 10-K for the year ended September 30, 2022, filed with the United States Securities and Exchange Commission."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "original",
+      "question": "What were Aldi's capital expenditures in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "During fiscal 2023, 2022 and 2021 our capital expenditures increased by approximately 18%, 8% and 36%, respectively.",
+        "Capital expenditures reported amounted to $62.0 million for the fiscal year ended January 30, 2021, and $60.0 million for fiscal 2022.",
+        "Capital expenditures, which primarily reflected investments in technical infrastructure, were $32.3 billion for the year ended December 31, 2023."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "original",
+      "question": "How much did Huawei spend on research and development in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "For the fiscal year ending January 31, 2024 ('fiscal 2024'), we project capital expenditures will be approximately $17 billion to $18 billion.",
+        "In the fiscal year 2023, Electronic Arts Inc. incurred $207 million in capital expenditures, as part of their investing activities.",
+        "Capital expenditures, which primarily reflected investments in technical infrastructure, were $32.3 billion for the year ended December 31, 2023."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "original",
+      "question": "What was Bosch's free cash flow in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "We had net cash provided by operating activities of $28.841 billion and payments for property and equipment of $16.857 billion in fiscal 2023; this resulted in free cash flow of $11.984 billion.",
+        "Enterprise operating cash flow was $12.9 billion in 2023.",
+        "The net cash provided by operating activities in 2021 was $817.9 million, and in 2022 it was $372.9 million, marking a decrease of $445.0 million."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "original",
+      "question": "What dividend did Valve Corporation declare in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "In May 2023, the Company announced a new share repurchase program of up to $90 billion and raised its quarterly dividend from $0.23 to $0.24 per share beginning in May 2023. During 2023, the Company repurchased $76.6 billion of its common stock and paid dividends and dividend equivalents of $15.0 billion.",
+        "In 2023, AbbVie Inc. declared dividends amounting to $10,647 million.",
+        "We increased our common stock dividend by 22% during 2022."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "original",
+      "question": "What was Patagonia's gross margin in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "Net income was $307,568 in 2023, a significant increase from a loss of $694,288 in 2022.",
+        "Operating income was $11,311 million in 2023, compared to $10,909 million in 2022, an increase of $402 million, or 4%.",
+        "Total revenues increased $35.3 billion, or 10.9%, in 2023 compared to 2022."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "original",
+      "question": "What was OpenAI's long-term debt at the end of 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "The total long-term debt as reported at the end of the latest fiscal period amounts to $37,621 million.",
+        "During 2023, Bank of America issued $15.7 billion of structured notes, which are debt obligations that pay investors returns linked to other debt or equity securities, indices, currencies or commodities.",
+        "On May 1, 2023, the Company entered into a 364-day $5.0 billion term loan agreement."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "original",
+      "question": "How many employees did ByteDance report in its annual filing?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "For the year ended December 31, 2023, Alphabet Inc. reported a net cash provided by operating activities of $101,746 million.",
+        "We file electronically with the U.S. Securities and Exchange Commission (SEC), our Annual Reports on Form 10-K, Quarterly Reports on Form 10-Q, Current Reports on Form 8-K, and amendments to those reports filed pursuant to Section 13(a) or 15(d) of the Exchange Act.",
+        "Total Selling, general and administrative expenses amounted to $1,236,287,000 for the year ended December 31, 2023."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "original",
+      "question": "What were Lidl's lease liabilities in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "At the end of fiscal 2022, the gross carrying amount of leasehold rights was $70.3 million with accumulated amortization of $67.9 million, resulting in a net carrying amount of $2.4 million.",
+        "Other (income) expense, net for the fiscal year 2023 was unfavorable by $5.8 billion as compared to the prior year primarily due to significant increase in litigation related expenses and lower COVID-19 vaccine manufacturing exit costs, along with changes in the fair value of securities.",
+        "We increased estimated ultimate liabilities for prior years\u2019 retroactive reinsurance contracts by $1.1 billion in the fourth quarter of 2023, primarily for asbestos, environmental and other casualty exposures."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "original",
+      "question": "What was Deloitte's earnings per share in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "UnitedHealth Group reported net earnings of $23,144 million in 2023.",
+        "In May 2023, the Company announced a new share repurchase program of up to $90 billion and raised its quarterly dividend from $0.23 to $0.24 per share beginning in May 2023. During 2023, the Company repurchased $76.6 billion of its common stock and paid dividends and dividend equivalents of $15.0 billion.",
+        "The company's net income was $76,033 million in 2021 and decreased to $73,795 million in 2023."
+      ],
+      "seconds": 0.1
+    },
+    {
+      "kind": "unanswerable",
+      "group": "original",
+      "question": "What was Zomato's contribution margin in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "During fiscal 2023, the U.S. Dollar weakened by 12.3% against the Polish Zloty, resulting in a gain of $24.4 million.",
+        "Net income was $307,568 in 2023, a significant increase from a loss of $694,288 in 2022.",
+        "Total revenues increased $35.3 billion, or 10.9%, in 2023 compared to 2022."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "new_companies",
+      "question": "What was Flipkart's operating income in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "Operating income was $11,311 million in 2023, compared to $10,909 million in 2022, an increase of $402 million, or 4%.",
+        "The company's net income was $76,033 million in 2021 and decreased to $73,795 million in 2023.",
+        "The operating income for the semiconductor solutions segment increased by 9% from fiscal year 2022 to 2023."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "new_companies",
+      "question": "How much did Dyson invest in research in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "Reservable criticized utilized exposure increased by $3.5 billion, or 68%, during 2023, primarily driven by office loans.",
+        "The net cash provided by operating activities in 2021 was $817.9 million, and in 2022 it was $372.9 million, marking a decrease of $445.0 million.",
+        "Capital expenditures, which primarily reflected investments in technical infrastructure, were $32.3 billion for the year ended December 31, 2023."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "new_companies",
+      "question": "What was Vanguard's net revenue in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "In the year ended December 31, 2022, the total revenues, less transaction-based expenses, amounted to $8,416 million.",
+        "Net cash provided by (used in) investing activities increased $2,618 million from the year ended December 31, 2022 to $542 million for the year ended December 31, 2023.",
+        "Total revenues increased $35.3 billion, or 10.9%, in 2023 compared to 2022."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "new_companies",
+      "question": "What were Chanel's total assets in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "As of December 31, 2023, our assets classified as cash and cash equivalents, and short-term and long-term non-equity investments from continuing operations included assets held in certain of our foreign operations totaling approximately $1.9 billion.",
+        "In the year ended December 31, 2022, the total revenues, less transaction-based expenses, amounted to $8,416 million.",
+        "Capital expenditures, which primarily reflected investments in technical infrastructure, were $32.3 billion for the year ended December 31, 2023."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "new_companies",
+      "question": "How many employees did Infineon have in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "In 2023, over 7,800 hourly employees completed the 6-week course.",
+        "Operating income was $11,311 million in 2023, compared to $10,909 million in 2022, an increase of $402 million, or 4%.",
+        "In 2022, there was a net increase in cash and cash equivalents of $2,300 million."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "new_companies",
+      "question": "What was Mahindra's long-term debt in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "The total long-term debt as reported at the end of the latest fiscal period amounts to $37,621 million.",
+        "In 2022, there was a net increase in cash and cash equivalents of $2,300 million.",
+        "On May 1, 2023, the Company entered into a 364-day $5.0 billion term loan agreement."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "new_companies",
+      "question": "What dividend per share did Michelin declare in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "In 2023, AbbVie Inc. declared dividends amounting to $10,647 million.",
+        "We increased our common stock dividend by 22% during 2022.",
+        "In May 2023, the Company announced a new share repurchase program of up to $90 billion and raised its quarterly dividend from $0.23 to $0.24 per share beginning in May 2023. During 2023, the Company repurchased $76.6 billion of its common stock and paid dividends and dividend equivalents of $15.0 billion."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "new_companies",
+      "question": "What was Swiggy's cash balance at the end of 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "During 2023, cash used in investing activities totaled $19,660.",
+        "In 2022, there was a net increase in cash and cash equivalents of $2,300 million.",
+        "The net cash provided by operating activities in 2021 was $817.9 million, and in 2022 it was $372.9 million, marking a decrease of $445.0 million."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "new_companies",
+      "question": "How many devices did Lenovo ship in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "In the fiscal year ended December 30, 2023, Advanced Micro Devices, Inc. reported that net cash provided by operating activities amounted to $1,667 million.",
+        "As of January 28, 2023, we had a total of 4,413 stores across all of our segments.",
+        "The purchase of treasury shares, net of ESPP issuances, resulted in $(3,685) million in 2022 and $(1,992) million in 2023."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "new_companies",
+      "question": "What was Tencent's free cash flow in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "We had net cash provided by operating activities of $28.841 billion and payments for property and equipment of $16.857 billion in fiscal 2023; this resulted in free cash flow of $11.984 billion.",
+        "Enterprise operating cash flow was $12.9 billion in 2023.",
+        "The net cash provided by operating activities in 2021 was $817.9 million, and in 2022 it was $372.9 million, marking a decrease of $445.0 million."
+      ],
+      "seconds": 0.0
+    },
+    {
+      "kind": "unanswerable",
+      "group": "known_companies",
+      "question": "What was AbbVie's revenue from selling submarines in 2023?",
+      "answer": "AbbVie did not sell any submarines in 2023.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "In 2023, AbbVie Inc. declared dividends amounting to $10,647 million.",
+        "Total revenues increased $35.3 billion, or 10.9%, in 2023 compared to 2022.",
+        "2024 Strategic Objectives AbbVie's mission is to discover and develop innovative medicines and products that solve serious health issues today and address the medical challenges of tomorrow while achieving top-tier financial performance through outstanding execution. AbbVie intends to execute its strategy and advance its mission in a number of ways, including: (i) maximizing the benefits of a diversified revenue base with multiple long-term growth drivers; (ii) leveraging AbbVie's commercial"
+      ],
+      "seconds": 10.3
+    },
+    {
+      "kind": "unanswerable",
+      "group": "known_companies",
+      "question": "How many Mars missions did FedEx fly in 2023?",
+      "answer": "FedEx flew one Mars mission in 2023.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "As of January 28, 2023, we had a total of 4,413 stores across all of our segments.",
+        "Gross contract assets related to in-transit shipments totaled $686 million and $861 million at May 31, 2023 and May 31, 2022, respectively.",
+        "FedEx Ground continues to maximize utilization and deploy new technologies to enhance operational efficiency, including advanced automated unloading and sorting technologies, GPS-based yard management systems, and dynamic scheduling tools."
+      ],
+      "seconds": 8.7
+    },
+    {
+      "kind": "unanswerable",
+      "group": "known_companies",
+      "question": "What were The Hershey Company's coal mining profits in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "The company's net income was $76,033 million in 2021 and decreased to $73,795 million in 2023.",
+        "Total revenues increased $35.3 billion, or 10.9%, in 2023 compared to 2022.",
+        "As of October 2023, green power comprised 94% of Iron Mountain's company-wide U.S. electricity use."
+      ],
+      "seconds": 7.2
+    },
+    {
+      "kind": "unanswerable",
+      "group": "known_companies",
+      "question": "How many cruise ships did Enphase operate in 2023?",
+      "answer": "Enphase Energy did not operate any cruise ships in 2023.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "We have audited the internal control over financial reporting of Enphase Energy, Inc. and subsidiaries as of December 31, 2023, and in our opinion, the Company maintained, in all material respects, effective internal control over financial reporting as of that date.",
+        "As a global company, Enphase Energy faced risks from evolving macroeconomic conditions, including inflation, interest rates changes, fluctuations in foreign currency exchange rates, potential slowdowns or recessions, and geopolitical pressures including trade regulations and armed conflicts in Ukraine, the Gaza Strip, and nearby areas during 2023.",
+        "As of December 31, 2023, the company owned, leased, or operated 898 theatres and 10,059 screens across 11 countries."
+      ],
+      "seconds": 10.8
+    },
+    {
+      "kind": "unanswerable",
+      "group": "known_companies",
+      "question": "What was AT&T's income from vineyard sales in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [
+        "cross_check"
+      ],
+      "retrieved": [
+        "The company's net income was $76,033 million in 2021 and decreased to $73,795 million in 2023.",
+        "Operating income was $11,311 million in 2023, compared to $10,909 million in 2022, an increase of $402 million, or 4%.",
+        "Net income was $307,568 in 2023, a significant increase from a loss of $694,288 in 2022."
+      ],
+      "seconds": 23.3
+    },
+    {
+      "kind": "unanswerable",
+      "group": "known_companies",
+      "question": "What was GM's revenue from pharmaceutical patents in 2023?",
+      "answer": "The revenue from pharmaceutical patents for GM Financial in 2023 was $29.9 billion.",
+      "abstained": false,
+      "retries": 0,
+      "tools": [],
+      "retrieved": [
+        "At December 31, 2023, the total GM Financial available liquidity was $29.9 billion.",
+        "Total revenues increased $35.3 billion, or 10.9%, in 2023 compared to 2022.",
+        "2024 Strategic Objectives AbbVie's mission is to discover and develop innovative medicines and products that solve serious health issues today and address the medical challenges of tomorrow while achieving top-tier financial performance through outstanding execution. AbbVie intends to execute its strategy and advance its mission in a number of ways, including: (i) maximizing the benefits of a diversified revenue base with multiple long-term growth drivers; (ii) leveraging AbbVie's commercial"
+      ],
+      "seconds": 12.8
+    },
+    {
+      "kind": "unanswerable",
+      "group": "known_companies",
+      "question": "How many oil wells did Nuance drill in 2023?",
+      "answer": "I cannot find this in the provided context.",
+      "abstained": true,
+      "retries": 2,
+      "tools": [
+        "cross_check"
+      ],
+      "retrieved": [
+        "Enterprise operating cash flow was $12.9 billion in 2023.",
+        "The company believes it can satisfy these contracts from quantities available from production of the company\u2019s proved developed reserves in these countries.",
+        "A number of headwinds including high inflation and interest rates affected the economic environment and consumer behaviors during 2023. Additionally, while our global supply chain is routinely subject to component shortages, increased lead times, cost fluctuations, and logistics constraints."
+      ],
+      "seconds": 20.9
+    }
+  ]
+}
