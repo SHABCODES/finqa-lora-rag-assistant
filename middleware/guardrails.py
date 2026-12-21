@@ -30,7 +30,7 @@ def load_roles_config(path: Path | None = None) -> dict[str, Any]:
     config_path = path or _CONFIG_PATH
     if not _roles_config:
         if config_path.exists():
-            with open(config_path, "r", encoding="utf-8") as f:
+            with open(config_path, encoding="utf-8") as f:
                 _roles_config = yaml.safe_load(f).get("roles", {})
             logger.info("Loaded %d role definitions from %s", len(_roles_config), config_path)
         else:

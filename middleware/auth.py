@@ -36,12 +36,15 @@ def load_auth_config(path: Path | None = None) -> dict[str, Any]:
     config_path = path or _CONFIG_PATH
     if not _auth_config:
         if config_path.exists():
-            with open(config_path, "r", encoding="utf-8") as f:
+            with open(config_path, encoding="utf-8") as f:
                 _auth_config = yaml.safe_load(f) or {}
             logger.info("Loaded auth config from %s", config_path)
         else:
             logger.warning("Auth config not found at %s", config_path)
-            _auth_config = {"allow_unauthenticated": True, "default_role_when_unauthenticated": "analyst"}
+            _auth_config = {
+                "allow_unauthenticated": True,
+                "default_role_when_unauthenticated": "analyst",
+            }
     return _auth_config
 
 

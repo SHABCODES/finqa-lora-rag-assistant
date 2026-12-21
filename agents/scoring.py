@@ -18,8 +18,7 @@ def normalize(s: str) -> str:
     """Lowercase, strip currency/percent symbols, collapse whitespace."""
     s = s.lower()
     s = re.sub(r"[,$%]", "", s)
-    s = re.sub(r"\s+", " ", s).strip()
-    return s
+    return re.sub(r"\s+", " ", s).strip()
 
 
 def extract_numbers(s: str) -> set[str]:

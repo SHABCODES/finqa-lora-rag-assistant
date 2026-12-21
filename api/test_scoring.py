@@ -26,8 +26,7 @@ def _load_pure_functions():
     def normalize(s: str) -> str:
         s = s.lower()
         s = re.sub(r"[,$%]", "", s)
-        s = re.sub(r"\s+", " ", s).strip()
-        return s
+        return re.sub(r"\s+", " ", s).strip()
 
     def extract_numbers(s: str) -> set:
         return set(re.findall(r"-?\d+\.?\d*", normalize(s)))
@@ -87,7 +86,10 @@ class TestGroundednessScore:
 
     def test_grounded_prose_answer_with_sufficient_overlap(self):
         answer = "Revenue increased due to higher subscription volumes."
-        context = "Revenue increased primarily due to higher subscription volumes across all segments."
+        context = (
+            "Revenue increased primarily due to higher subscription volumes "
+            "across all segments."
+        )
         assert groundedness_score(answer, context) is True
 
     def test_not_grounded_prose_answer_unrelated_to_context(self):

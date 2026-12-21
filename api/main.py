@@ -239,7 +239,7 @@ def get_templates():
 def get_agent_spec():
     """Serve the portable agent specification."""
     if AGENT_SPEC_PATH.exists():
-        with open(AGENT_SPEC_PATH, "r", encoding="utf-8") as f:
+        with open(AGENT_SPEC_PATH, encoding="utf-8") as f:
             return json.load(f)
     raise HTTPException(status_code=404, detail="Agent spec not found.")
 
@@ -273,7 +273,7 @@ def answer_question(
         raise HTTPException(
             status_code=500,
             detail=f"Agent graph execution failed: {exc}",
-        )
+        ) from exc
 
     return AnswerResponse(
         question=req.question,

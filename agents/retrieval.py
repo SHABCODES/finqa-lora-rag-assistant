@@ -26,10 +26,25 @@ _TOKEN_RE = re.compile(r"[a-z0-9]+(?:[.'&-][a-z0-9]+)*")
 _YEAR_RE = re.compile(r"\b(20[0-3]\d)\b")
 
 _SECTION_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("income_statement", re.compile(r"\b(revenue|net income|operating income|gross margin|eps)\b", re.I)),
-    ("balance_sheet", re.compile(r"\b(total assets|liabilities|equity|goodwill|cash and cash equivalents)\b", re.I)),
-    ("cash_flows", re.compile(r"\b(cash flow|operating activities|capital expenditure|dividend)\b", re.I)),
-    ("debt_leases", re.compile(r"\b(long-term debt|credit facility|lease liabilit|maturity)\b", re.I)),
+    (
+        "income_statement",
+        re.compile(r"\b(revenue|net income|operating income|gross margin|eps)\b", re.I),
+    ),
+    (
+        "balance_sheet",
+        re.compile(
+            r"\b(total assets|liabilities|equity|goodwill|cash and cash equivalents)\b",
+            re.I,
+        ),
+    ),
+    (
+        "cash_flows",
+        re.compile(r"\b(cash flow|operating activities|capital expenditure|dividend)\b", re.I),
+    ),
+    (
+        "debt_leases",
+        re.compile(r"\b(long-term debt|credit facility|lease liabilit|maturity)\b", re.I),
+    ),
     ("risk_factors", re.compile(r"\b(risk factor|litigation|regulatory|uncertaint)\b", re.I)),
     ("segment_info", re.compile(r"\b(segment|geographic|division|business unit)\b", re.I)),
 )
@@ -43,7 +58,7 @@ def tokenize(text: str) -> list[str]:
 def stable_chunk_id(text: str, source_question: str | None = None, index: int = 0) -> str:
     """Deterministic short identifier for a filing chunk."""
     digest = hashlib.sha256(
-        f"{index}|{source_question or ''}|{text}".encode("utf-8"),
+        f"{index}|{source_question or ''}|{text}".encode(),
     ).hexdigest()[:10]
     return f"chk_{digest}"
 
@@ -58,7 +73,7 @@ def extract_company(text: str, fallback_text: str = "") -> str | None:
 
 
 def extract_fiscal_year(text: str) -> int | None:
-    """Extract the most prominent fiscal year (2000–2039) if present."""
+    """Extract the most prominent fiscal year (2000-2039) if present."""
     match = _YEAR_RE.search(text)
     return int(match.group(1)) if match else None
 
@@ -208,7 +223,11 @@ class BM25Index:
                     continue
                 row = json.loads(line)
                 meta = row.get("metadata") or {}
-                cid = str(meta.get("chunk_id") or row.get("chunk_id") or stable_chunk_id(row["content"]))
+                cid = str(
+                    meta.get("chunk_id")
+                    or row.get("chunk_id")
+                    or stable_chunk_id(row["content"]),
+                )
                 meta.setdefault("chunk_id", cid)
                 chunks.append(IndexedChunk(chunk_id=cid, content=row["content"], metadata=meta))
         return cls(chunks)
@@ -370,7 +389,11 @@ class HybridRetriever:
         auto_filter: bool = False,
     ) -> list[RankedChunk]:
         """Retrieve top-*k* chunks using hybrid BM25+dense RRF when available."""
-        active_filters = dict(filters) if filters else (extract_query_filters(query) if auto_filter else {})
+        active_filters = (
+            dict(filters)
+            if filters
+            else (extract_query_filters(query) if auto_filter else {})
+        )
         fetch_k = max(k * self.candidate_multiplier, k)
 
         dense_results: list[IndexedChunk] = []

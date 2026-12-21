@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from typing import Any, ClassVar
 from unittest.mock import MagicMock
 
 import pytest
@@ -140,7 +141,11 @@ class TestHybridRetrieval:
 
     def test_hybrid_retriever_uses_both_sources(self):
         c1 = IndexedChunk("chk_dense", "Total revenue was $10 billion.", {"chunk_id": "chk_dense"})
-        c2 = IndexedChunk("chk_lex", "Ticker ABBV reported $10 billion revenue.", {"chunk_id": "chk_lex"})
+        c2 = IndexedChunk(
+            "chk_lex",
+            "Ticker ABBV reported $10 billion revenue.",
+            {"chunk_id": "chk_lex"},
+        )
         doc = MagicMock()
         doc.page_content = c1.content
         doc.metadata = {"chunk_id": "chk_dense"}
@@ -157,7 +162,7 @@ class TestHybridRetrieval:
 
 
 class TestCitations:
-    CHUNK = {
+    CHUNK: ClassVar[dict[str, Any]] = {
         "chunk_id": "chk_abbv23",
         "content": "AbbVie declared dividends of $10,647 million in fiscal 2023.",
         "company": "AbbVie",

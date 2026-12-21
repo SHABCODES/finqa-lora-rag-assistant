@@ -89,7 +89,11 @@ def critic_node(state: AgentState) -> dict:
         else:
             # Evidence = raw chunk text (excluding chunk_id headers), cross-check
             # excerpts, and the calculator result so hex IDs never leak digits.
-            raw_chunk_text = "\n\n---\n\n".join(str(c.get("content", "")) for c in chunks) if chunks else context_text
+            raw_chunk_text = (
+                "\n\n---\n\n".join(str(c.get("content", "")) for c in chunks)
+                if chunks
+                else context_text
+            )
             calculated = calculation.rpartition("=")[2].strip().lstrip("-")
             signed = calculation.rpartition("=")[2].strip()
             evidence = " ".join(

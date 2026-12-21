@@ -182,7 +182,11 @@ def evaluate(cases: list[dict], ask: Callable[[str], dict], output: Path) -> dic
         record["seconds"] = round(time.perf_counter() - start, 1)
         records.append(record)
 
-        status = "ERROR" if "error" in record else ("abstained" if record["abstained"] else "answered")
+        status = (
+            "ERROR"
+            if "error" in record
+            else ("abstained" if record["abstained"] else "answered")
+        )
         print(f"[{i}/{len(cases)}] {case['kind']}: {status} ({record['seconds']}s)", flush=True)
         # Saved after every question so a stopped run still leaves results.
         output.write_text(
@@ -244,7 +248,11 @@ def main() -> None:
         raise SystemExit(f"The app has no model or index loaded: {health}")
 
     n_yes, n_no = (args.limit, args.limit) if args.limit else (30, 15)
-    summary = evaluate(load_cases(n_yes, n_no, args.question_set), ask_api(args.url, args.key), args.output)
+    summary = evaluate(
+        load_cases(n_yes, n_no, args.question_set),
+        ask_api(args.url, args.key),
+        args.output,
+    )
     print(json.dumps(summary, indent=2))
     print(f"Saved to {args.output}")
 
