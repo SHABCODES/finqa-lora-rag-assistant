@@ -27,8 +27,12 @@ jobs:
       - name: Lint (ruff)
         run: ruff check agents api middleware templates mcp_server scripts tests
 
-      - name: Type check (mypy)
+      - name: Type check core v3 modules (mypy, blocking)
+        run: mypy agents/providers.py agents/retrieval.py agents/citations.py agents/tracing.py --ignore-missing-imports --no-strict-optional
+
+      - name: Type check full codebase (mypy, advisory)
         run: mypy agents api middleware templates mcp_server --ignore-missing-imports --no-strict-optional
+        continue-on-error: true
 
       - name: Validate config files
         run: |

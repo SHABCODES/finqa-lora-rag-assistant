@@ -49,7 +49,7 @@ AGENT_SPEC_PATH = Path(__file__).resolve().parent.parent / "agent_spec.json"
 UI_HTML_PATH = Path(__file__).resolve().parent.parent / "static" / "index.html"
 
 # Compiled graph — built once at startup
-_compiled_graph = None
+_compiled_graph: Any = None
 
 
 # ── Startup / Shutdown ───────────────────────────────────────────────────────

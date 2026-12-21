@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import logging
 import time
-from collections.abc import Generator
+from collections.abc import Generator, MutableMapping
 from contextlib import contextmanager
 from typing import Any
 
@@ -26,7 +26,7 @@ logger = logging.getLogger("finqa.tracing")
 @contextmanager
 def traced(
     node_name: str,
-    state: dict[str, Any],
+    state: MutableMapping[str, Any],
 ) -> Generator[dict[str, Any], None, None]:
     """Context manager that records a NodeTrace entry for a graph node.
 
