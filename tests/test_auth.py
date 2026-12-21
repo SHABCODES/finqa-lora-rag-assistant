@@ -28,10 +28,11 @@ from middleware.auth import (
 
 @pytest.fixture(autouse=True)
 def reset_auth_config():
-    """Reload auth config before each test."""
+    """Reload auth config before and after each test to prevent state bleed."""
     config_path = Path(__file__).resolve().parent.parent / "config" / "api_keys.yaml"
     reload_auth_config(config_path)
     yield
+    reload_auth_config(config_path)
 
 
 @pytest.fixture

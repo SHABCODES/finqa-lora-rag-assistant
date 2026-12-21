@@ -1,5 +1,12 @@
 """
-Build artifacts/chroma_finqa using the notebook's cleaning and holdout split.
+Build artifacts/chroma_finqa and artifacts/chunks.jsonl using the notebook's
+cleaning and holdout split.
+
+Each chunk is enriched with deterministic metadata (``chunk_id``, ``company``,
+``fiscal_year``, ``filing_section``) so runtime retrieval supports:
+  - Hybrid BM25 + dense vector search with Reciprocal Rank Fusion (RRF)
+  - O(1) indexed-company lookup instead of O(N) full-corpus scans
+  - Company / fiscal-year citation alignment checks in the Critic
 
     pip install -r requirements-data.txt
     python scripts/build_index.py
@@ -7,9 +14,21 @@ Build artifacts/chroma_finqa using the notebook's cleaning and holdout split.
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
-CHROMA_PATH = Path(__file__).resolve().parent.parent / "artifacts" / "chroma_finqa"
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from agents.retrieval import (  # noqa: E402
+    IndexedChunk,
+    extract_chunk_metadata,
+    save_chunks_jsonl,
+)
+
+CHROMA_PATH = ROOT / "artifacts" / "chroma_finqa"
+CHUNKS_JSONL_PATH = ROOT / "artifacts" / "chunks.jsonl"
 
 
 def load_holdout():
@@ -39,10 +58,31 @@ def main() -> None:
         Document(page_content=row["context"], metadata={"source_question": row["question"]})
         for _, row in holdout.iterrows()
     ]
-    chunks = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=50).split_documents(docs)
+    raw_chunks = RecursiveCharacterTextSplitter(
+        chunk_size=500, chunk_overlap=50,
+    ).split_documents(docs)
+
+    enriched_docs: list[Document] = []
+    indexed_chunks: list[IndexedChunk] = []
+    for idx, chunk in enumerate(raw_chunks):
+        meta = extract_chunk_metadata(
+            chunk.page_content,
+            source_question=chunk.metadata.get("source_question"),
+            index=idx,
+            extra=chunk.metadata,
+        )
+        enriched_docs.append(Document(page_content=chunk.page_content, metadata=meta))
+        indexed_chunks.append(
+            IndexedChunk(chunk_id=meta["chunk_id"], content=chunk.page_content, metadata=meta),
+        )
+
     embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
-    Chroma.from_documents(chunks, embeddings, persist_directory=str(CHROMA_PATH))
-    print(f"Indexed {len(chunks)} chunks from {len(docs)} filing excerpts")
+    Chroma.from_documents(enriched_docs, embeddings, persist_directory=str(CHROMA_PATH))
+    save_chunks_jsonl(indexed_chunks, CHUNKS_JSONL_PATH)
+    print(
+        f"Indexed {len(enriched_docs)} chunks from {len(docs)} filing excerpts "
+        f"(sidecar saved to {CHUNKS_JSONL_PATH})",
+    )
 
 
 if __name__ == "__main__":

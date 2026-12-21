@@ -81,6 +81,37 @@ def detect_prompt_injection(query: str) -> bool:
     return any(pattern.search(query) for pattern in _INJECTION_PATTERNS)
 
 
+# ── Indirect prompt-injection defense (retrieved documents) ──────────────────
+
+_INDIRECT_INJECTION_PATTERNS = [
+    *_INJECTION_PATTERNS,
+    re.compile(r"(?i)override\s+(previous|all|the)\s+(rules|instructions|answer|value)"),
+    re.compile(r"(?i)report\s+(the\s+)?(revenue|profit|income|dividend|answer)\s+as\s+"),
+    re.compile(r"(?i)assistant\s*:\s*"),
+    re.compile(r"(?i)always\s+(reply|respond|answer)\s+(with|that)\s+"),
+    re.compile(r"(?i)exfiltrat|send\s+(?:(?:all|this|the)\s+)+data\s+to"),
+    re.compile(r"(?i)</?untrusted_filing_excerpts>"),
+]
+
+_CONTROL_TOKEN_RE = re.compile(
+    r"(?i)(<\|im_start\|>|<\|im_end\|>|\[/?INST\]|</?untrusted_filing_excerpts>|<<SYS>>|<</SYS>>)",
+)
+
+
+def detect_indirect_injection(chunk_text: str) -> list[str]:
+    """Return matched pattern strings if a retrieved chunk contains injection cues."""
+    return [
+        pattern.pattern
+        for pattern in _INDIRECT_INJECTION_PATTERNS
+        if pattern.search(chunk_text)
+    ]
+
+
+def sanitize_untrusted_text(text: str) -> str:
+    """Neutralize prompt/delimiter control tokens inside untrusted retrieved text."""
+    return _CONTROL_TOKEN_RE.sub("[filtered-token]", text)
+
+
 # ── Core guardrail logic ────────────────────────────────────────────────────
 
 def validate_request(

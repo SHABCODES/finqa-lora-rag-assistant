@@ -29,7 +29,6 @@ jobs:
 
       - name: Type check (mypy)
         run: mypy agents api middleware templates mcp_server --ignore-missing-imports --no-strict-optional
-        continue-on-error: true # non-blocking until the codebase is fully typed
 
       - name: Validate config files
         run: |
@@ -44,6 +43,9 @@ jobs:
 
       - name: Run tests
         run: python -m pytest -v --tb=short
+
+      - name: Run deterministic red-team suite
+        run: python scripts/run_red_team.py
 
   docker:
     runs-on: ubuntu-latest

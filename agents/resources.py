@@ -40,8 +40,10 @@ def require(key: str) -> Any:
 
 
 def is_loaded() -> bool:
-    """True when the core ML stack (model + vectordb) is available."""
-    return "model" in _resources and "vectordb" in _resources
+    """True when an LLM backend and a retrieval store are both available."""
+    has_llm = "model" in _resources or "llm_provider" in _resources
+    has_store = "vectordb" in _resources or "bm25_index" in _resources
+    return has_llm and has_store
 
 
 def clear() -> None:

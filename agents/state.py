@@ -44,11 +44,15 @@ class AgentState(TypedDict, total=False):
     top_k: int
 
     # ── Retrieval (written by Retriever node) ────────────────────────────
-    context_chunks: list[dict]   # [{content: str, source_question: str|None}]
+    context_chunks: list[dict]   # [{chunk_id, content, company, fiscal_year, ...}]
     context_text: str            # chunks joined for prompt construction
+    retrieval_mode: str          # "hybrid_rrf" | "dense_only" | "bm25_only" | "none"
+    flagged_chunks: list[dict]   # chunks quarantined for indirect prompt injection
 
     # ── Generation (written by Analyst node) ─────────────────────────────
     answer: str
+    citations: list[dict]        # [{chunk_id, quote, company, fiscal_year}]
+    structured_output: bool      # True when Analyst returned JSON citation format
     tool_calls_made: list[str]   # names of tools the Analyst invoked
     tool_results: list[str]      # readable record of what each tool returned
     calculation: str             # "expression = result" from the calculator
@@ -56,6 +60,7 @@ class AgentState(TypedDict, total=False):
 
     # ── Evaluation (written by Critic node) ──────────────────────────────
     grounded: bool
+    citation_verification: dict | None  # deterministic citation check result
     rejected_answers: list[str]  # answers the Critic turned down
     abstained: bool
     retries: int

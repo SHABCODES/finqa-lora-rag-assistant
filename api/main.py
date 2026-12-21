@@ -1,19 +1,18 @@
 """
-Financial Q&A Assistant — Multi-Agent API Service
+Financial Q&A Assistant — Multi-Agent API Service.
 
-Serves a LoRA-fine-tuned Qwen2.5-1.5B-Instruct model behind a multi-agent
-LangGraph pipeline (Retriever → Analyst → Critic) with:
-  - Tool calls (calculator, cross-check retrieval)
-  - Retry loops for ungrounded answers
-  - Role-based access control & prompt guardrails
-  - Prompt injection defense
-  - Streaming SSE endpoint for real-time node-by-node progress
-  - Structured per-node tracing for observability
-  - Graceful degradation when artifacts are unavailable
+Serves a pluggable LLM backend (local Qwen2.5-1.5B LoRA, any OpenAI-compatible
+endpoint, or deterministic mock) behind a multi-agent LangGraph pipeline
+(Retriever → Analyst → Critic) with:
+  - Hybrid BM25 + dense vector retrieval with RRF fusion
+  - Indirect prompt-injection screening & sandwich prompt isolation
+  - Structured claim-level citations verified deterministically by the Critic
+  - Tool calls (calculator, cross-check retrieval) & retry loops
+  - Role-based access control, SSE streaming, and per-node tracing
 
-Expects artifacts produced by notebooks/finqa_lora_finetuning.ipynb:
-  - ./artifacts/finqa-lora-adapter-v2/   (LoRA weights + tokenizer)
-  - ./artifacts/chroma_finqa/            (persisted Chroma vector store)
+Heavy ML libraries (``torch``, ``transformers``, ``peft``, ``langchain_community``)
+are imported lazily inside ``lifespan()`` so the API starts quickly in API-only,
+CI, or mock mode without requiring a GPU environment.
 
 Run:
     uvicorn api.main:app --reload --port 8000
@@ -25,18 +24,16 @@ import json
 import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Any
 
-import torch
 from fastapi import Depends, FastAPI, HTTPException
-from fastapi.responses import StreamingResponse
-from langchain_community.embeddings import HuggingFaceEmbeddings
-from langchain_community.vectorstores import Chroma
-from peft import PeftModel
+from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
-from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 from agents import resources
 from agents.graph import compile_graph, make_initial_state
+from agents.providers import LocalLoRAProvider, create_provider_from_env
+from agents.retrieval import BM25Index
 from middleware.auth import authenticate
 from middleware.guardrails import validate_request
 from templates import list_templates
@@ -47,7 +44,9 @@ logger = logging.getLogger("finqa-api")
 BASE_MODEL_ID = "Qwen/Qwen2.5-1.5B-Instruct"
 ADAPTER_PATH = Path("./artifacts/finqa-lora-adapter-v2")
 CHROMA_PATH = Path("./artifacts/chroma_finqa")
+CHUNKS_JSONL_PATH = Path("./artifacts/chunks.jsonl")
 AGENT_SPEC_PATH = Path(__file__).resolve().parent.parent / "agent_spec.json"
+UI_HTML_PATH = Path(__file__).resolve().parent.parent / "static" / "index.html"
 
 # Compiled graph — built once at startup
 _compiled_graph = None
@@ -57,53 +56,76 @@ _compiled_graph = None
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Load model, adapter, vector store, and compile the agent graph."""
+    """Load retrieval indexes, configured LLM provider, and compile the graph."""
     global _compiled_graph
 
-    # ── Load vector store (required) ─────────────────────────────────────
+    # ── Load BM25 lexical + metadata sidecar (zero ML deps) ──────────────
+    if CHUNKS_JSONL_PATH.exists():
+        logger.info("Loading BM25 index from %s...", CHUNKS_JSONL_PATH)
+        resources.register("bm25_index", BM25Index.from_jsonl(CHUNKS_JSONL_PATH))
+    else:
+        logger.info("BM25 sidecar not found at %s — dense-only fallback", CHUNKS_JSONL_PATH)
+
+    # ── Load Chroma vector store (optional if BM25 sidecar present) ──────
     if CHROMA_PATH.exists():
-        logger.info("Loading Chroma vector store...")
-        embeddings = HuggingFaceEmbeddings(
-            model_name="sentence-transformers/all-MiniLM-L6-v2",
-        )
-        vectordb = Chroma(
-            persist_directory=str(CHROMA_PATH),
-            embedding_function=embeddings,
-        )
-        resources.register("vectordb", vectordb)
+        try:
+            from langchain_community.embeddings import HuggingFaceEmbeddings
+            from langchain_community.vectorstores import Chroma
+
+            logger.info("Loading Chroma vector store...")
+            embeddings = HuggingFaceEmbeddings(
+                model_name="sentence-transformers/all-MiniLM-L6-v2",
+            )
+            vectordb = Chroma(
+                persist_directory=str(CHROMA_PATH),
+                embedding_function=embeddings,
+            )
+            resources.register("vectordb", vectordb)
+        except Exception as exc:
+            logger.warning("Failed to load Chroma store: %s", exc)
     else:
         logger.warning(
-            "Chroma store not found at %s — running in degraded mode",
+            "Chroma store not found at %s — running without dense vector store",
             CHROMA_PATH,
         )
 
-    # ── Load model + adapter (graceful degradation if missing) ───────────
-    if ADAPTER_PATH.exists():
-        logger.info("Loading base model in 4-bit...")
-        bnb_config = BitsAndBytesConfig(
-            load_in_4bit=True,
-            bnb_4bit_quant_type="nf4",
-            bnb_4bit_compute_dtype=torch.bfloat16,
-        ) if torch.cuda.is_available() else None
+    # ── Configure LLM provider (local LoRA, OpenAI-compatible, or mock) ──
+    provider = create_provider_from_env()
+    if isinstance(provider, LocalLoRAProvider):
+        if ADAPTER_PATH.exists():
+            import torch
+            from peft import PeftModel
+            from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
-        tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL_ID)
-        base_model = AutoModelForCausalLM.from_pretrained(
-            BASE_MODEL_ID,
-            quantization_config=bnb_config,
-            device_map="auto" if torch.cuda.is_available() else None,
-        )
+            logger.info("Loading base model in 4-bit...")
+            bnb_config = BitsAndBytesConfig(
+                load_in_4bit=True,
+                bnb_4bit_quant_type="nf4",
+                bnb_4bit_compute_dtype=torch.bfloat16,
+            ) if torch.cuda.is_available() else None
 
-        logger.info("Attaching LoRA adapter...")
-        model = PeftModel.from_pretrained(base_model, str(ADAPTER_PATH))
-        model.eval()
+            tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL_ID)
+            base_model = AutoModelForCausalLM.from_pretrained(
+                BASE_MODEL_ID,
+                quantization_config=bnb_config,
+                device_map="auto" if torch.cuda.is_available() else None,
+            )
 
-        resources.register("model", model)
-        resources.register("tokenizer", tokenizer)
+            logger.info("Attaching LoRA adapter...")
+            model = PeftModel.from_pretrained(base_model, str(ADAPTER_PATH))
+            model.eval()
+
+            resources.register("model", model)
+            resources.register("tokenizer", tokenizer)
+            resources.register("llm_provider", provider)
+        else:
+            logger.warning(
+                "LoRA adapter not found at %s — model unavailable (degraded mode)",
+                ADAPTER_PATH,
+            )
     else:
-        logger.warning(
-            "LoRA adapter not found at %s — model unavailable (degraded mode)",
-            ADAPTER_PATH,
-        )
+        logger.info("Using pluggable LLM provider: %s", provider.name)
+        resources.register("llm_provider", provider)
 
     # ── Compile the orchestration graph ──────────────────────────────────
     _compiled_graph = compile_graph()
@@ -120,10 +142,11 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Financial Q&A Assistant — Multi-Agent",
     description=(
-        "Multi-agent LangGraph pipeline: Retriever → Analyst → Critic "
-        "with tool-calling, retry loops, role-based access, and streaming."
+        "Multi-agent LangGraph pipeline: Hybrid Retriever → Analyst → "
+        "Citation-Verifying Critic with pluggable LLM providers, "
+        "indirect prompt-injection defense, RBAC, and SSE streaming."
     ),
-    version="2.0.0",
+    version="3.0.0",
     lifespan=lifespan,
 )
 
@@ -137,8 +160,16 @@ class QuestionRequest(BaseModel):
 
 
 class RetrievedChunk(BaseModel):
+    chunk_id: str | None = None
     content: str
     source_question: str | None = None
+    company: str | None = None
+    fiscal_year: int | None = None
+    filing_section: str | None = None
+    rrf_score: float | None = None
+    dense_rank: int | None = None
+    bm25_rank: int | None = None
+    retrieval_method: str | None = None
 
 
 class NodeTraceResponse(BaseModel):
@@ -152,7 +183,11 @@ class NodeTraceResponse(BaseModel):
 class AnswerResponse(BaseModel):
     question: str
     answer: str
+    citations: list[dict[str, Any]] = []
+    citation_verification: dict[str, Any] | None = None
     retrieved_chunks: list[RetrievedChunk]
+    retrieval_mode: str = "none"
+    flagged_chunks: list[dict[str, Any]] = []
     grounded: bool
     abstained: bool
     role: str
@@ -167,13 +202,28 @@ class AnswerResponse(BaseModel):
 
 # ── Endpoints ────────────────────────────────────────────────────────────────
 
+@app.get("/ui", include_in_schema=False)
+def trace_ui():
+    """Serve the zero-build single-page SSE live trace viewer."""
+    if UI_HTML_PATH.exists():
+        return FileResponse(UI_HTML_PATH, media_type="text/html")
+    raise HTTPException(status_code=404, detail="Trace UI not found.")
+
+
 @app.get("/health")
 def health():
-    """Health check with dependency status."""
+    """Health check with dependency and provider status."""
+    provider = resources.get("llm_provider")
     return {
         "status": "ok",
         "model_loaded": resources.get("model") is not None,
+        "llm_provider": provider.name if provider is not None else None,
+        "llm_ready": provider is not None or resources.get("model") is not None,
         "vectordb_loaded": resources.get("vectordb") is not None,
+        "bm25_loaded": resources.get("bm25_index") is not None,
+        "hybrid_retrieval": (
+            resources.get("vectordb") is not None and resources.get("bm25_index") is not None
+        ),
         "graph_compiled": _compiled_graph is not None,
         "degraded": not resources.is_loaded(),
     }
@@ -199,19 +249,12 @@ def answer_question(
     req: QuestionRequest,
     role: str = Depends(authenticate),
 ):
-    """Run the multi-agent graph and return the final answer.
-
-    Authentication is handled by the ``authenticate`` dependency which
-    extracts the role from the API key.  Guardrails validate the query
-    against role-specific rules before the graph runs.
-    """
+    """Run the multi-agent graph and return the final answer with provenance."""
     if _compiled_graph is None:
         raise HTTPException(status_code=503, detail="Agent graph not ready.")
 
-    # ── Apply guardrails ─────────────────────────────────────────────────
     role_config = validate_request(req.question, role)
 
-    # ── Build initial state with role-specific config ────────────────────
     initial_state = make_initial_state(
         question=req.question,
         role=role,
@@ -223,7 +266,6 @@ def answer_question(
         ),
     )
 
-    # ── Run the graph ────────────────────────────────────────────────────
     try:
         final_state = _compiled_graph.invoke(initial_state)
     except Exception as exc:
@@ -233,14 +275,17 @@ def answer_question(
             detail=f"Agent graph execution failed: {exc}",
         )
 
-    # ── Build response ───────────────────────────────────────────────────
     return AnswerResponse(
         question=req.question,
         answer=final_state.get("answer", ""),
+        citations=final_state.get("citations", []),
+        citation_verification=final_state.get("citation_verification"),
         retrieved_chunks=[
             RetrievedChunk(**chunk)
             for chunk in final_state.get("context_chunks", [])
         ],
+        retrieval_mode=final_state.get("retrieval_mode", "none"),
+        flagged_chunks=final_state.get("flagged_chunks", []),
         grounded=final_state.get("grounded", False),
         abstained=final_state.get("abstained", False),
         role=role,
@@ -262,11 +307,7 @@ async def answer_question_stream(
     req: QuestionRequest,
     role: str = Depends(authenticate),
 ):
-    """Stream node-by-node progress as Server-Sent Events (SSE).
-
-    Each event is a JSON object with the node name, status, and any
-    intermediate results.  The final event contains the complete answer.
-    """
+    """Stream node-by-node progress as Server-Sent Events (SSE)."""
     if _compiled_graph is None:
         raise HTTPException(status_code=503, detail="Agent graph not ready.")
 
@@ -286,8 +327,6 @@ async def answer_question_stream(
     async def event_generator():
         """Yield SSE events as the graph executes node by node."""
         try:
-            # "updates" yields {node_name: state_update}; "values" yields the
-            # full state, so the graph only has to run once.
             final_state = initial_state
             for mode, step in _compiled_graph.stream(
                 initial_state, stream_mode=["updates", "values"],
@@ -296,33 +335,41 @@ async def answer_question_stream(
                     final_state = step
                     continue
                 for node_name, node_output in step.items():
-                    # Extract the latest trace for this node
                     traces = node_output.get("node_traces", [])
                     latest_trace = traces[-1] if traces else {}
 
-                    event_data = {
+                    event_data: dict[str, Any] = {
                         "node": node_name,
                         "status": latest_trace.get("status", "complete"),
                         "duration_ms": latest_trace.get("duration_ms", 0),
                         "detail": latest_trace.get("detail", ""),
                     }
 
-                    # Include answer preview after analyst node
+                    if node_name == "retriever":
+                        event_data["retrieval_mode"] = node_output.get("retrieval_mode", "none")
+                        event_data["flagged_count"] = len(node_output.get("flagged_chunks", []))
+
                     if node_name == "analyst":
                         event_data["answer_preview"] = node_output.get("answer", "")[:200]
+                        event_data["citation_count"] = len(node_output.get("citations", []))
 
-                    # Include grounded decision after critic node
                     if node_name == "critic":
                         event_data["grounded"] = node_output.get("grounded")
                         event_data["retries"] = node_output.get("retries", 0)
+                        event_data["citation_verification"] = node_output.get(
+                            "citation_verification",
+                        )
 
                     yield f"data: {json.dumps(event_data)}\n\n"
 
-            # Final event with complete state
             final_event = {
                 "node": "__complete__",
                 "status": "done",
                 "answer": final_state.get("answer", ""),
+                "citations": final_state.get("citations", []),
+                "citation_verification": final_state.get("citation_verification"),
+                "retrieval_mode": final_state.get("retrieval_mode", "none"),
+                "flagged_chunks": final_state.get("flagged_chunks", []),
                 "grounded": final_state.get("grounded", False),
                 "abstained": final_state.get("abstained", False),
                 "retries": final_state.get("retries", 0),

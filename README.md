@@ -1,9 +1,11 @@
 # Financial Q&A Assistant — Multi-Agent LangGraph System
 
-A multi-agent financial Q&A system built with **LangGraph**, featuring
-a LoRA-fine-tuned LLM, RAG retrieval, an MCP tool server, groundedness evaluation with retry
-loops, role-based access control, prompt injection defense, and streaming responses —
-deployed behind a FastAPI service with structured observability.
+A multi-agent financial Q&A system built with **LangGraph**, featuring a **pluggable
+`LLMProvider` abstraction** (local LoRA, OpenAI-compatible APIs, or zero-GPU mock),
+**metadata-aware hybrid retrieval (BM25 + dense vector + Reciprocal Rank Fusion)**,
+**structured claim-level citations verified deterministically**, an MCP tool server,
+direct & **indirect prompt-injection defense** with sandwich isolation, role-based access
+control, and SSE streaming — deployed behind a FastAPI service with structured tracing.
 
 ## Architecture
 
@@ -43,7 +45,12 @@ is real multi-agent orchestration, not a linear pipeline.
 | **Tools over MCP** | Arithmetic-only calculator and evidence retrieval, called by the Analyst and also exposed over MCP with filing search | `agents/tools/` |
 | **Agent templates / marketplace** | Parameterized graph pattern (FinQA + Requirements Triage) | `templates/` |
 | **Role-based access control** | Config-driven RBAC with per-role system prompts + groundedness thresholds | `middleware/guardrails.py`, `config/roles.yaml` |
-| **Prompt injection defense** | 12-pattern regex detection + sandwich prompt structure | `middleware/guardrails.py` |
+| **Pluggable LLM providers** | `LLMProvider` protocol (`local`, `openai` compatible, `mock`) with lazy ML imports | `agents/providers.py`, `api/main.py` |
+| **Hybrid retrieval (BM25 + RRF)** | Metadata-enriched chunks (`chunk_id`, `company`, `fiscal_year`, `filing_section`) fused via Reciprocal Rank Fusion + O(1) company lookup | `agents/retrieval.py`, `scripts/build_index.py` |
+| **Claim-level citations & Critic** | Verifies retrieved `chunk_id`, verbatim quote substring, company/year alignment, and figure-in-quote provenance (plus plain-text fallback) | `agents/citations.py`, `agents/nodes/critic.py` |
+| **Prompt injection defense** | 12-pattern input guardrails + indirect-injection chunk quarantine + control-token sanitization + `<untrusted_filing_excerpts>` sandwich isolation | `middleware/guardrails.py`, `agents/nodes/retriever.py`, `agents/nodes/analyst.py` |
+| **Adversarial red-team suite** | Deterministic zero-GPU CI gate testing indirect injection, delimiter breakout, cross-company confusion, wrong-year near-misses, and forged citations | `tests/test_red_team.py`, `scripts/run_red_team.py`, `docs/red_team_results.json` |
+| **Architecture decisions** | Concise ADRs documenting trade-offs across providers, hybrid RRF, citations, and security | `docs/architecture_decisions.md` |
 | **API authentication** | SHA-256 hashed API keys mapped to roles | `middleware/auth.py`, `config/api_keys.yaml` |
 | **Streaming responses** | SSE endpoint with per-node progress events | `api/main.py` `/answer/stream` |
 | **Observability / tracing** | Structured per-node traces (timing, status, tool calls) in every response | `agents/tracing.py` |
@@ -236,6 +243,31 @@ curl http://localhost:8000/agent-spec
 # Health check
 curl http://localhost:8000/health
 ```
+
+### Live SSE Trace UI (zero GPU, 1 command)
+```bash
+python scripts/run_demo_ui.py
+# Open http://127.0.0.1:8000/ui
+```
+Click any preset (grounded citation, Critic retry, indirect-injection quarantine, wrong-year near-miss, direct injection block) to watch `Retriever → Analyst → Critic → Fallback` stream live over `POST /answer/stream` — ideal for recording a 30-second demo GIF.
+
+### Zero-GPU / API-compatible mode (no Colab required)
+```bash
+# Mock mode (smoke-testing orchestration, CI, SSE streaming)
+FINQA_LLM_PROVIDER=mock uvicorn api.main:app --reload --port 8000
+
+# Any OpenAI-compatible endpoint (OpenAI, Groq, vLLM, Ollama)
+FINQA_LLM_PROVIDER=openai \
+FINQA_LLM_BASE_URL=http://localhost:11434/v1 \
+FINQA_LLM_MODEL=llama3.1:8b \
+uvicorn api.main:app --reload --port 8000
+```
+
+### Red-team check (deterministic, zero GPU)
+```bash
+python scripts/run_red_team.py
+```
+Writes `docs/red_team_results.json`.
 
 ### Tests (no GPU required)
 ```bash
